@@ -1,6 +1,9 @@
 @charset "utf-8";
 @use "./styles-font/sharkey-default.scss";
 
+/* 字型授權 / Font license: Lexend © 2019 The Lexend Project Authors — SIL OFL 1.1
+   詳見 packages/backend/assets/fonts/README.md
+   （styles-font/ 下的各字型授權亦見同一份說明） */
 @font-face {
 	font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
 	font-family: 'Lexend';

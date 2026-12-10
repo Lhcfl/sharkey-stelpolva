@@ -1,0 +1,31 @@
+崇羲篆體 (Chong Xi Small Seal) — 授權聲明 / License notice
+=========================================================
+
+檔案 / File: ../chongxi_seal.woff2
+字型 / Typeface: 崇羲篆體 (Chong Xi Small Seal)
+
+Copyright / 版權:
+    Typeface (C) Academia Sinica. 2022. All Rights Reserved.
+    中央研究院（中華民國臺北）
+
+授權 / License:
+    Creative Commons 姓名標示─禁止改作 3.0 台灣
+    (CC BY-ND 3.0 TW, 姓名標示─禁止改作 3.0 台灣)
+    https://creativecommons.org/licenses/by-nd/3.0/tw/
+
+    This work is licensed under the Creative Commons
+    Attribution-NoDerivs 3.0 Taiwan License. To view a copy of this
+    license, visit https://creativecommons.org/licenses/by-nd/3.0/tw/
+    or send a letter to Creative Commons, PO Box 1866, Mountain View,
+    CA 94042, USA.
+
+字型來源 / Source:
+    https://xiaoxue.iis.sinica.edu.tw/chongxi/
+
+說明 / Notes:
+    - 依 CC BY-ND 3.0 TW，得自由重製、散布（包含商業性使用），
+      惟必須保留姓名標示，且不得散布改作（修改字形）後的版本。
+    - 本專案以 Web 字型格式（WOFF2）隨本服務一併散布，字型檔案本身
+      未作字形修改，僅為封裝格式轉換。
+    - CC 授權條款並不要求隨作品附上完整法律條文，而以連結方式標示
+      授權即為有效；完整法律條文請見上列網址。

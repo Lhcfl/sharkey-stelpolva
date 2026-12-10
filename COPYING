@@ -17,3 +17,56 @@ https://github.com/transmute-industries/RsaSignature2017/blob/master/LICENSE
 Machine learning model for sensitive images by Infinite Red, Inc.
 License: MIT
 https://github.com/infinitered/nsfwjs/blob/master/LICENSE
+
+
+Web fonts
+
+The fonts bundled in packages/backend/assets/fonts are distributed with this
+software. Their copyright notices and licenses are listed in
+packages/backend/assets/fonts/README.md, and full license texts are in
+packages/backend/assets/fonts/licenses/.
+
+Chill Round Gothic (寒蝉全圆体) by ChillType, based on Source Han Sans (Adobe)
+License: SIL Open Font License 1.1
+https://github.com/Warren2060/ChillRoundGothic
+
+GenRyuMin2 (源流明體) by ButTaiwan
+License: SIL Open Font License 1.1
+https://github.com/ButTaiwan/genryu-font
+
+Lexend by The Lexend Project Authors
+License: SIL Open Font License 1.1
+https://github.com/googlefonts/lexend
+
+Fusion Pixel (缝合像素字体) by TakWolf
+License: SIL Open Font License 1.1
+https://github.com/TakWolf/fusion-pixel-font
+
+jf open huninn (jf open 粉圓) by justfont Co., Ltd.
+Contains glyphs derived from Kosugi Maru (Copyright (c) 2010 MOTOYA CO.,LTD.,
+Apache License 2.0).
+License: SIL Open Font License 1.1 / Apache License 2.0
+https://github.com/justfont/open-huninn-font
+
+MaoKen TangYuan (猫啃网糖圆体) by Maoken, NFSL2001
+Contains glyphs derived from Kosugi Maru (Apache License 2.0).
+License: SIL Open Font License 1.1 / Apache License 2.0
+https://www.maoken.com/
+
+Clear Han Serif (屏显臻宋) by chncwk
+License: SIL Open Font License 1.1
+https://www.maoken.com/freefonts/3329.html
+
+Chong Xi Small Seal (崇羲篆體) by Academia Sinica
+License: Creative Commons Attribution-NoDerivs 3.0 Taiwan (CC BY-ND 3.0 TW)
+https://xiaoxue.iis.sinica.edu.tw/chongxi/
+
+Yi Shan Bei Zhuan Ti (峄山碑篆体) by Xianyang Vocational Technical College
+License: author-declared, free for commercial use, no modification or
+redistribution of modified versions, no selling of the font file itself
+https://www.maoken.com/freefonts/21952.html
+
+Sharkey Icons (shark-font)
+Copyright © 2014-2025 syuilo and contributors
+License: GNU Affero General Public License 3.0 (see LICENSE)
+

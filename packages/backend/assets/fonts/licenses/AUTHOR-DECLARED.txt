@@ -1,0 +1,49 @@
+作者聲明授權字型 / Fonts under author-declared licenses
+======================================================
+
+本目錄下部分字型未採用制式授權條款（如 SIL OFL / CC），而是由字型作者
+自行聲明授權範圍。以下為本專案隨附之字型及其作者聲明授權要點。
+
+Some fonts bundled in this directory are not distributed under a standard
+license (e.g. SIL OFL or CC), but under terms declared by their authors.
+The relevant terms are summarized below.
+
+
+1. 峄山碑篆體 (Yi Shan Bei Zhuan Ti)
+------------------------------------
+檔案 / File: ../YiShanBeiZhuanTi.ttf
+
+作者 / Author:
+    咸陽職業技術學院 大學生科技創新項目《嶧山石刻字庫開發》
+    指導教師：陳業欣；張家佳特戰團與學校合作指導出品
+
+授權 / Terms (作者聲明授權 / author-declared license):
+    - 允許：個人與企業免費商業使用，包括平面/影視/網路廣告、
+      出版物、將字型嵌入系統、軟體、APP 等。
+    - 允許：將字型與軟體一併再散布（本專案即以此方式使用）。
+    - 不允許：修改字型或製作衍生版本。
+    - 不允許：將字庫檔案本身作為商品單獨販售。
+    - 不允許：用於違反法律法規之場景。
+
+來源 / Source:
+    https://www.maoken.com/freefonts/21952.html
+    （字型由「字傳」發布，貓啃網取得作者授權進行分發）
+
+
+2. 京華老宋体 (KingHwa_OldSong)
+-------------------------------
+檔案 / File: 不隨本專案散布，僅於前端以 @import 由第三方 CDN 於執行時載入
+                （packages/frontend/src/styles-font/jinghualaosong.scss）
+參見 / See: ../README.md「遠端載入的字型」一節
+
+作者 / Author:
+    北京新華字模廠舊 61-1 體的數位化重製（見下方發布頁）
+
+授權 / Terms (作者聲明 / author declaration):
+    - 本字型免費商用，可隨意用於各類平面、包裝、宣傳、影視、網頁等
+      美術設計中，也可以嵌入電子產品、軟體應用之中。
+    - 其他細節與最新說明請以作者發布頁為準。
+
+來源 / Source:
+    https://zhuanlan.zhihu.com/p/637491623
+    https://www.maoken.com/freefonts/19417.html
