@@ -42,7 +42,12 @@
     '';
   };
 
-  services.redis.enable = true;
+  # 后端配置里写死了 127.0.0.1:6379，这里必须把端口钉住，
+  # 否则 devenv 端口被占时会自己换一个（比如 6380），后端就连不上了。
+  services.redis = {
+    enable = true;
+    port = 6379;
+  };
 
   # https://devenv.sh/scripts/
   scripts.hello.exec = ''
