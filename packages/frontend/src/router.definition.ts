@@ -627,6 +627,10 @@ export const ROUTE_DEF = [{
 	component: page(() => import('@/pages/stpv/reactions-stat.vue')),
 	loginRequired: true,
 }, {
+	path: '/stpv/year-review',
+	component: page(() => import('@/pages/stpv/year-review.vue')),
+	loginRequired: true,
+}, {
 	path: '/timeline',
 	component: page(() => import('@/pages/timeline.vue')),
 }, {

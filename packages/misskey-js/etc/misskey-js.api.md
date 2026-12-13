@@ -2171,6 +2171,10 @@ declare namespace entities {
         StatsResponse,
         StpvReactionsStatRequest,
         StpvReactionsStatResponse,
+        StpvYearReviewGenerateRequest,
+        StpvYearReviewGenerateResponse,
+        StpvYearReviewShowRequest,
+        StpvYearReviewShowResponse,
         SwRegisterRequest,
         SwRegisterResponse,
         SwShowRegistrationRequest,
@@ -3829,6 +3833,18 @@ type StpvReactionsStatRequest = operations['stpv___reactions-stat']['requestBody
 
 // @public (undocumented)
 type StpvReactionsStatResponse = operations['stpv___reactions-stat']['responses']['200']['content']['application/json'];
+
+// @public (undocumented)
+type StpvYearReviewGenerateRequest = operations['stpv___year-review___generate']['requestBody']['content']['application/json'];
+
+// @public (undocumented)
+type StpvYearReviewGenerateResponse = operations['stpv___year-review___generate']['responses']['200']['content']['application/json'];
+
+// @public (undocumented)
+type StpvYearReviewShowRequest = operations['stpv___year-review___show']['requestBody']['content']['application/json'];
+
+// @public (undocumented)
+type StpvYearReviewShowResponse = operations['stpv___year-review___show']['responses']['200']['content']['application/json'];
 
 // @public
 export class Stream extends EventEmitter<StreamEvents> implements IStream {

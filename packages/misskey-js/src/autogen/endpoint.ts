@@ -616,6 +616,10 @@ import type {
 	StatsResponse,
 	StpvReactionsStatRequest,
 	StpvReactionsStatResponse,
+	StpvYearReviewGenerateRequest,
+	StpvYearReviewGenerateResponse,
+	StpvYearReviewShowRequest,
+	StpvYearReviewShowResponse,
 	SwRegisterRequest,
 	SwRegisterResponse,
 	SwShowRegistrationRequest,
@@ -1100,6 +1104,8 @@ export type Endpoints = {
 	'sponsors': { req: SponsorsRequest; res: SponsorsResponse };
 	'stats': { req: EmptyRequest; res: StatsResponse };
 	'stpv/reactions-stat': { req: StpvReactionsStatRequest; res: StpvReactionsStatResponse };
+	'stpv/year-review/generate': { req: StpvYearReviewGenerateRequest; res: StpvYearReviewGenerateResponse };
+	'stpv/year-review/show': { req: StpvYearReviewShowRequest; res: StpvYearReviewShowResponse };
 	'sw/register': { req: SwRegisterRequest; res: SwRegisterResponse };
 	'sw/show-registration': { req: SwShowRegistrationRequest; res: SwShowRegistrationResponse };
 	'sw/unregister': { req: SwUnregisterRequest; res: EmptyResponse };

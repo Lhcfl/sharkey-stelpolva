@@ -443,11 +443,19 @@ export type BackgroundTaskJobData =
 	UpdateLatestNoteBackgroundTask |
 	PostSuspendBackgroundTask |
 	PostUnsuspendBackgroundTask |
-	DeleteApLogsBackgroundTask;
+	DeleteApLogsBackgroundTask |
+	YearReviewBackgroundTask;
 
 export type UpdateUserBackgroundTask = {
 	type: 'update-user';
 	userId: string;
+};
+
+export type YearReviewBackgroundTask = {
+	type: 'year-review';
+	userId: string;
+	targetYear: number;
+	tzOffset: number;
 };
 
 export type UpdateFeaturedBackgroundTask = {

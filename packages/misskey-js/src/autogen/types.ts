@@ -9320,6 +9320,50 @@ export type paths = {
         patch?: never;
         trace?: never;
     };
+    '/stpv/year-review/generate': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * stpv/year-review/generate
+         * @description No description provided.
+         *
+         *     **Credential required**: *Yes* / **Permission**: *write:account*
+         */
+        post: operations['stpv___year-review___generate'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    '/stpv/year-review/show': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * stpv/year-review/show
+         * @description No description provided.
+         *
+         *     **Credential required**: *Yes* / **Permission**: *read:account*
+         */
+        post: operations['stpv___year-review___show'];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     '/sw/register': {
         parameters: {
             query?: never;
@@ -46170,6 +46214,213 @@ export interface operations {
                         reaction: string;
                         count: number;
                     }[];
+                };
+            };
+            /** @description Client error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Error'];
+                };
+            };
+            /** @description Authentication error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Error'];
+                };
+            };
+            /** @description Forbidden error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Error'];
+                };
+            };
+            /** @description I'm Ai */
+            418: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Error'];
+                };
+            };
+            /** @description Internal server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Error'];
+                };
+            };
+        };
+    };
+    'stpv___year-review___generate': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': {
+                    /** @default 8 */
+                    tzOffset?: number;
+                };
+            };
+        };
+        responses: {
+            /** @description OK (with results) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': {
+                        targetYear: number;
+                    };
+                };
+            };
+            /** @description Client error */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Error'];
+                };
+            };
+            /** @description Authentication error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Error'];
+                };
+            };
+            /** @description Forbidden error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Error'];
+                };
+            };
+            /** @description I'm Ai */
+            418: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Error'];
+                };
+            };
+            /** @description Internal server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': components['schemas']['Error'];
+                };
+            };
+        };
+    };
+    'stpv___year-review___show': {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                'application/json': {
+                    /** @default 8 */
+                    tzOffset?: number;
+                };
+            };
+        };
+        responses: {
+            /** @description OK (with results) */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    'application/json': {
+                        /** @enum {string} */
+                        state: 'done' | 'pending';
+                        queued?: number;
+                        data?: {
+                            year: number;
+                            period: {
+                                start: string;
+                                end: string;
+                                generatedAt: string;
+                                tzOffset: number;
+                            };
+                            totals: {
+                                notes: number;
+                                originalNotes: number;
+                                chars: number;
+                                receivedReactions: number;
+                                sentReactions: number;
+                                withFiles: number;
+                                withPolls: number;
+                                withCw: number;
+                                longestStreak: number;
+                                instances: number;
+                            };
+                            activity: {
+                                days: {
+                                    date: string;
+                                    count: number;
+                                }[];
+                            };
+                            hours: {
+                                counts: {
+                                    morning: number;
+                                    afternoon: number;
+                                    evening: number;
+                                    night: number;
+                                };
+                                total: number;
+                                /** @enum {string} */
+                                peak: 'morning' | 'afternoon' | 'evening' | 'night';
+                            };
+                            hot: {
+                                mostRenoted: {
+                                    note: components['schemas']['Note'];
+                                    count: number;
+                                } | null;
+                                mostReacted: {
+                                    note: components['schemas']['Note'];
+                                    count: number;
+                                } | null;
+                            };
+                            emojis: {
+                                reaction: string;
+                                count: number;
+                            }[];
+                            people: {
+                                replies: number;
+                                isNew: boolean;
+                                user: components['schemas']['UserLite'];
+                            }[];
+                        };
+                    };
                 };
             };
             /** @description Client error */

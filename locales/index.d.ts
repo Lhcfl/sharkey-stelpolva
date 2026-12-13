@@ -14022,6 +14022,242 @@ export interface Locale extends ILocale {
      * 您对 {target} 的举报已被接受。感谢您的帮助！管理人员已经采取了适当的措施。
      */
     "reportAcceptedBody": ParameterizedString<"target">;
+    "stpvYearReview": {
+        /**
+         * 年度总结
+         */
+        "title": string;
+        /**
+         * {year} 年度总结
+         */
+        "titleWithYear": ParameterizedString<"year">;
+        /**
+         * {year} 年度总结
+         */
+        "open": ParameterizedString<"year">;
+        /**
+         * {year} 年度总结正在生成
+         */
+        "startTitle": ParameterizedString<"year">;
+        /**
+         * 统计范围：{from} ～ {to}（{tz}）
+         * 这会花一点时间，大概 10 分钟后回来看吧。
+         */
+        "startBody": ParameterizedString<"from" | "to" | "tz">;
+        /**
+         * 稍后
+         */
+        "startLater": string;
+        /**
+         * 好，10 分钟后再来
+         */
+        "startConfirm": string;
+        /**
+         * 还在算……
+         */
+        "pendingTitle": string;
+        /**
+         * 12 月 31 日前后人比较多，队列里还排着 {count} 份。算完会直接出现在这一页。
+         */
+        "pendingBody": ParameterizedString<"count">;
+        /**
+         * 生成失败
+         */
+        "failedTitle": string;
+        /**
+         * 请稍后再试一次。
+         */
+        "failedBody": string;
+        /**
+         * {year} 年度总结还没生成
+         */
+        "notGeneratedTitle": ParameterizedString<"year">;
+        /**
+         * 点下面的按钮开始，这个过程会花一点时间，大概 10 分钟后回来看吧。
+         */
+        "notGeneratedBody": string;
+        /**
+         * 现在生成
+         */
+        "notGeneratedStart": string;
+        /**
+         * {year} 年度总结已经结束了
+         */
+        "closedTitle": ParameterizedString<"year">;
+        /**
+         * 这个活动每年 12 月 1 日 ~ 1 月 31 日开放。
+         * 下一次开放：{nextOpen}（统计 {nextYear} 全年）。
+         */
+        "closedBody": ParameterizedString<"nextOpen" | "nextYear">;
+        /**
+         * 统计范围
+         */
+        "period": string;
+        /**
+         * 生成于 {date}
+         */
+        "periodGeneratedAt": ParameterizedString<"date">;
+        /**
+         * UTC+{offset}
+         */
+        "tzEast": ParameterizedString<"offset">;
+        /**
+         * UTC-{offset}
+         */
+        "tzWest": ParameterizedString<"offset">;
+        /**
+         * 这一年你留下了
+         */
+        "overviewTitle": string;
+        /**
+         * 发出了帖子
+         */
+        "overviewNotes": string;
+        /**
+         * 其中原创 {count} 条
+         */
+        "overviewOriginal": ParameterizedString<"count">;
+        /**
+         * 收到 {received} · 发出 {sent}
+         */
+        "overviewReactions": ParameterizedString<"received" | "sent">;
+        /**
+         * 万字
+         */
+        "overviewCharsUnitWan": string;
+        /**
+         * 字
+         */
+        "overviewCharsUnit": string;
+        /**
+         * 另有 {files} 条带图、{polls} 条带投票、{cw} 条带 CW；连续发帖最长 {streak} 天；帖子被 {instances} 个不同实例的人回应过。
+         */
+        "overviewExtra": ParameterizedString<"files" | "polls" | "cw" | "streak" | "instances">;
+        /**
+         * 你的节奏
+         */
+        "heatmapTitle": string;
+        /**
+         * 共 {count} 天有发帖
+         */
+        "heatmapActiveDays": ParameterizedString<"count">;
+        /**
+         * 少
+         */
+        "heatmapLess": string;
+        /**
+         * 多
+         */
+        "heatmapMore": string;
+        /**
+         * 你什么时候在
+         */
+        "hoursTitle": string;
+        /**
+         * 最常发帖：{period}
+         */
+        "hoursPeakPeriod": ParameterizedString<"period">;
+        /**
+         * 早上
+         */
+        "hoursMorning": string;
+        /**
+         * 下午
+         */
+        "hoursAfternoon": string;
+        /**
+         * 晚上
+         */
+        "hoursEvening": string;
+        /**
+         * 深夜
+         */
+        "hoursLateNight": string;
+        /**
+         * 最热闹的
+         */
+        "hotTitle": string;
+        /**
+         * 被转发最多 · {count} 次 · {date}
+         */
+        "hotMostRenoted": ParameterizedString<"count" | "date">;
+        /**
+         * 被反应最多 · {count} 个 · {date}
+         */
+        "hotMostReacted": ParameterizedString<"count" | "date">;
+        /**
+         * 被转发 {renotes} 次 · 被反应 {reactions} 个
+         */
+        "hotBoth": ParameterizedString<"renotes" | "reactions">;
+        /**
+         * 你的口头禅
+         */
+        "emojiTitle": string;
+        /**
+         * 发出 {count} 个反应里最常用的
+         */
+        "emojiCaption": ParameterizedString<"count">;
+        /**
+         * 今年和你一起的人
+         */
+        "peopleTitle": string;
+        /**
+         * 按互相回复 + 反应计算
+         */
+        "peopleCaption": string;
+        /**
+         * 互相回复 {count} 次
+         */
+        "peopleMutual": ParameterizedString<"count">;
+        /**
+         * 今年新认识 · 回复 {count} 次
+         */
+        "peopleNew": ParameterizedString<"count">;
+        /**
+         * 隐私模式
+         */
+        "privacy": string;
+        /**
+         * 隐私模式已开启：他人的头像与昵称已模糊，截图/导出是安全的
+         */
+        "privacyBanner": string;
+        /**
+         * 带走一份
+         */
+        "shareTitle": string;
+        /**
+         * 页面 2 月 1 日下线，图片可以留着
+         */
+        "shareCaption": string;
+        /**
+         * 深夜率
+         */
+        "shareNightRate": string;
+        /**
+         * 最长连续（天）
+         */
+        "shareStreak": string;
+        /**
+         * 收到反应
+         */
+        "shareReceivedReactions": string;
+        /**
+         * 保存图片
+         */
+        "shareSave": string;
+        /**
+         * 图片生成失败，可以改用「复制为文字」
+         */
+        "shareSaveFailed": string;
+        /**
+         * 复制为文字
+         */
+        "shareCopy": string;
+        /**
+         * 「复制为文字」输出一段 MFM，可以直接贴进帖子里
+         */
+        "shareCopyNote": string;
+    };
 }
 export type Locales = {
     [lang: string]: Locale;

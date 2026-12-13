@@ -19,6 +19,7 @@ import type {
 	PostSuspendBackgroundTask,
 	PostUnsuspendBackgroundTask,
 	DeleteApLogsBackgroundTask,
+	YearReviewBackgroundTask,
 } from '@/queue/types.js';
 import { ApPersonService } from '@/core/activitypub/models/ApPersonService.js';
 import { QueueLoggerService } from '@/queue/QueueLoggerService.js';
@@ -44,6 +45,7 @@ import { CollapsedQueueService } from '@/core/CollapsedQueueService.js';
 import { isRemoteUser } from '@/models/User.js';
 import { errorCodes, IdentifiableError } from '@/misc/identifiable-error.js';
 import { TimeService } from '@/global/TimeService.js';
+import { YearReviewService } from '@/core/YearReviewService.js';
 import { bindThis } from '@/decorators.js';
 
 @Injectable()
@@ -82,6 +84,7 @@ export class BackgroundTaskProcessorService {
 		private readonly userSuspendService: UserSuspendService,
 		private readonly apLogService: ApLogService,
 		private readonly timeService: TimeService,
+		private readonly yearReviewService: YearReviewService,
 
 		queueLoggerService: QueueLoggerService,
 	) {
@@ -117,6 +120,8 @@ export class BackgroundTaskProcessorService {
 			// eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
 		} else if (job.type === 'delete-ap-logs') {
 			return await this.processDeleteApLogs(job);
+		} else if (job.type === 'year-review') {
+			return await this.processYearReview(job);
 		} else {
 			const type = (job as { type: string }).type;
 			this.logger.warn(`Can't process unknown job type "${type}"; this is likely a bug. Full job data:`, job);
@@ -355,6 +360,12 @@ export class BackgroundTaskProcessorService {
 			throw new Error(`Unknown task type ${task.dataType}, see system logs for details`);
 		}
 
+		return 'ok';
+	}
+
+	private async processYearReview(task: YearReviewBackgroundTask): Promise<string> {
+		const data = await this.yearReviewService.build(task.userId, task.targetYear, task.tzOffset);
+		await this.yearReviewService.save(task.userId, task.targetYear, data);
 		return 'ok';
 	}
 }

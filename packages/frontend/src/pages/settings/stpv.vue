@@ -182,6 +182,9 @@ SPDX-License-Identifier: AGPL-3.0-only
 			<div class="_gaps_s">
 				<MkButton link :to="`/stpv/reactions-stat`"><i class="ph-chart-bar ph-bold ph-lg"></i> {{ i18n.ts.stpvReactionsStat }} </MkButton>
 			</div>
+			<div v-if="yearReviewAvailable" class="_gaps_s">
+				<MkButton primary @click="openYearReview"><i class="ph-sparkle ph-bold ph-lg"></i> {{ i18n.tsx.stpvYearReview.open({ year: yearReviewYear }) }} </MkButton>
+			</div>
 		</div>
 	</FormSection>
 </div>
@@ -189,6 +192,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 <script lang="ts" setup>
 import { computed, ref, watch } from 'vue';
+import { useRouter } from '@/router.js';
 import MkSwitch from '@/components/MkSwitch.vue';
 import MkFolder from '@/components/MkFolder.vue';
 import MkButton from '@/components/MkButton.vue';
@@ -208,10 +212,69 @@ import MkRange from '@/components/MkRange.vue';
 import { instance } from '@/instance';
 import { store } from '@/store';
 import { definePage } from '@/page';
+import * as os from '@/os.js';
+import { misskeyApi } from '@/utility/misskey-api';
+
+// 年度总结：只在 12 月 / 1 月出现
+const router = useRouter();
+
+const yearReviewYear = computed(() => {
+	const now = new Date();
+	return now.getMonth() + 1 === 12 ? now.getFullYear() : now.getFullYear() - 1;
+});
+
+const yearReviewAvailable = computed(() => {
+	const month = new Date().getMonth() + 1;
+	return month === 12 || month === 1;
+});
+
+async function openYearReview() {
+	const year = yearReviewYear.value;
+	const tzOffset = -new Date().getTimezoneOffset() / 60;
+
+	try {
+		// 先 show：算过就直接进页面（含「还在算」），没算过才触发生成
+		await misskeyApi('stpv/year-review/show', { tzOffset });
+	} catch (err: any) {
+		if (err?.code !== 'NO_YEAR_REVIEW') {
+			console.error(err);
+			await os.alert({
+				type: 'error',
+				title: i18n.ts.stpvYearReview.failedTitle,
+				text: i18n.ts.stpvYearReview.failedBody,
+			});
+			return;
+		}
+
+		// 没有生成过 → 触发生成
+		try {
+			await misskeyApi('stpv/year-review/generate', { tzOffset });
+		} catch (genErr) {
+			console.error(genErr);
+			await os.alert({
+				type: 'error',
+				title: i18n.ts.stpvYearReview.failedTitle,
+				text: i18n.ts.stpvYearReview.failedBody,
+			});
+			return;
+		}
+
+		await os.alert({
+			type: 'info',
+			title: i18n.tsx.stpvYearReview.startTitle({ year }),
+			text: i18n.tsx.stpvYearReview.startBody({
+				from: `${year}-01-01`,
+				to: `${year}-12-31`,
+				tz: `UTC${tzOffset >= 0 ? '+' : '-'}${Math.abs(tzOffset)}`,
+			}),
+		});
+	}
+
+	await router.push('/stpv/year-review');
+}
 
 const defaultFont = getDefaultFontSettings();
 console.log(defaultFont);
-
 const collapsedInReplyTo = store.r.collapseNotesRepliedTo;
 
 const today = ref(new Date());

@@ -41,6 +41,7 @@ import type {
 	SystemWebhookDeliverJobData,
 	ThinUser,
 	UserWebhookDeliverJobData,
+	YearReviewBackgroundTask,
 } from '@/queue/types.js';
 import type httpSignature from '@peertube/http-signature';
 import type * as Bull from 'bullmq';
@@ -834,6 +835,31 @@ export class QueueService implements OnModuleInit, OnApplicationBootstrap {
 	@bindThis
 	public async createDeleteApLogsJob(dataType: 'inbox' | 'object', data: string | string[]) {
 		return await this.createBackgroundTask({ type: 'delete-ap-logs', dataType, data });
+	}
+
+	@bindThis
+	public async createYearReviewJob(userId: string, targetYear: number, tzOffset: number) {
+		// 同一用户同一年同时只会有一份任务在跑（deduplication）
+		return await this.createBackgroundTask(
+			{ type: 'year-review', userId, targetYear, tzOffset },
+			`year_review_${userId}_${targetYear}`,
+		);
+	}
+
+	/**
+	 * 这个 (用户, 年份) 是不是正有一份年度总结在排队/跑着。
+	 * 用于 `stpv/year-review/show` 区分「还没生成过」和「正在生成」。
+	 *
+	 * TODO: 现在靠扫队列前 200 个任务，够用了（backgroundTask 队列很短）；
+	 *       真的变长了的话应该改成用 redis 直接查 deduplication key。
+	 */
+	@bindThis
+	public async hasPendingYearReviewJob(userId: string, targetYear: number): Promise<boolean> {
+		const jobs = await this.queues.backgroundTask.getJobs(['waiting', 'active', 'delayed'], 0, 200);
+		return jobs.some(job => job != null
+			&& job.name === 'year-review'
+			&& (job.data as YearReviewBackgroundTask).userId === userId
+			&& (job.data as YearReviewBackgroundTask).targetYear === targetYear);
 	}
 
 	protected async createBackgroundTask<T extends BackgroundTaskJobData>(data: T, duplication?: string | { id: string, ttl?: number }): Promise<void> {
