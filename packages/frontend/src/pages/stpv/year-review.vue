@@ -194,8 +194,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 						<div :class="$style.bars">
 							<div v-for="e in data.emojis" :key="e.reaction" :class="$style.barRow">
 								<div :class="$style.glyph">
-									<MkCustomEmoji v-if="isCustomEmoji(e.reaction)" :name="e.reaction" :normal="true" :class="$style.glyphImg"/>
-									<MkEmoji v-else :emoji="e.reaction" :class="$style.glyphImg"/>
+									<MkReactionIcon :reaction="e.reaction" :noStyle="true" :class="$style.glyphImg"/>
 								</div>
 								<div :class="$style.track">
 									<div :class="$style.fill" :style="{ width: `${e.count / maxEmoji * 100}%` }"></div>
@@ -516,10 +515,6 @@ const hotSame = computed(() => {
 	if (!hotRenoted.value || !hotReacted.value) return false;
 	return hotRenoted.value.note.id === hotReacted.value.note.id;
 });
-
-function isCustomEmoji(reaction: string): boolean {
-	return /^[a-zA-Z0-9_+-]+$/.test(reaction);
-}
 
 // ---------------------------------------------------------------------------
 // 分享
