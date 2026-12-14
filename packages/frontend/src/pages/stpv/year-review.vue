@@ -267,6 +267,7 @@ import { computed, onMounted, ref } from 'vue';
 import { i18n } from '@/i18n.js';
 import * as os from '@/os.js';
 import MkButton from '@/components/MkButton.vue';
+import MkReactionIcon from '@/components/MkReactionIcon.vue';
 import { copyToClipboard } from '@/utility/copy-to-clipboard';
 import { numberFormat, versatileLang } from '@/utility/intl-const';
 import { misskeyApi } from '@/utility/misskey-api';
