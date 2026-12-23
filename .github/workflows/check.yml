@@ -1,0 +1,48 @@
+name: check
+
+on:
+  push:
+    branches: [stelpolva]
+  pull_request:
+    branches: [stelpolva]
+  workflow_dispatch:
+
+concurrency:
+  group: typecheck-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CYPRESS_INSTALL_BINARY: '0'
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Workspace packages point their types at built/, so build them first.
+      - name: Build workspace packages for typechecking
+        run: |
+          pnpm --filter frontend build:pre
+          pnpm --filter megalodon build
+
+      - name: Run typecheck
+        run: |
+          pnpm exec tsrs -p tsconfig.json --noEmit
+          pnpm -r --no-bail --filter '!misskey-js-type-generator' typecheck

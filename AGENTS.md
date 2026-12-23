@@ -219,8 +219,8 @@ const res = await misskeyApi('some/endpoint', { ... });  // 类型自动推断
 
 ## 9. 不要做的事
 
-- **不要对整个仓库跑 `vue-tsc` / 全量 typecheck**。Misskey 本身有大量历史类型错误，输出会被淹没。
-  只检查你改的文件。
+- **前端类型检查统一走 `pnpm --filter frontend typecheck:vue`（tsrs + vize）**，不要用 `vue-tsc`。
+  全仓类型检查已经清零，CI 也会检查所有包；如果只想查单个文件，可以用 `vue-tsc`，但别把它当仓库的验证入口。
 - **不要改 `packages/frontend/tsconfig.json`**。`packages/frontend/scripts/vue.ts` 会在构建时热替换它，
   改了也会被覆盖，而且会让人误以为改动生效了。
 - **不要 `rg` / `grep` `/nix/store`**，那个目录极大。
@@ -245,6 +245,18 @@ curl -s -X POST http://127.0.0.1:3000/api/some/endpoint \
 测试 tsconfig 的固定做法：不要覆盖基础配置的 `types`（否则会丢 jest / vite 全局类型），测试包要显式把需要的类型加进去；
 前端测试不要改回 `NodeNext`，继承 `tsconfig.vue.json` 的 Bundler 解析；`backend/test/tsconfig.json` 要设置
 `rootDir: "../"` 才能包含 `src`；Storybook 的 tsconfig 在 `packages/frontend/.storybook/tsconfig.json`。
+
+### GitHub Actions 类型检查 CI
+
+`.github/workflows/check.yml` 在 push / PR 到 `stelpolva` 时跑全仓类型检查。workspace 包的
+`types` 指向 `built/`，所以先用 `pnpm --filter frontend build:pre` 和
+`pnpm --filter megalodon build` 构建依赖，再执行根 tsconfig 的 `tsrs --noEmit` 和
+`pnpm -r --no-bail --filter '!misskey-js-type-generator' typecheck`
+（`misskey-js-type-generator` 的 autogen 检查依赖生成产物，因此排除）。
+CI 使用 `.node-version` 里的 Node 22（`re2` 原生模块不能加载到其他 Node ABI 上）。
+
+GitHub Actions 的版本必须查 GitHub 最新 release / `action.yml`，不要凭记忆写。当前使用大版本标签：
+`actions/checkout@v7`、`pnpm/action-setup@v6`、`actions/setup-node@v7`。
 
 ---
 
