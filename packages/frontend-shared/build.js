@@ -62,7 +62,7 @@ async function buildSrc() {
 
 function buildDts() {
 	return execa(
-		'tsc',
+		'tsrs',
 		[
 			'--project', 'tsconfig.web.json',
 			'--outDir', './built/js',

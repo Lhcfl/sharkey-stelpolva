@@ -21,7 +21,7 @@ import { execa } from 'execa';
 		});
 	}, 3000);
 
-	execa('tsc', ['-w', '-p', 'tsconfig.backend.json'], {
+	execa('tsrs', ['-w', '-p', 'tsconfig.backend.json'], {
 		stdout: process.stdout,
 		stderr: process.stderr,
 	});

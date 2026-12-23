@@ -73,7 +73,7 @@ describe('AiScript common API', () => {
 			vi.restoreAllMocks();
 		});
 
-		test.sequential('ok', async () => {
+		test('ok', async () => {
 			osMock.inputText.mockImplementationOnce(async ({ title }) => {
 				expect(title).toBe('question');
 				return {
@@ -88,7 +88,7 @@ describe('AiScript common API', () => {
 			expect(osMock.inputText).toHaveBeenCalledOnce();
 		});
 
-		test.sequential('cancelled', async () => {
+		test('cancelled', async () => {
 			osMock.inputText.mockImplementationOnce(async ({ title }) => {
 				expect(title).toBe('question');
 				return {
@@ -105,7 +105,7 @@ describe('AiScript common API', () => {
 	});
 
 	describe('user constants', () => {
-		describe.sequential('logged in', () => {
+		describe('logged in', () => {
 			beforeAll(() => {
 				$iMock = {
 					id: 'xxxxxxxx',
@@ -136,7 +136,7 @@ describe('AiScript common API', () => {
 			});
 		});
 
-		describe.sequential('not logged in', () => {
+		describe('not logged in', () => {
 			beforeAll(() => {
 				$iMock = null;
 			});
@@ -169,7 +169,7 @@ describe('AiScript common API', () => {
 			vi.restoreAllMocks();
 		});
 
-		test.sequential('ok', async () => {
+		test('ok', async () => {
 			osMock.alert.mockImplementationOnce(async ({ type, title, text }) => {
 					expect(type).toBe('success');
 					expect(title).toBe('Hello');
@@ -182,7 +182,7 @@ describe('AiScript common API', () => {
 			expect(osMock.alert).toHaveBeenCalledOnce();
 		});
 
-		test.sequential('omit type', async () => {
+		test('omit type', async () => {
 			osMock.alert.mockImplementationOnce(async ({ type, title, text }) => {
 					expect(type).toBe('info');
 					expect(title).toBe('Hello');
@@ -195,7 +195,7 @@ describe('AiScript common API', () => {
 			expect(osMock.alert).toHaveBeenCalledOnce();
 		});
 
-		test.sequential('invalid type', async () => {
+		test('invalid type', async () => {
 			await expect(() => exe(`
 				<: Mk:dialog('Hello', 'world', 'invalid')
 			`)).rejects.toBeInstanceOf(errors.AiScriptRuntimeError);
@@ -208,7 +208,7 @@ describe('AiScript common API', () => {
 			vi.restoreAllMocks();
 		});
 
-		test.sequential('ok', async () => {
+		test('ok', async () => {
 			osMock.confirm.mockImplementationOnce(async ({ type, title, text }) => {
 					expect(type).toBe('success');
 					expect(title).toBe('Hello');
@@ -222,7 +222,7 @@ describe('AiScript common API', () => {
 			expect(osMock.confirm).toHaveBeenCalledOnce();
 		});
 
-		test.sequential('omit type', async () => {
+		test('omit type', async () => {
 			osMock.confirm
 				.mockImplementationOnce(async ({ type, title, text }) => {
 					expect(type).toBe('question');
@@ -237,7 +237,7 @@ describe('AiScript common API', () => {
 			expect(osMock.confirm).toHaveBeenCalledOnce();
 		});
 
-		test.sequential('canceled', async () => {
+		test('canceled', async () => {
 			osMock.confirm.mockImplementationOnce(async ({ type, title, text }) => {
 					expect(type).toBe('question');
 					expect(title).toBe('Hello');
@@ -251,7 +251,7 @@ describe('AiScript common API', () => {
 			expect(osMock.confirm).toHaveBeenCalledOnce();
 		});
 
-		test.sequential('invalid type', async () => {
+		test('invalid type', async () => {
 			const confirm = osMock.confirm;
 			await expect(() => exe(`
 				<: Mk:confirm('Hello', 'world', 'invalid')
@@ -265,7 +265,7 @@ describe('AiScript common API', () => {
 			vi.restoreAllMocks();
 		});
 
-		test.sequential('successful', async () => {
+		test('successful', async () => {
 			misskeyApiMock.mockImplementationOnce(
 				async (endpoint, data, token) => {
 					expect(endpoint).toBe('ping');
@@ -283,7 +283,7 @@ describe('AiScript common API', () => {
 			expect(misskeyApiMock).toHaveBeenCalledOnce();
 		});
 
-		test.sequential('with token', async () => {
+		test('with token', async () => {
 			misskeyApiMock.mockImplementationOnce(
 				async (endpoint, data, token) => {
 					expect(endpoint).toBe('ping');
@@ -301,7 +301,7 @@ describe('AiScript common API', () => {
 			expect(misskeyApiMock).toHaveBeenCalledOnce();
 		});
 
-		test.sequential('request failed', async () => {
+		test('request failed', async () => {
 			misskeyApiMock.mockRejectedValueOnce('Not Found');
 			const [res] = await exe(`
 				<: Mk:api('this/endpoint/should/not/be/found', {})
@@ -312,7 +312,7 @@ describe('AiScript common API', () => {
 			expect(misskeyApiMock).toHaveBeenCalledOnce();
 		});
 
-		test.sequential('invalid endpoint', async () => {
+		test('invalid endpoint', async () => {
 			await expect(() => exe(`
 				Mk:api('https://example.com/api/ping', {})
 			`)).rejects.toStrictEqual(
@@ -321,7 +321,7 @@ describe('AiScript common API', () => {
 			expect(misskeyApiMock).not.toHaveBeenCalled();
 		});
 
-		test.sequential('missing param', async () => {
+		test('missing param', async () => {
 			await expect(() => exe(`
 				Mk:api('ping')
 			`)).rejects.toStrictEqual(
@@ -340,7 +340,7 @@ describe('AiScript common API', () => {
 			miLocalStorage.removeItem('aiscript:widget:key');
 		});
 
-		test.sequential('successful', async () => {
+		test('successful', async () => {
 			const [res] = await exe(`
 				Mk:save('key', 'value')
 				<: Mk:load('key')
@@ -349,7 +349,7 @@ describe('AiScript common API', () => {
 			expect(res).toStrictEqual(values.STR('value'));
 		});
 
-		test.sequential('missing value to save', async () => {
+		test('missing value to save', async () => {
 			await expect(() => exe(`
 				Mk:save('key')
 			`)).rejects.toStrictEqual(
@@ -357,14 +357,14 @@ describe('AiScript common API', () => {
 			);
 		});
 
-		test.sequential('not value found to load', async () => {
+		test('not value found to load', async () => {
 			const [res] = await exe(`
 				<: Mk:load('key')
 			`);
 			expect(res).toStrictEqual(values.NULL);
 		});
 
-		test.sequential('remove existing', async () => {
+		test('remove existing', async () => {
 			const res = await exe(`
 				Mk:save('key', 'value')
 				<: Mk:load('key')
@@ -374,7 +374,7 @@ describe('AiScript common API', () => {
 			expect(res).toStrictEqual([values.STR('value'), values.NULL, values.NULL]);
 		});
 
-		test.sequential('remove nothing', async () => {
+		test('remove nothing', async () => {
 			const res = await exe(`
 				<: Mk:load('key')
 				<: Mk:remove('key')

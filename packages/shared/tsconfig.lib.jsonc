@@ -9,6 +9,9 @@
 		"moduleResolution": "NodeNext",
 		"lib": ["ES2022"],
 
+		// Checking
+		"types": ["node"],
+
 		// Output
 		"declaration": true,
 		"declarationMap": true,

@@ -21,19 +21,20 @@
 		"eslint": "eslint --quiet --cache -c eslint.config.js .",
 		"typecheck-all": "pnpm run --no-bail typecheck:game && pnpm run --no-bail typecheck:scripts",
 		"typecheck": "pnpm run typecheck:game && pnpm run typecheck:scripts",
-		"typecheck:game": "tsc -p tsconfig.game.json --noEmit",
-		"typecheck:scripts": "tsc -p tsconfig.scripts.json --noEmit",
+		"typecheck:game": "tsrs -p tsconfig.game.json --noEmit",
+		"typecheck:scripts": "tsrs -p tsconfig.scripts.json --noEmit",
 		"lint": "pnpm typecheck && pnpm eslint"
 	},
 	"devDependencies": {
 		"@types/node": "22.18.1",
-		"@typescript-eslint/eslint-plugin": "8.57.1",
-		"@typescript-eslint/parser": "8.57.1",
+		"@typescript-eslint/eslint-plugin": "8.76.0",
+		"@typescript-eslint/parser": "8.76.0",
 		"esbuild": "0.27.4",
 		"execa": "9.6.0",
 		"fast-glob": "3.3.3",
 		"nodemon": "3.1.10",
-		"typescript": "5.9.3"
+		"tsrs": "7.1.0-rc.4",
+		"typescript": "6.0.3"
 	},
 	"files": [
 		"built"

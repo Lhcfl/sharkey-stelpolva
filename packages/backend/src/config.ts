@@ -311,9 +311,9 @@ export type Config = QueueConfig & {
 	authUrl: string;
 	driveUrl: string;
 	userAgent: string;
-	frontendEntry: string;
+	frontendEntry: { file: string; css?: string[] };
 	frontendManifestExists: boolean;
-	frontendEmbedEntry: string;
+	frontendEmbedEntry: { file: string; css?: string[] };
 	frontendEmbedManifestExists: boolean;
 	mediaDirectory: string;
 	mediaProxy: string;
@@ -373,6 +373,30 @@ const dir = resolve(process.env.MISSKEY_CONFIG_DIR ?? `${_dirname}/../../../.con
  * Path of configuration file
  */
 const path = process.env.MISSKEY_CONFIG_YML ?? (process.env.NODE_ENV === 'test' ? 'test.yml' : 'default.yml');
+
+function resolveManifestEntry(manifest: Record<string, { file: string; css?: string[]; imports?: string[] }>, entryKey: string): { file: string; css?: string[] } {
+	const entry = manifest[entryKey];
+	if (entry == null) return entry;
+
+	const css: string[] = [];
+	const visited = new Set<string>();
+	const collect = (key: string): void => {
+		if (visited.has(key)) return;
+		visited.add(key);
+
+		const chunk = manifest[key];
+		if (chunk == null) return;
+
+		for (const href of chunk.css ?? []) {
+			if (!css.includes(href)) css.push(href);
+		}
+
+		for (const imp of chunk.imports ?? []) collect(imp);
+	};
+	collect(entryKey);
+
+	return { ...entry, css };
+}
 
 export function loadConfig(logger?: Logger): Config {
 	logger ??= coreLogger;
@@ -506,9 +530,9 @@ export function loadConfig(logger?: Logger): Config {
 			config.videoThumbnailGenerator.endsWith('/') ? config.videoThumbnailGenerator.substring(0, config.videoThumbnailGenerator.length - 1) : config.videoThumbnailGenerator
 			: null,
 		userAgent: `Misskey/${version} (${config.url})`,
-		frontendEntry: frontendManifest['src/_boot_.ts'],
+		frontendEntry: resolveManifestEntry(frontendManifest, 'src/_boot_.ts'),
 		frontendManifestExists: frontendManifestExists,
-		frontendEmbedEntry: frontendEmbedManifest['src/boot.ts'],
+		frontendEmbedEntry: resolveManifestEntry(frontendEmbedManifest, 'src/boot.ts'),
 		frontendEmbedManifestExists: frontendEmbedManifestExists,
 		perChannelMaxNoteCacheCount: config.perChannelMaxNoteCacheCount ?? 1000,
 		perUserNotificationsMaxCount: config.perUserNotificationsMaxCount ?? 500,

@@ -24,6 +24,12 @@
 		],
 		"jsx": "preserve"
 	},
+	"contentMappers": [
+		{
+			"package": "vize",
+			"extensions": [".vue"]
+		}
+	],
 	"include": [
 		"./lib/**/*.ts",
 		"./src/**/*.ts",

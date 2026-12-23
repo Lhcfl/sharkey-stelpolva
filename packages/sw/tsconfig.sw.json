@@ -10,8 +10,10 @@
 		"paths": {
 			"@/*": ["./src/*"],
 		},
+		"types": ["lib-webworker"],
 		"typeRoots": [
 			"./node_modules/@types",
+			"./node_modules/@typescript",
 			"./src/@types"
 		]
 	},

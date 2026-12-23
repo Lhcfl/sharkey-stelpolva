@@ -8,7 +8,7 @@
 	"types": "./built/index.d.ts",
 	"scripts": {
 		"clean": "node scripts/clean.mjs",
-		"build": "tsc -p src/tsconfig.json && node scripts/post-build.mjs",
+		"build": "tsrs -p src/tsconfig.json && node scripts/post-build.mjs",
 		"rebuild": "pnpm run clean && pnpm run build",
 		"tsd": "tsd --types \"./temp/built/src/index.d.ts\" --files \"./temp/built/test-d/**/*.ts\"",
 		"api": "pnpm api-extractor run --local --verbose",
@@ -16,10 +16,10 @@
 		"eslint": "eslint --quiet --cache -c eslint.config.js .",
 		"typecheck-all": "pnpm run --no-bail typecheck:lib && pnpm run --no-bail typecheck:test && pnpm run --no-bail typecheck:test-d && pnpm run --no-bail typecheck:scripts",
 		"typecheck": "pnpm run typecheck:lib && pnpm run typecheck:test && pnpm run typecheck:test-d && pnpm run typecheck:scripts",
-		"typecheck:lib": "tsc -p src/tsconfig.json --noEmit",
-		"typecheck:test": "tsc -p test/tsconfig.json --noEmit",
-		"typecheck:test-d": "tsc -p test-d/tsconfig.json --noEmit",
-		"typecheck:scripts": "tsc -p tsconfig.scripts.json --noEmit",
+		"typecheck:lib": "tsrs -p src/tsconfig.json --noEmit",
+		"typecheck:test": "tsrs -p test/tsconfig.json --noEmit",
+		"typecheck:test-d": "tsrs -p test-d/tsconfig.json --noEmit",
+		"typecheck:scripts": "tsrs -p tsconfig.scripts.json --noEmit",
 		"lint": "pnpm typecheck && pnpm eslint",
 		"jest": "node --no-experimental-require-module --experimental-vm-modules --experimental-import-meta-resolve node_modules/jest/bin/jest.js --coverage --detectOpenHandles",
 		"test": "pnpm jest && pnpm tsd",
@@ -36,8 +36,8 @@
 		"@simplewebauthn/server": "13.2.2",
 		"@types/jest": "30.0.0",
 		"@types/node": "22.18.1",
-		"@typescript-eslint/eslint-plugin": "8.57.1",
-		"@typescript-eslint/parser": "8.57.1",
+		"@typescript-eslint/eslint-plugin": "8.76.0",
+		"@typescript-eslint/parser": "8.76.0",
 		"jest": "30.2.0",
 		"jest-fetch-mock": "3.0.3",
 		"jest-websocket-mock": "2.5.0",
@@ -46,7 +46,8 @@
 		"mock-socket": "9.3.1",
 		"ncp": "2.0.0",
 		"tsd": "0.33.0",
-		"typescript": "5.9.3"
+		"tsrs": "7.1.0-rc.4",
+		"typescript": "6.0.3"
 	},
 	"files": [
 		"built"

@@ -14,7 +14,7 @@ const checks = ['dependencies', 'optionalDependencies', 'devDependencies', 'peer
 // Standard list of deps that will *only* be used in development, and thus can always be removed
 const defaultPatterns = [
 	// Build tooling
-	/^@types\//, 'typescript', /^@swc\//, 'tsc-alias', 'rollup', /^@rollup\//, 'esbuild', 'sass', 'vite', /^vite-plugin-/,
+	/^@types\//, 'typescript', 'tsrs', 'vize', /^@swc\//, 'tsc-alias', 'rollup', /^@rollup\//, 'esbuild', 'sass', 'vite', /^vite-plugin-/,
 	// Lint tooling
 	'eslint', /^eslint-/, /^@typescript-eslint\//, '@misskey-dev/eslint-plugin', 'prettier',
 	// Test tooling

@@ -7,11 +7,11 @@
 	"main": "./built/lib/index.js",
 	"typings": "./built/lib/index.d.ts",
 	"scripts": {
-		"build": "tsc -p src/lib/tsconfig.json",
+		"build": "tsrs -p src/lib/tsconfig.json",
 		"typecheck-all": "pnpm run --no-bail typecheck:lib && pnpm run --no-bail typecheck:test",
 		"typecheck": "pnpm run typecheck:lib && pnpm run typecheck:test",
-		"typecheck:lib": "tsc -p src/lib/tsconfig.json --noEmit",
-		"typecheck:test": "tsc -p src/test/tsconfig.json --noEmit",
+		"typecheck:lib": "tsrs -p src/lib/tsconfig.json --noEmit",
+		"typecheck:test": "tsrs -p src/test/tsconfig.json --noEmit",
 		"lint": "pnpm run typecheck",
 		"jest": "cross-env NODE_ENV=test node --no-experimental-require-module --experimental-vm-modules --experimental-import-meta-resolve node_modules/jest/bin/jest.js --coverage --detectOpenHandles",
 		"test": "pnpm run jest"
@@ -52,7 +52,8 @@
 		"jest-worker": "30.1.0",
 		"ts-jest": "29.4.5",
 		"ts-node": "10.9.2",
-		"typescript": "5.9.3"
+		"tsrs": "7.1.0-rc.4",
+		"typescript": "6.0.3"
 	},
 	"sideEffects": false
 }

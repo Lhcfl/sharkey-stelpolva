@@ -59,7 +59,7 @@ async function buildSrc() {
 
 function buildDts() {
 	return execa(
-		'tsc',
+		'tsrs',
 		[
 			'--project', 'tsconfig.game.json',
 			'--outDir', 'built',

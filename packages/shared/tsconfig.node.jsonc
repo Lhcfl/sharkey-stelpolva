@@ -11,6 +11,7 @@
 		"lib": ["ESNext"],
 
 		// Checking
+		"types": ["node"],
 		"allowSyntheticDefaultImports": true,
 		"resolveJsonModule": true,
 		"noUnusedLocals": false, // allow unused imports to avoid merge conflicts
