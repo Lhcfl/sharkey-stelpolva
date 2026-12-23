@@ -15,7 +15,7 @@ import type { Options as SearchIndexOptions } from './lib/vite-plugin-create-sea
 const extensions = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.json', '.json5', '.svg', '.sass', '.scss', '.css', '.vue', '.wasm'];
 
 // https://github.com/rollup/plugins/issues/1541#issuecomment-3114729017
-const fix = <T>(f: { default: T }): T => f as unknown as T;
+const fix = <T>(f: T | { default: T }): T => f as unknown as T;
 
 /**
  * 検索インデックスの生成設定

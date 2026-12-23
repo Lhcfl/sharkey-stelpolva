@@ -4,8 +4,8 @@
  */
  
 import { HttpResponse, http } from 'msw';
-import { action } from '@storybook/addon-actions';
-import { expect, userEvent, within } from '@storybook/test';
+import { action } from 'storybook/actions';
+import { expect, userEvent, within } from 'storybook/test';
 import { commonHandlers } from '../../.storybook/mocks.js';
 import MkClickerGame from './MkClickerGame.vue';
 import type { StoryObj } from '@storybook/vue3';

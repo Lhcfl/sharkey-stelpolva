@@ -4,8 +4,8 @@
  */
  
 import { HttpResponse, http } from 'msw';
-import { action } from '@storybook/addon-actions';
-import { expect, userEvent, within } from '@storybook/test';
+import { action } from 'storybook/actions';
+import { expect, userEvent, within } from 'storybook/test';
 import { channel } from '../../.storybook/fakes.js';
 import { commonHandlers } from '../../.storybook/mocks.js';
 import MkChannelFollowButton from './MkChannelFollowButton.vue';

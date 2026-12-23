@@ -3,7 +3,7 @@ import type { RollupReplaceOptions } from '@rollup/plugin-replace';
 import type { Plugin } from 'rollup';
 
 // https://github.com/rollup/plugins/issues/1541#issuecomment-3114729017
-const fix = <T>(f: { default: T }): T => f as unknown as T;
+const fix = <T>(f: T | { default: T }): T => f as unknown as T;
 
 function iconsReplace(opts: RollupReplaceOptions): Plugin {
 	return fix(pluginReplace)({
