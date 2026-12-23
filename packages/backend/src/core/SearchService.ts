@@ -4,7 +4,7 @@
  */
 
 import { Inject, Injectable } from '@nestjs/common';
-import { Brackets, In, SelectQueryBuilder } from 'typeorm';
+import { Brackets, In } from 'typeorm';
 import { DI } from '@/di-symbols.js';
 import { type Config, FulltextSearchProvider } from '@/config.js';
 import { bindThis } from '@/decorators.js';
@@ -330,8 +330,17 @@ export class SearchService {
 		opts: SearchOpts,
 		pagination: SearchPagination,
 	): Promise<MiNote[]> {
-		const subSearch = async (makeQuery: (query: SelectQueryBuilder<MiNote>) => void) => {
+		const subSearch = async (column: 'text' | 'cw') => {
 			const query = this.queryService.makePaginationQuery(this.notesRepository.createQueryBuilder('note'), pagination.sinceId, pagination.untilId);
+
+			// Materialize the full-text matches first so the planner can't rescan the
+			// pgroonga index once per local user when filtering by host or joins.
+			const matchedQuery = this.notesRepository.createQueryBuilder('matchedNote')
+				.select('matchedNote.id', 'id')
+				.where(`matchedNote.${column} &@~ :q`, { q: searchWord });
+
+			query.addCommonTableExpression(matchedQuery, 'stpv_search_matched', { materialized: true });
+			query.andWhere('note.id IN (SELECT id FROM stpv_search_matched)');
 
 			if (opts.userId) {
 				query.andWhere('note.userId = :userId', { userId: opts.userId });
@@ -346,8 +355,6 @@ export class SearchService {
 				}));
 			}
 
-			makeQuery(query);
-
 			query
 				.innerJoinAndSelect('note.user', 'user')
 				.leftJoinAndSelect('note.reply', 'reply')
@@ -357,9 +364,9 @@ export class SearchService {
 
 			if (opts.host) {
 				if (opts.host === '.') {
-					query.andWhere('user.host IS NULL');
+					query.andWhere('note.userHost IS NULL');
 				} else {
-					query.andWhere('user.host = :host', { host: opts.host });
+					query.andWhere('note.userHost = :host', { host: opts.host });
 				}
 			}
 
@@ -399,12 +406,8 @@ export class SearchService {
 			...new Map(
 				(
 					await Promise.all([
-						subSearch((query) => {
-							query.andWhere('note.text &@~ :q', { q: searchWord });
-						}),
-						subSearch((query) => {
-							query.andWhere('note.cw &@~ :q', { q: searchWord });
-						}),
+						subSearch('text'),
+						subSearch('cw'),
 					])
 				)
 					.flatMap((e) => e)
