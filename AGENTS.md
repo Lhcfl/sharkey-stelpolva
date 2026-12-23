@@ -4,6 +4,7 @@
 通用文档见 `README.md`、`CONTRIBUTING.md`、`CONTRIBUTING.Sharkey.md`。
 
 - **commit message 用英文写，遵循 Conventional Commits 格式，并在前面加一个 emoji**，例如 `🐛 fix: ...`、`✨ feat: ...`、`🔧 chore: ...`。
+- **每完成一个功能，都把这次得到的教训和固定做法补进这个文件。**
 - `stpv-` 前缀的东西是本实例（Stelpolva）自己的定制，不是上游 Sharkey 的。
 - **所有持久的、需要保证唯一性的名字都要加 `stpv` 前缀** —— Redis 键与缓存名、数据库表名、
   迁移里的索引/约束名、接口路径、i18n 键。这样不会和上游撞名，fork 出问题时也能无痛回归上游。
@@ -24,6 +25,9 @@ pnpm migrate           # 跑数据库迁移
 
 **不要用 `pnpm dev` 排障。** 它的流程是「先 `clean` → 全量 `build` → 开 watch」，出问题时很难分清是构建坏了还是 watch 坏了。
 先用 `pnpm build` + `pnpm start` 确认是好的，再考虑 watch 模式。
+
+**截至 2026-12，`pnpm dev` 的 watch 重建不可靠**：改完前端后 `built/_frontend_vite_` 的 manifest/chunk
+可能不会更新。前端改动请走本文件第 2 节的完整构建流程并重启 `pnpm start`。
 
 **`devenv up` 必须常驻，不要给它加超时。** 它被 kill 掉的话 PG/Redis 会一起停，站点立刻 500
 （日志最后一行是 `database system is shut down`）。
@@ -156,6 +160,7 @@ pnpm run build-misskey-js-with-types
 
 会重新生成 `packages/misskey-js/src/autogen/{types,entities,endpoint}.ts` 和
 `packages/misskey-js/etc/misskey-js.api.md`，这些是**已提交的生成产物**，改了接口就要一起提交。
+这个命令同样要在 `devenv shell` 里跑，否则外部 Node 版本可能和 `re2` 原生模块不匹配而报错。
 
 前端这么用：
 
@@ -229,3 +234,23 @@ curl -s -X POST http://127.0.0.1:3000/api/some/endpoint \
 
 前端页面用 `agent_browser` 打开 `http://localhost:3000/...` 验证。注意 Misskey 的滚动容器是
 `._pageContainer` 而不是 `window`，`window.scrollTo` 没用。
+
+---
+
+## 11. 前端与实现习惯（教训记录）
+
+- 前端页面优先用 `PageWithHeader` + `<div class="_spacer" style="--MI_SPACER-w: ...;">`，不要手写
+  `MkStickyContainer` / `MkPageHeader` / `MkSpacer` 这一套。
+- 优先使用 Misskey 标准组件（`FormSection`、`FormSplit`、`MkInput`、`MkSelect`、`MkInfo`、`MkButton`、
+  `MkNotes` 等）和全局布局类（`_gaps_m`、`_gaps_s` 等），不要手写主题 CSS 变量；正确使用组件会自动适配主题。
+- `MkInfo` 里直接放内容，不要再包一层 `<p>`。
+- 注释一律用英文。
+- 不要过度设计前端异步：轻量 count 请求直接 watch 调用赋值即可，不要无必要地加 debounce、
+  `AbortController`、requestId 竞态控制。
+- 给 service 加成员函数要克制，尽量少加函数以免混淆上游与 fork；参数用命名参数对象。
+  能用统一入口就用统一入口，例如 `NoteDeleteService.stpvBulkAction({ user, sinceDate, untilDate, action, dryRun })`。
+- 批量/重数据库操作不要在 HTTP 请求里同步循环；走 `backgroundTask`。本 fork 的批量帖子操作统一任务
+  `stpv-bulk-notes`（`action: 'makePrivate' | 'delete'`, `dryRun`），接口是
+  `stpv/bulk-notes/count`、`stpv/bulk-notes/make-private`、`stpv/bulk-notes/delete`。
+- `notes/make-private` 是从 Firefish 继承的单条接口，保持不变，不要修改。
+- 危险操作要求用户输入的确认短语用固定英文字符串（如 `make private` / `delete`），不走 i18n。
