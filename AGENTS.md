@@ -3,7 +3,7 @@
 给在这个仓库里干活的 AI/新人看的。记录的是**踩过的坑和这个 fork 的固定做法**，不是通用 Misskey 文档。
 通用文档见 `README.md`、`CONTRIBUTING.md`、`CONTRIBUTING.Sharkey.md`。
 
-- **commit message 用英文写。**
+- **commit message 用英文写，遵循 Conventional Commits 格式，并在前面加一个 emoji**，例如 `🐛 fix: ...`、`✨ feat: ...`、`🔧 chore: ...`。
 - `stpv-` 前缀的东西是本实例（Stelpolva）自己的定制，不是上游 Sharkey 的。
 - **所有持久的、需要保证唯一性的名字都要加 `stpv` 前缀** —— Redis 键与缓存名、数据库表名、
   迁移里的索引/约束名、接口路径、i18n 键。这样不会和上游撞名，fork 出问题时也能无痛回归上游。
