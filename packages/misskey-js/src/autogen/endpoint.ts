@@ -331,8 +331,6 @@ import type {
 	EndpointRequest,
 	EndpointResponse,
 	EndpointsResponse,
-	EndpointsNotesMakePrivateManyCountRequest,
-	EndpointsNotesMakePrivateManyCountResponse,
 	FederationFollowersRequest,
 	FederationFollowersResponse,
 	FederationFollowingRequest,
@@ -532,7 +530,6 @@ import type {
 	NotesLocalTimelineRequest,
 	NotesLocalTimelineResponse,
 	NotesMakePrivateRequest,
-	NotesMakePrivateManyRequest,
 	NotesMentionsRequest,
 	NotesMentionsResponse,
 	NotesPollsRecommendationRequest,
@@ -614,6 +611,12 @@ import type {
 	SponsorsRequest,
 	SponsorsResponse,
 	StatsResponse,
+	StpvBulkNotesCountRequest,
+	StpvBulkNotesCountResponse,
+	StpvBulkNotesDeleteRequest,
+	StpvBulkNotesDeleteResponse,
+	StpvBulkNotesMakePrivateRequest,
+	StpvBulkNotesMakePrivateResponse,
 	StpvReactionsStatRequest,
 	StpvReactionsStatResponse,
 	StpvYearReviewGenerateRequest,
@@ -908,7 +911,6 @@ export type Endpoints = {
 	'emojis': { req: EmptyRequest; res: EmojisResponse };
 	'endpoint': { req: EndpointRequest; res: EndpointResponse };
 	'endpoints': { req: EmptyRequest; res: EndpointsResponse };
-	'endpoints/notes/make-private-many-count': { req: EndpointsNotesMakePrivateManyCountRequest; res: EndpointsNotesMakePrivateManyCountResponse };
 	'export-custom-emojis': { req: EmptyRequest; res: EmptyResponse };
 	'federation/followers': { req: FederationFollowersRequest; res: FederationFollowersResponse };
 	'federation/following': { req: FederationFollowingRequest; res: FederationFollowingResponse };
@@ -1043,7 +1045,6 @@ export type Endpoints = {
 	'notes/like': { req: NotesLikeRequest; res: EmptyResponse };
 	'notes/local-timeline': { req: NotesLocalTimelineRequest; res: NotesLocalTimelineResponse };
 	'notes/make-private': { req: NotesMakePrivateRequest; res: EmptyResponse };
-	'notes/make-private-many': { req: NotesMakePrivateManyRequest; res: EmptyResponse };
 	'notes/mentions': { req: NotesMentionsRequest; res: NotesMentionsResponse };
 	'notes/polls/recommendation': { req: NotesPollsRecommendationRequest; res: NotesPollsRecommendationResponse };
 	'notes/polls/refresh': { req: NotesPollsRefreshRequest; res: EmptyResponse };
@@ -1103,6 +1104,9 @@ export type Endpoints = {
 	'server-info': { req: EmptyRequest; res: ServerInfoResponse };
 	'sponsors': { req: SponsorsRequest; res: SponsorsResponse };
 	'stats': { req: EmptyRequest; res: StatsResponse };
+	'stpv/bulk-notes/count': { req: StpvBulkNotesCountRequest; res: StpvBulkNotesCountResponse };
+	'stpv/bulk-notes/delete': { req: StpvBulkNotesDeleteRequest; res: StpvBulkNotesDeleteResponse };
+	'stpv/bulk-notes/make-private': { req: StpvBulkNotesMakePrivateRequest; res: StpvBulkNotesMakePrivateResponse };
 	'stpv/reactions-stat': { req: StpvReactionsStatRequest; res: StpvReactionsStatResponse };
 	'stpv/year-review/generate': { req: StpvYearReviewGenerateRequest; res: StpvYearReviewGenerateResponse };
 	'stpv/year-review/show': { req: StpvYearReviewShowRequest; res: StpvYearReviewShowResponse };

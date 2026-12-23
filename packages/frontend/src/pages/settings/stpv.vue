@@ -177,7 +177,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 		<template #label>{{ i18n.ts.operations }}</template>
 		<div class="_gaps_m">
 			<div class="_gaps_s">
-				<MkButton link to="/make-private-many"><i class="ph-eye-slash ph-bold ph-lg"></i> {{ i18n.ts.makePrivate.bulkText }}</MkButton>
+				<MkButton link to="/stpv/bulk-notes"><i class="ph-list-checks ph-bold ph-lg"></i> {{ i18n.ts.stpvBulkNotes.title }}</MkButton>
 			</div>
 			<div class="_gaps_s">
 				<MkButton link :to="`/stpv/reactions-stat`"><i class="ph-chart-bar ph-bold ph-lg"></i> {{ i18n.ts.stpvReactionsStat }} </MkButton>

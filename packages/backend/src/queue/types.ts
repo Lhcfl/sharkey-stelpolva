@@ -444,7 +444,8 @@ export type BackgroundTaskJobData =
 	PostSuspendBackgroundTask |
 	PostUnsuspendBackgroundTask |
 	DeleteApLogsBackgroundTask |
-	YearReviewBackgroundTask;
+	YearReviewBackgroundTask |
+	StpvBulkNotesBackgroundTask;
 
 export type UpdateUserBackgroundTask = {
 	type: 'update-user';
@@ -456,6 +457,14 @@ export type YearReviewBackgroundTask = {
 	userId: string;
 	targetYear: number;
 	tzOffset: number;
+};
+
+export type StpvBulkNotesBackgroundTask = {
+	type: 'stpv-bulk-notes';
+	action: 'makePrivate' | 'delete';
+	userId: string;
+	sinceDate: number;
+	untilDate: number;
 };
 
 export type UpdateFeaturedBackgroundTask = {

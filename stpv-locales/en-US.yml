@@ -19,6 +19,32 @@ makePrivate:
   manyWarn: Do you really want to make these {count} posts private in batches? This operation is irreversible and your posts will only be visible to you forever (really!)
   didStart: The making-private process has started
   bulkText: Bulk make posts private
+stpvBulkNotes:
+  title: "Bulk note actions"
+  action: "Action"
+  range: "Date range"
+  confirm: "Confirmation"
+  confirmInput: "Confirmation text"
+  dangerTip: "Enter `{text}` to confirm this operation"
+  previewHint: "Only notes near the start and end of the selected range are shown"
+  previewFrom: "From {date}"
+  previewTo: "To {date}"
+stpvBulkAction:
+  cooldown: "You are doing that too often. Please wait a while and try again."
+  tooManyNotes: "Too many notes selected. At most {max} notes can be processed at once."
+  noNotes: "There are no notes to process in the selected date range."
+  failed: "Operation failed"
+stpvDeleteMany:
+  text: "Bulk delete"
+  description: "Deleting a post is permanent. It will also delete all replies, renotes, and reactions, and send deletion requests to remote servers."
+  warn: "Deleting posts in batches is a **permanent, irreversible** process that also deletes all replies and renotes, and puts a certain amount of load on the server. Please proceed with caution. You can only bulk delete posts once an hour."
+  sinceDate: "Since Date"
+  untilDate: "Until Date"
+  manyCount: "There are {count} posts that will be deleted"
+  textmany: "Delete posts!"
+  manyWarn: "Do you really want to delete these {count} posts in batches? This operation is irreversible, and these posts and all replies to them will be permanently deleted (really!)"
+  didStart: "The deletion process has started in the background"
+  bulkText: "Bulk delete posts"
 _stpvPlus:
   title: Stelpolva Plus Settings
   info: These settings are added by Sharkey Stelpolva and are not available in normal Sharkey instances.

@@ -38,6 +38,8 @@ import { Deduplicator } from '@/misc/deduplicator.js';
 import { CountingSet } from '@/misc/CountingSet.js';
 import { CacheService } from '@/core/CacheService.js';
 
+export const STPV_BULK_NOTE_LIMIT = 15000;
+
 @Injectable()
 export class NoteDeleteService {
 	constructor(
@@ -228,28 +230,61 @@ export class NoteDeleteService {
 		await this.delete(user, note, deleter, false, { makePrivate: true });
 	}
 
-	async makePrivateMany(user: MiUser, sinceDate: number, untilDate: number, countOnly = false) {
-		const untilId = this.idService.gen(untilDate);
+	@bindThis
+	async stpvBulkAction(params: {
+		user: MiUser;
+		sinceDate: number;
+		untilDate: number;
+		action: 'makePrivate' | 'delete';
+		dryRun: boolean;
+	}): Promise<number> {
+		const { user, sinceDate, untilDate, action, dryRun } = params;
 		const sinceId = this.idService.gen(sinceDate);
-		const query = this.notesRepository.createQueryBuilder()
-			.where('"userId" = :userId', { userId: user.id })
-			.andWhere('NOT visibility = \'specified\'')
-			.andWhere('id < :untilId', { untilId })
-			.andWhere('id > :sinceId', { sinceId });
+		const untilId = this.idService.gen(untilDate);
 
-		if (countOnly) {
-			return query.getCount();
-		} else {
-			if (await query.getCount() > 1500) {
-				throw new Error('too many notes, the max is 1500');
-			}
-			const shouldMakePrivateNotes = await query.getMany();
-			for (const note of shouldMakePrivateNotes) {
-				await this.makePrivate(user, note);
-				await new Promise(resolve => setTimeout(resolve, 500)); // wait for a while to avoid flooding the database
-			}
-			return shouldMakePrivateNotes.length;
+		const rangeQuery = this.notesRepository.createQueryBuilder('note')
+			.where('note.userId = :userId', { userId: user.id })
+			.andWhere('note.id > :sinceId', { sinceId })
+			.andWhere('note.id < :untilId', { untilId });
+
+		if (action === 'makePrivate') {
+			rangeQuery.andWhere('note.visibility != :specified', { specified: 'specified' });
 		}
+
+		if (dryRun) {
+			return await rangeQuery.getCount();
+		}
+
+		const DELAY_MS = 500;
+		let processed = 0;
+
+		const query = this.notesRepository.createQueryBuilder('note')
+			.where('note.userId = :userId', { userId: user.id })
+			.andWhere('note.id > :sinceId', { sinceId })
+			.andWhere('note.id < :untilId', { untilId })
+			.orderBy('note.id', 'DESC')
+			.limit(1);
+
+		if (action === 'makePrivate') {
+			query.andWhere('note.visibility != :specified', { specified: 'specified' });
+		}
+
+		while (true) {
+			const note = await query.getOne();
+			if (note == null) break;
+
+			if (action === 'makePrivate') {
+				await this.makePrivate(user, note);
+			} else {
+				await this.delete(user, note);
+			}
+			processed++;
+
+			// wait for a while to avoid flooding the database
+			await this.timeService.startPromiseTimer(DELAY_MS);
+		}
+
+		return processed;
 	}
 
 	@bindThis

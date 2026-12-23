@@ -846,6 +846,15 @@ export class QueueService implements OnModuleInit, OnApplicationBootstrap {
 		);
 	}
 
+	@bindThis
+	public async createStpvBulkNotesJob(action: 'makePrivate' | 'delete', userId: string, sinceDate: number, untilDate: number) {
+		// Deduplicate bulk jobs so only one runs per user at a time
+		return await this.createBackgroundTask(
+			{ type: 'stpv-bulk-notes', action, userId, sinceDate, untilDate },
+			`${action}_${userId}`,
+		);
+	}
+
 	/**
 	 * 这个 (用户, 年份) 是不是正有一份年度总结在排队/跑着。
 	 * 用于 `stpv/year-review/show` 区分「还没生成过」和「正在生成」。

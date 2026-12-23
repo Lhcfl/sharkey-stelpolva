@@ -20,6 +20,7 @@ import type {
 	PostUnsuspendBackgroundTask,
 	DeleteApLogsBackgroundTask,
 	YearReviewBackgroundTask,
+	StpvBulkNotesBackgroundTask,
 } from '@/queue/types.js';
 import { ApPersonService } from '@/core/activitypub/models/ApPersonService.js';
 import { QueueLoggerService } from '@/queue/QueueLoggerService.js';
@@ -46,6 +47,7 @@ import { isRemoteUser } from '@/models/User.js';
 import { errorCodes, IdentifiableError } from '@/misc/identifiable-error.js';
 import { TimeService } from '@/global/TimeService.js';
 import { YearReviewService } from '@/core/YearReviewService.js';
+import { NoteDeleteService } from '@/core/NoteDeleteService.js';
 import { bindThis } from '@/decorators.js';
 
 @Injectable()
@@ -85,6 +87,7 @@ export class BackgroundTaskProcessorService {
 		private readonly apLogService: ApLogService,
 		private readonly timeService: TimeService,
 		private readonly yearReviewService: YearReviewService,
+		private readonly noteDeleteService: NoteDeleteService,
 
 		queueLoggerService: QueueLoggerService,
 	) {
@@ -122,6 +125,8 @@ export class BackgroundTaskProcessorService {
 			return await this.processDeleteApLogs(job);
 		} else if (job.type === 'year-review') {
 			return await this.processYearReview(job);
+		} else if (job.type === 'stpv-bulk-notes') {
+			return await this.processStpvBulkNotes(job);
 		} else {
 			const type = (job as { type: string }).type;
 			this.logger.warn(`Can't process unknown job type "${type}"; this is likely a bug. Full job data:`, job);
@@ -347,6 +352,21 @@ export class BackgroundTaskProcessorService {
 		await this.userSuspendService.postUnsuspend(user);
 
 		return 'ok';
+	}
+
+	private async processStpvBulkNotes(task: StpvBulkNotesBackgroundTask): Promise<string> {
+		const user = await this.cacheService.findOptionalUserById(task.userId);
+		if (!user || user.isDeleted) return `Skipping stpv-bulk-notes task: user ${task.userId} has been deleted`;
+
+		const count = await this.noteDeleteService.stpvBulkAction({
+			user,
+			sinceDate: task.sinceDate,
+			untilDate: task.untilDate,
+			action: task.action,
+			dryRun: false,
+		});
+		this.logger.info(`stpv-bulk-notes (${task.action}): processed ${count} notes for user ${task.userId}`);
+		return `ok (${count})`;
 	}
 
 	private async processDeleteApLogs(task: DeleteApLogsBackgroundTask): Promise<string> {

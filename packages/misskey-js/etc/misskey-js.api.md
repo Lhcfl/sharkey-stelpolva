@@ -1519,12 +1519,6 @@ export type Endpoints = Overwrite<Endpoints_2, {
 }>;
 
 // @public (undocumented)
-type EndpointsNotesMakePrivateManyCountRequest = operations['endpoints___notes___make-private-many-count']['requestBody']['content']['application/json'];
-
-// @public (undocumented)
-type EndpointsNotesMakePrivateManyCountResponse = operations['endpoints___notes___make-private-many-count']['responses']['200']['content']['application/json'];
-
-// @public (undocumented)
 type EndpointsResponse = operations['endpoints']['responses']['200']['content']['application/json'];
 
 declare namespace entities {
@@ -1886,8 +1880,6 @@ declare namespace entities {
         EndpointRequest,
         EndpointResponse,
         EndpointsResponse,
-        EndpointsNotesMakePrivateManyCountRequest,
-        EndpointsNotesMakePrivateManyCountResponse,
         FederationFollowersRequest,
         FederationFollowersResponse,
         FederationFollowingRequest,
@@ -2087,7 +2079,6 @@ declare namespace entities {
         NotesLocalTimelineRequest,
         NotesLocalTimelineResponse,
         NotesMakePrivateRequest,
-        NotesMakePrivateManyRequest,
         NotesMentionsRequest,
         NotesMentionsResponse,
         NotesPollsRecommendationRequest,
@@ -2169,6 +2160,12 @@ declare namespace entities {
         SponsorsRequest,
         SponsorsResponse,
         StatsResponse,
+        StpvBulkNotesCountRequest,
+        StpvBulkNotesCountResponse,
+        StpvBulkNotesDeleteRequest,
+        StpvBulkNotesDeleteResponse,
+        StpvBulkNotesMakePrivateRequest,
+        StpvBulkNotesMakePrivateResponse,
         StpvReactionsStatRequest,
         StpvReactionsStatResponse,
         StpvYearReviewGenerateRequest,
@@ -3316,9 +3313,6 @@ type NotesLocalTimelineRequest = operations['notes___local-timeline']['requestBo
 type NotesLocalTimelineResponse = operations['notes___local-timeline']['responses']['200']['content']['application/json'];
 
 // @public (undocumented)
-type NotesMakePrivateManyRequest = operations['notes___make-private-many']['requestBody']['content']['application/json'];
-
-// @public (undocumented)
 type NotesMakePrivateRequest = operations['notes___make-private']['requestBody']['content']['application/json'];
 
 // @public (undocumented)
@@ -3576,7 +3570,7 @@ type PureRenote = Omit<Note, 'renote' | 'renoteId' | 'reply' | 'replyId' | 'text
 } & NonNullableRecord<Pick<Note, 'renote' | 'renoteId'>>;
 
 // @public (undocumented)
-const QUEUE_TYPES: readonly ["system", "endedPollNotification", "deliver", "inbox", "db", "relationship", "objectStorage", "userWebhookDeliver", "systemWebhookDeliver", "scheduleNotePost", "backgroundTask"];
+const QUEUE_TYPES: readonly ['system', 'endedPollNotification', 'deliver', 'inbox', 'db', 'relationship', 'objectStorage', 'userWebhookDeliver', 'systemWebhookDeliver', 'scheduleNotePost', 'backgroundTask'];
 
 // @public (undocumented)
 type QueueCount = components['schemas']['QueueCount'];
@@ -3827,6 +3821,24 @@ type SponsorsResponse = operations['sponsors']['responses']['200']['content']['a
 
 // @public (undocumented)
 type StatsResponse = operations['stats']['responses']['200']['content']['application/json'];
+
+// @public (undocumented)
+type StpvBulkNotesCountRequest = operations['stpv___bulk-notes___count']['requestBody']['content']['application/json'];
+
+// @public (undocumented)
+type StpvBulkNotesCountResponse = operations['stpv___bulk-notes___count']['responses']['200']['content']['application/json'];
+
+// @public (undocumented)
+type StpvBulkNotesDeleteRequest = operations['stpv___bulk-notes___delete']['requestBody']['content']['application/json'];
+
+// @public (undocumented)
+type StpvBulkNotesDeleteResponse = operations['stpv___bulk-notes___delete']['responses']['200']['content']['application/json'];
+
+// @public (undocumented)
+type StpvBulkNotesMakePrivateRequest = operations['stpv___bulk-notes___make-private']['requestBody']['content']['application/json'];
+
+// @public (undocumented)
+type StpvBulkNotesMakePrivateResponse = operations['stpv___bulk-notes___make-private']['responses']['200']['content']['application/json'];
 
 // @public (undocumented)
 type StpvReactionsStatRequest = operations['stpv___reactions-stat']['requestBody']['content']['application/json'];

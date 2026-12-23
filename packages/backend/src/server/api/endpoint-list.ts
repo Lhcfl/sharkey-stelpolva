@@ -15,8 +15,9 @@ export * as 'stpv/reactions-stat' from './endpoints/stpv/reactions-stat.js';
 export * as 'stpv/year-review/show' from './endpoints/stpv/year-review/show.js';
 export * as 'stpv/year-review/generate' from './endpoints/stpv/year-review/generate.js';
 export * as 'notes/make-private' from './endpoints/notes/make-private.js';
-export * as 'notes/make-private-many' from './endpoints/notes/make-private-many.js';
-export * as 'endpoints/notes/make-private-many-count' from './endpoints/notes/make-private-many-count.js';
+export * as 'stpv/bulk-notes/delete' from './endpoints/stpv/bulk-notes/delete.js';
+export * as 'stpv/bulk-notes/make-private' from './endpoints/stpv/bulk-notes/make-private.js';
+export * as 'stpv/bulk-notes/count' from './endpoints/stpv/bulk-notes/count.js';
 // STPV END
 
 export * as 'admin/abuse-report/notification-recipient/create' from './endpoints/admin/abuse-report/notification-recipient/create.js';

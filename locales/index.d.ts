@@ -13840,6 +13840,104 @@ export interface Locale extends ILocale {
          */
         "bulkText": string;
     };
+    "stpvBulkNotes": {
+        /**
+         * 批量操作帖子
+         */
+        "title": string;
+        /**
+         * 操作类型
+         */
+        "action": string;
+        /**
+         * 时间范围
+         */
+        "range": string;
+        /**
+         * 确认操作
+         */
+        "confirm": string;
+        /**
+         * 确认文本
+         */
+        "confirmInput": string;
+        /**
+         * 请输入 `{text}` 以确认操作
+         */
+        "dangerTip": ParameterizedString<"text">;
+        /**
+         * 仅展示所选范围内起止时间附近的几条帖子
+         */
+        "previewHint": string;
+        /**
+         * From {date}
+         */
+        "previewFrom": ParameterizedString<"date">;
+        /**
+         * To {date}
+         */
+        "previewTo": ParameterizedString<"date">;
+    };
+    "stpvBulkAction": {
+        /**
+         * 操作太频繁了，请稍后再试。
+         */
+        "cooldown": string;
+        /**
+         * 选中的帖子太多了，一次最多只能处理 {max} 条。
+         */
+        "tooManyNotes": ParameterizedString<"max">;
+        /**
+         * 所选时间段内没有需要处理的帖子。
+         */
+        "noNotes": string;
+        /**
+         * 操作失败
+         */
+        "failed": string;
+    };
+    "stpvDeleteMany": {
+        /**
+         * 批量删除
+         */
+        "text": string;
+        /**
+         * 删除帖子是永久操作，会连带删除所有回复、转发和反应，并向远程服务器发送删除请求。
+         */
+        "description": string;
+        /**
+         * 批量删除帖子是**永久的、不可逆**的过程，会连带删除所有回复、转发等，并对服务器造成较大负载。请谨慎操作。你每小时只能批量删除一次帖子。
+         */
+        "warn": string;
+        /**
+         * 开始日期
+         */
+        "sinceDate": string;
+        /**
+         * 结束日期
+         */
+        "untilDate": string;
+        /**
+         * 共有 {count} 个帖子将会被删除
+         */
+        "manyCount": ParameterizedString<"count">;
+        /**
+         * 批量删除！
+         */
+        "textmany": string;
+        /**
+         * 真的要批量删除这 {count} 个帖子吗？这个操作不可逆，这些帖子以及回复它们的帖子都会被永久删除（真的！）
+         */
+        "manyWarn": ParameterizedString<"count">;
+        /**
+         * 删除任务已开始，将在后台逐步处理
+         */
+        "didStart": string;
+        /**
+         * 批量删除帖子
+         */
+        "bulkText": string;
+    };
     "_stpvPlus": {
         /**
          * Stelpolva Plus 设置

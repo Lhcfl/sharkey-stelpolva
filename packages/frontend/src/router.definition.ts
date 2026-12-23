@@ -620,7 +620,15 @@ export const ROUTE_DEF = [{
 	loginRequired: false,
 }, {
 	path: '/make-private-many',
-	component: page(() => import('@/pages/make-private-many.vue')),
+	redirect: '/stpv/bulk-notes',
+	loginRequired: true,
+}, {
+	path: '/stpv/delete-many',
+	redirect: '/stpv/bulk-notes',
+	loginRequired: true,
+}, {
+	path: '/stpv/bulk-notes',
+	component: page(() => import('@/pages/stpv/bulk-notes.vue')),
 	loginRequired: true,
 }, {
 	path: '/stpv/reactions-stat',

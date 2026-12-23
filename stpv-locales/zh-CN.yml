@@ -16,6 +16,32 @@ makePrivate:
   manyWarn: "真的要批量私密化这 {count} 个帖子吗？这个操作不可逆，你的这些帖子会永远只有你自己可见（真的！）"
   didStart: "私密化进程已经开始"
   bulkText: "批量私密化帖子"
+stpvBulkNotes:
+  title: "批量操作帖子"
+  action: "操作类型"
+  range: "时间范围"
+  confirm: "确认操作"
+  confirmInput: "确认文本"
+  dangerTip: "请输入 `{text}` 以确认操作"
+  previewHint: "仅展示所选范围内起止时间附近的几条帖子"
+  previewFrom: "From {date}"
+  previewTo: "To {date}"
+stpvBulkAction:
+  cooldown: "操作太频繁了，请稍后再试。"
+  tooManyNotes: "选中的帖子太多了，一次最多只能处理 {max} 条。"
+  noNotes: "所选时间段内没有需要处理的帖子。"
+  failed: "操作失败"
+stpvDeleteMany:
+  text: "批量删除"
+  description: "删除帖子是永久操作，会连带删除所有回复、转发和反应，并向远程服务器发送删除请求。"
+  warn: "批量删除帖子是**永久的、不可逆**的过程，会连带删除所有回复、转发等，并对服务器造成较大负载。请谨慎操作。你每小时只能批量删除一次帖子。"
+  sinceDate: "开始日期"
+  untilDate: "结束日期"
+  manyCount: "共有 {count} 个帖子将会被删除"
+  textmany: "批量删除！"
+  manyWarn: "真的要批量删除这 {count} 个帖子吗？这个操作不可逆，这些帖子以及回复它们的帖子都会被永久删除（真的！）"
+  didStart: "删除任务已开始，将在后台逐步处理"
+  bulkText: "批量删除帖子"
 _stpvPlus:
   title: Stelpolva Plus 设置
   info: 这些设置是 Sharkey Stelpolva 添加的设置，是普通Sharkey实例没有的。
