@@ -28,6 +28,7 @@ export class NoteEdit {
 	@JoinColumn()
 	public note: MiNote | null;
 
+	@Index('IDX_stpvpatch_note_edit_userId')
 	@Column({
 		...id(),
 		comment: 'The ID of author.',
@@ -40,6 +41,7 @@ export class NoteEdit {
 	@JoinColumn()
 	public user: MiUser | null;
 
+	@Index('IDX_stpvpatch_note_edit_renoteId')
 	@Column({
 		...id(),
 		nullable: true,
@@ -53,6 +55,7 @@ export class NoteEdit {
 	@JoinColumn()
 	public renote: MiNote | null;
 
+	@Index('IDX_stpvpatch_note_edit_replyId')
 	@Column({
 		...id(),
 		nullable: true,

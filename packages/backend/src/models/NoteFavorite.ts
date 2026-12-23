@@ -24,6 +24,7 @@ export class MiNoteFavorite {
 	@JoinColumn()
 	public user: MiUser | null;
 
+	@Index('IDX_stpvpatch_note_favorite_noteId')
 	@Column(id())
 	public noteId: MiNote['id'];
 

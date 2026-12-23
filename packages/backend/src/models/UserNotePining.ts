@@ -24,6 +24,7 @@ export class MiUserNotePining {
 	@JoinColumn()
 	public user: MiUser | null;
 
+	@Index('IDX_stpvpatch_user_note_pining_noteId')
 	@Column(id())
 	public noteId: MiNote['id'];
 

@@ -24,6 +24,7 @@ export class MiPromoRead {
 	@JoinColumn()
 	public user: MiUser | null;
 
+	@Index('IDX_stpvpatch_promo_read_noteId')
 	@Column(id())
 	public noteId: MiNote['id'];
 
