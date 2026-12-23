@@ -235,6 +235,10 @@ curl -s -X POST http://127.0.0.1:3000/api/some/endpoint \
 前端页面用 `agent_browser` 打开 `http://localhost:3000/...` 验证。注意 Misskey 的滚动容器是
 `._pageContainer` 而不是 `window`，`window.scrollTo` 没用。
 
+测试 tsconfig 的固定做法：不要覆盖基础配置的 `types`（否则会丢 jest / vite 全局类型），测试包要显式把需要的类型加进去；
+前端测试不要改回 `NodeNext`，继承 `tsconfig.vue.json` 的 Bundler 解析；`backend/test/tsconfig.json` 要设置
+`rootDir: "../"` 才能包含 `src`；Storybook 的 tsconfig 在 `packages/frontend/.storybook/tsconfig.json`。
+
 ---
 
 ## 11. 前端与实现习惯（教训记录）

@@ -2,6 +2,7 @@
 	"$schema": "https://json.schemastore.org/tsconfig",
 	"extends": "../../shared/tsconfig.lib.jsonc",
 	"compilerOptions": {
+		"types": ["jest", "node"],
 		"outDir": "../temp/built/test-d/",
 		"rootDir": "."
 	},

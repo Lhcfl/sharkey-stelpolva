@@ -5,7 +5,7 @@ const en = yaml.load(fs.readFileSync("sharkey-locales/en-US.yml").toString());
 
 const lang = process.argv[process.argv.length - 1]
 console.log("Reading", lang, "defination...");
-const another = yaml.load(fs.readFileSync(`sharkey-locales/${lang}.yml`));
+const another = yaml.load(fs.readFileSync(`sharkey-locales/${lang}.yml`).toString());
 
 function deepCompare(obj1, obj2) {
 	for (const k of Object.keys(obj1)) {

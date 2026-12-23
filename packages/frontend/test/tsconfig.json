@@ -2,9 +2,6 @@
 	"$schema": "https://json.schemastore.org/tsconfig",
 	"extends": "../tsconfig.vue.json",
 	"compilerOptions": {
-		"module": "NodeNext",
-		"moduleResolution": "NodeNext",
-		"rootDir": "../",
 		"paths": {
 			"@/*": ["../src/*"],
 			"@@/*": ["../../frontend-shared/*"]
@@ -15,7 +12,7 @@
 			"../node_modules/@vue-macros",
 			"../node_modules"
 		],
-		"types": ["node"]
+		"types": ["node", "vite/client", "vitest/importMeta"]
 	},
 	"include": [
 		"../lib/**/*.ts",

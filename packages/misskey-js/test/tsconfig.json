@@ -3,6 +3,7 @@
 	"extends": "../../shared/tsconfig.lib.jsonc",
 	"compilerOptions": {
 		// Checking
+		"types": ["jest", "node"],
 		"rootDir": ".",
 
 		// Output

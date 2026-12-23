@@ -18,7 +18,7 @@
 		"typecheck:vue": "tsrs --runExternalCode -p tsconfig.vue.json --noEmit",
 		"typecheck:test": "tsrs --runExternalCode -p test/tsconfig.json --noEmit",
 		"typecheck:scripts": "tsrs -p tsconfig.scripts.json --noEmit",
-		"typecheck:storybook": "tsrs -p .storybook/tsconfig.storybook.json --noEmit",
+		"typecheck:storybook": "tsrs -p .storybook/tsconfig.json --noEmit",
 		"eslint": "eslint --quiet --cache -c eslint.config.js .",
 		"lint": "pnpm typecheck && pnpm eslint"
 	},
