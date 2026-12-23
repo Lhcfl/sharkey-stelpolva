@@ -14,22 +14,35 @@ RUN corepack enable
 
 WORKDIR /sharkey
 
-COPY --link . ./
+# Copy dependency manifests first so source changes don't invalidate pnpm install
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
+COPY locales/package.json ./locales/package.json
+COPY packages/backend/package.json ./packages/backend/package.json
+COPY packages/frontend/package.json ./packages/frontend/package.json
+COPY packages/frontend-embed/package.json ./packages/frontend-embed/package.json
+COPY packages/frontend-shared/package.json ./packages/frontend-shared/package.json
+COPY packages/megalodon/package.json ./packages/megalodon/package.json
+COPY packages/misskey-bubble-game/package.json ./packages/misskey-bubble-game/package.json
+COPY packages/misskey-js/package.json ./packages/misskey-js/package.json
+COPY packages/misskey-js/generator/package.json ./packages/misskey-js/generator/package.json
+COPY packages/misskey-reversi/package.json ./packages/misskey-reversi/package.json
+COPY packages/shared/package.json ./packages/shared/package.json
+COPY packages/stub/package.json ./packages/stub/package.json
+COPY packages/sw/package.json ./packages/sw/package.json
 
-RUN git submodule update --init --recursive
 RUN pnpm config set fetch-retries 5
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store,sharing=locked \
 	pnpm i --frozen-lockfile --aggregate-output
+
+COPY --link . ./
+
+RUN git submodule update --init --recursive
 RUN pnpm build
-RUN node scripts/trim-deps.js
-RUN mv packages/frontend/assets sharkey-assets
-RUN mv packages/frontend-embed/assets sharkey-embed-assets
-RUN --mount=type=cache,target=/root/.local/share/pnpm/store,sharing=locked \
-	pnpm prune
-# Remove frontend packages (already built into root)
-RUN rm -r node_modules packages/frontend packages/frontend-shared packages/frontend-embed packages/sw locales
-# Remove dev packages (no longer needed)
-RUN rm -r packages/shared packages/misskey-js/generator
+RUN node scripts/trim-deps.js \
+	&& mv packages/frontend/assets sharkey-assets \
+	&& mv packages/frontend-embed/assets sharkey-embed-assets \
+	&& rm -r node_modules packages/frontend packages/frontend-shared packages/frontend-embed packages/sw locales \
+	&& rm -r packages/shared packages/misskey-js/generator
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store,sharing=locked \
 	pnpm i --prod --frozen-lockfile --aggregate-output
 RUN rm -rf .git
