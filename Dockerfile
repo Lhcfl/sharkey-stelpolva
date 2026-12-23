@@ -38,9 +38,11 @@ COPY --link . ./
 
 RUN git submodule update --init --recursive
 RUN pnpm build
-RUN node scripts/trim-deps.js \
+RUN --mount=type=cache,target=/root/.local/share/pnpm/store,sharing=locked \
+	node scripts/trim-deps.js \
 	&& mv packages/frontend/assets sharkey-assets \
 	&& mv packages/frontend-embed/assets sharkey-embed-assets \
+	&& pnpm prune \
 	&& rm -r node_modules packages/frontend packages/frontend-shared packages/frontend-embed packages/sw locales \
 	&& rm -r packages/shared packages/misskey-js/generator
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store,sharing=locked \
