@@ -289,8 +289,8 @@ function onDrop(ev: DragEvent) {
 		const droppedFolder = JSON.parse(driveFolder);
 
 		// 移動先が自分自身ならreject
-		if (folder.value && droppedFolder.id === folder.value.id) return false;
-		if (folders.value.some(f => f.id === droppedFolder.id)) return false;
+		if (folder.value && droppedFolder.id === folder.value.id) return;
+		if (folders.value.some(f => f.id === droppedFolder.id)) return;
 		removeFolder(droppedFolder.id);
 		misskeyApi('drive/folders/update', {
 			folderId: droppedFolder.id,

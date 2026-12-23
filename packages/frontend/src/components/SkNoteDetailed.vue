@@ -197,7 +197,7 @@ Detailed view of a note in the Sharkey style. Used when opening a note onto its 
 			</div> -->
 			<MkPagination ref="repliesPagingComponent" :pagination="repliesPagination">
 				<template #default="{ items }">
-					<SkNoteSub v-for="note in items" :key="note.id" :note="note" :class="$style.reply" :detail="true" :expandAllCws="props.expandAllCws" :onDeleteCallback0="removeReply" :isReply="true" @expandMute="n => emit('expandMute', n)"/>
+					<SkNoteSub v-for="note in items" :key="note.id" :note="note as Misskey.entities.Note" :class="$style.reply" :detail="true" :expandAllCws="props.expandAllCws" :onDeleteCallback0="removeReply" :isReply="true" @expandMute="n => emit('expandMute', n)"/>
 				</template>
 			</MkPagination>
 		</div>
@@ -215,7 +215,7 @@ Detailed view of a note in the Sharkey style. Used when opening a note onto its 
 		<div v-if="tab === 'quotes'">
 			<MkPagination ref="quotesPagingComponent" :pagination="quotesPagination">
 				<template #default="{ items }">
-					<SkNoteSub v-for="note in items" :key="note.id" :note="note" :class="$style.reply" :detail="true" :expandAllCws="props.expandAllCws" :onDeleteCallback="removeReply" :isReply="true"/>
+					<SkNoteSub v-for="note in items" :key="note.id" :note="note as Misskey.entities.Note" :class="$style.reply" :detail="true" :expandAllCws="props.expandAllCws" :onDeleteCallback="removeReply" :isReply="true"/>
 				</template>
 			</MkPagination>
 			<!-- <div v-if="!quotesLoaded" style="padding: 16px">
@@ -478,7 +478,7 @@ useTooltip(renoteButton, async (showing) => {
 		showing,
 		users,
 		count: appearNote.value.renoteCount,
-		targetElement: renoteButton.value,
+		targetElement: renoteButton.value!,
 	}, {
 		closed: () => dispose(),
 	});
@@ -499,7 +499,7 @@ useTooltip(quoteButton, async (showing) => {
 		showing,
 		users,
 		count: appearNote.value.renoteCount,
-		targetElement: quoteButton.value,
+		targetElement: quoteButton.value!,
 	}, {
 		closed: () => dispose(),
 	});
@@ -649,7 +649,7 @@ function reply(): void {
 	showMovedDialog();
 	os.post({
 		reply: appearNote.value,
-		channel: appearNote.value.channel,
+		channel: appearNote.value.channel ?? undefined,
 	}).then(() => {
 		focus();
 	});

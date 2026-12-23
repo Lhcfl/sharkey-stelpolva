@@ -12,7 +12,7 @@ export async function lookupUser() {
 	const { canceled, result } = await os.inputText({
 		title: i18n.ts.usernameOrUserId,
 	});
-	if (canceled) return;
+	if (canceled || result == null) return;
 
 	const show = (user) => {
 		os.pageWindow(`/admin/user/${user.id}`);
@@ -49,10 +49,10 @@ export async function lookupUserByEmail() {
 	if (canceled) return;
 
 	try {
-		const user = await os.apiWithDialog('admin/accounts/find-by-email', { email: result });
+		const user = await os.apiWithDialog('admin/accounts/find-by-email', { email: result }) as Misskey.entities.UserDetailed;
 
 		os.pageWindow(`/admin/user/${user.id}`);
-	} catch (err) {
+	} catch (err: any) {
 		if (err.code === 'USER_NOT_FOUND') {
 			os.alert({
 				type: 'error',

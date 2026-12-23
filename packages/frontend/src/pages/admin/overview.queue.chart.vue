@@ -31,10 +31,10 @@ let chartInstance: Chart;
 function setData(values) {
 	if (chartInstance == null) return;
 	for (const value of values) {
-		chartInstance.data.labels.push('');
+		chartInstance.data.labels!.push('');
 		chartInstance.data.datasets[0].data.push(value);
 		if (chartInstance.data.datasets[0].data.length > 100) {
-			chartInstance.data.labels.shift();
+			chartInstance.data.labels!.shift();
 			chartInstance.data.datasets[0].data.shift();
 		}
 	}
@@ -43,10 +43,10 @@ function setData(values) {
 
 function pushData(value) {
 	if (chartInstance == null) return;
-	chartInstance.data.labels.push('');
+	chartInstance.data.labels!.push('');
 	chartInstance.data.datasets[0].data.push(value);
 	if (chartInstance.data.datasets[0].data.length > 100) {
-		chartInstance.data.labels.shift();
+		chartInstance.data.labels!.shift();
 		chartInstance.data.datasets[0].data.shift();
 	}
 	chartInstance.update();
@@ -69,7 +69,7 @@ const color =
 onMounted(() => {
 	const vLineColor = store.s.darkMode ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.2)';
 
-	chartInstance = new Chart(chartEl.value, {
+	chartInstance = new Chart(chartEl.value!, {
 		type: 'line',
 		data: {
 			labels: [],

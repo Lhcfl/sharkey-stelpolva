@@ -30,7 +30,10 @@ import { definePage } from '@/page.js';
 
 const tab = ref('all');
 const includeTypes = ref<string[] | null>(null);
-const excludeTypes = computed(() => includeTypes.value ? notificationTypes.filter(t => !includeTypes.value.includes(t)) : null);
+const excludeTypes = computed(() => {
+	const include = includeTypes.value;
+	return include ? notificationTypes.filter(t => !include.includes(t)) : undefined;
+});
 
 const mentionsPagination = {
 	endpoint: 'notes/mentions' as const,

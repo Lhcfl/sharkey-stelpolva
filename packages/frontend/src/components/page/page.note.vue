@@ -19,7 +19,7 @@ import MkNoteDetailed from '@/components/MkNoteDetailed.vue';
 import { misskeyApi } from '@/utility/misskey-api.js';
 
 const props = defineProps<{
-	block: Misskey.entities.PageBlock,
+	block: Misskey.entities.PageBlock & { type: 'note' },
 	page: Misskey.entities.Page,
 	index: number;
 }>();
@@ -31,12 +31,13 @@ const emit = defineEmits<{
 const note = ref<Misskey.entities.Note | null>(null);
 
 // eslint-disable-next-line id-denylist
-let timeoutId: ReturnType<typeof window.setTimeout> | null = null;
+let timeoutId: number | null = null;
 
 onMounted(() => {
-	if (props.block.note == null) return;
+	const noteId = props.block.note;
+	if (noteId == null) return;
 	timeoutId = window.setTimeout(async () => {
-		note.value = await retryOnThrottled(() => misskeyApi('notes/show', { noteId: props.block.note }));
+		note.value = await retryOnThrottled(() => misskeyApi('notes/show', { noteId }));
 	}, 500 * props.index); // rate limit is 2 reqs per sec
 });
 

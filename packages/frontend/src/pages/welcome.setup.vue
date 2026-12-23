@@ -40,6 +40,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 <script lang="ts" setup>
 import { ref } from 'vue';
+import type * as Misskey from 'misskey-js';
 import { host, version } from '@@/js/config.js';
 import MkButton from '@/components/MkButton.vue';
 import MkInput from '@/components/MkInput.vue';
@@ -62,7 +63,7 @@ function submit() {
 		password: password.value,
 		setupPassword: setupPassword.value === '' ? null : setupPassword.value,
 	}).then(res => {
-		return login(res.token);
+		return login((res as Misskey.entities.SignupResponse).token);
 	}).catch((err) => {
 		submitting.value = false;
 

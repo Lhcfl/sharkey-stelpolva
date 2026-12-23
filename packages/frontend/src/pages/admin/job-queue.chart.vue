@@ -50,7 +50,7 @@ watch(() => props.dataSet, () => {
 onMounted(() => {
 	const vLineColor = store.s.darkMode ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.2)';
 
-	chartInstance = new Chart(chartEl.value, {
+	chartInstance = new Chart(chartEl.value!, {
 		type: 'line',
 		data: {
 			labels: [],

@@ -38,13 +38,13 @@ SPDX-License-Identifier: AGPL-3.0-only
 		</FormSection>
 		<FormSection>
 			<div class="_gaps_m">
-				<FormLink @click="readAllNotifications">{{ i18n.ts.markAsReadAllNotifications }}</FormLink>
+				<FormLink to="" @click="readAllNotifications">{{ i18n.ts.markAsReadAllNotifications }}</FormLink>
 			</div>
 		</FormSection>
 		<FormSection>
 			<div class="_gaps_m">
-				<FormLink @click="testNotification">{{ i18n.ts._notification.sendTestNotification }}</FormLink>
-				<FormLink @click="flushNotification">{{ i18n.ts._notification.flushNotification }}</FormLink>
+				<FormLink to="" @click="testNotification">{{ i18n.ts._notification.sendTestNotification }}</FormLink>
+				<FormLink to="" @click="flushNotification">{{ i18n.ts._notification.flushNotification }}</FormLink>
 			</div>
 		</FormSection>
 		<FormSection>
@@ -76,6 +76,7 @@ import FormSection from '@/components/form/section.vue';
 import MkFolder from '@/components/MkFolder.vue';
 import MkSwitch from '@/components/MkSwitch.vue';
 import * as os from '@/os.js';
+import type * as Misskey from 'misskey-js';
 import { ensureSignin } from '@/i.js';
 import { misskeyApi } from '@/utility/misskey-api.js';
 import { i18n } from '@/i18n.js';
@@ -104,7 +105,7 @@ async function updateReceiveConfig(type: typeof notificationTypes[number], value
 			...$i.notificationRecieveConfig,
 			[type]: value,
 		},
-	}).then(i => {
+	}).then((i: Misskey.entities.MeDetailed) => {
 		$i.notificationRecieveConfig = i.notificationRecieveConfig;
 	});
 }

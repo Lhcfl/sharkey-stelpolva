@@ -52,7 +52,7 @@ export const useWidgetPropsManager = <F extends Form & Record<string, { default:
 	}, { deep: true, immediate: true });
 
 	const save = throttle(3000, () => {
-		emit('updateProps', widgetProps);
+		emit('updateProps', widgetProps as unknown as GetFormResultType<F>);
 	});
 
 	const configure = async () => {
@@ -71,7 +71,7 @@ export const useWidgetPropsManager = <F extends Form & Record<string, { default:
 	};
 
 	return {
-		widgetProps,
+		widgetProps: widgetProps as unknown as GetFormResultType<F>,
 		save,
 		configure,
 	};

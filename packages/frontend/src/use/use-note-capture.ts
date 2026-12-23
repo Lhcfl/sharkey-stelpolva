@@ -23,7 +23,7 @@ export function useNoteCapture(props: {
 	const connection = $i ? useStream() : null;
 
 	async function onStreamNoteUpdated(noteData: Misskey.NoteUpdatedEvent): Promise<void> {
-		const { type, id, body } = noteData;
+		const { type, id, body } = noteData as Misskey.NoteUpdatedEvent | { id: string; type: 'madePrivate'; body: unknown };
 
 		if ((id !== note.value.id) && (id !== pureNote.value.id)) return;
 

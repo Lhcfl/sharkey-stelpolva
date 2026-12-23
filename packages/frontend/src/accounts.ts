@@ -167,9 +167,10 @@ export function updateCurrentAccountPartial(accountData: Partial<Misskey.entitie
 
 export async function refreshCurrentAccount() {
 	if (!$i) return;
-	return fetchAccount($i.token, $i.id).then(updateCurrentAccount).catch(reason => {
+	const current = $i;
+	return fetchAccount(current.token, current.id).then(updateCurrentAccount).catch(reason => {
 		if (reason === isAccountDeleted) {
-			removeAccount(host, $i.id);
+			removeAccount(host, current.id);
 			if (Object.keys(store.s.accountTokens).length > 0) {
 				login(Object.values(store.s.accountTokens)[0]);
 			} else {
@@ -257,8 +258,9 @@ export async function openAccountMenu(opts: {
 				active: opts.active != null ? opts.active === id : false,
 				action: async () => {
 					if (opts.onChoose) {
+						const onChoose = opts.onChoose;
 						fetchAccount(token, id).then(account => {
-							opts.onChoose(account);
+							onChoose(account);
 						});
 					} else {
 						switchAccount(host, id);
@@ -271,7 +273,8 @@ export async function openAccountMenu(opts: {
 	const menuItems: MenuItem[] = [];
 
 	// TODO: $iのホストも比較したいけど通常null
-	const accountItems = (await getAccounts().then(accounts => accounts.filter(x => x.id !== $i.id))).map(a => createItem(a.host, a.id, a.username, a.user, a.token));
+	const current = $i;
+	const accountItems = (await getAccounts().then(accounts => accounts.filter(x => x.id !== current.id))).flatMap(a => a.token == null ? [] : [createItem(a.host, a.id, a.username, a.user, a.token)]);
 
 	if (opts.withExtraOperation) {
 		menuItems.push({

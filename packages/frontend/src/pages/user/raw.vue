@@ -53,7 +53,7 @@ const props = defineProps<{
 
 const moderator = computed(() => props.user.isModerator ?? false);
 const silenced = computed(() => props.user.isSilenced ?? false);
-const suspended = computed(() => props.user.isSuspended ?? false);
+const suspended = computed(() => 'isSuspended' in props.user && props.user.isSuspended);
 </script>
 
 <style lang="scss" module>

@@ -17,14 +17,14 @@ SPDX-License-Identifier: AGPL-3.0-only
 				<div :class="$style.decorations">
 					<XDecoration
 						v-for="(avatarDecoration, i) in $i.avatarDecorations"
-						:decoration="avatarDecorations.find(d => d.id === avatarDecoration.id)"
+						:decoration="getDecoration(avatarDecoration.id)"
 						:angle="avatarDecoration.angle"
 						:flipH="avatarDecoration.flipH"
 						:offsetX="avatarDecoration.offsetX"
 						:offsetY="avatarDecoration.offsetY"
 						:showBelow="avatarDecoration.showBelow"
 						:active="true"
-						@click="openDecoration(avatarDecoration, i)"
+						@click="openDecoration(getDecoration(avatarDecoration.id), i)"
 					/>
 				</div>
 
@@ -69,14 +69,21 @@ misskeyApi('get-avatar-decorations').then(_avatarDecorations => {
 	loading.value = false;
 });
 
-function openDecoration(avatarDecoration, index?: number) {
+type AvatarDecoration = Misskey.entities.GetAvatarDecorationsResponse[number];
+
+function getDecoration(id: string): AvatarDecoration {
+	return avatarDecorations.value.find(d => d.id === id)!;
+}
+
+function openDecoration(avatarDecoration: AvatarDecoration, index?: number) {
 	const { dispose } = os.popup(defineAsyncComponent(() => import('./avatar-decoration.dialog.vue')), {
 		decoration: avatarDecoration,
-		usingIndex: index,
+		usingIndex: index ?? null,
 	}, {
 		'attach': async (payload) => {
 			const decoration = {
 				id: avatarDecoration.id,
+				url: avatarDecoration.url,
 				angle: payload.angle,
 				flipH: payload.flipH,
 				offsetX: payload.offsetX,
@@ -90,8 +97,10 @@ function openDecoration(avatarDecoration, index?: number) {
 			$i.avatarDecorations = update;
 		},
 		'update': async (payload) => {
+			if (index == null) return;
 			const decoration = {
 				id: avatarDecoration.id,
+				url: avatarDecoration.url,
 				angle: payload.angle,
 				flipH: payload.flipH,
 				offsetX: payload.offsetX,
@@ -106,6 +115,7 @@ function openDecoration(avatarDecoration, index?: number) {
 			$i.avatarDecorations = update;
 		},
 		'detach': async () => {
+			if (index == null) return;
 			const update = [...$i.avatarDecorations];
 			update.splice(index, 1);
 			await os.apiWithDialog('i/update', {

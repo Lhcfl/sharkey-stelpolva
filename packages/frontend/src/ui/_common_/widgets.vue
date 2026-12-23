@@ -18,6 +18,7 @@ const editMode = ref(false);
 </script>
 <script lang="ts" setup>
 import XWidgets from '@/components/MkWidgets.vue';
+import type { Widget } from '@/components/MkWidgets.vue';
 import { i18n } from '@/i18n.js';
 import { prefer } from '@/preferences.js';
 
@@ -47,10 +48,10 @@ function removeWidget(widget) {
 	prefer.commit('widgets', prefer.s.widgets.filter(w => w.id !== widget.id));
 }
 
-function updateWidget({ id, data }) {
+function updateWidget({ id, data }: Partial<Widget>) {
 	prefer.commit('widgets', prefer.s.widgets.map(w => w.id === id ? {
 		...w,
-		data,
+		data: data ?? w.data,
 		place: props.place,
 	} : w));
 }

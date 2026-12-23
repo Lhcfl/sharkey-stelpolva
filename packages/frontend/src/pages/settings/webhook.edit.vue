@@ -105,7 +105,7 @@ const event_reaction = ref(webhook.on.includes('reaction'));
 const event_mention = ref(webhook.on.includes('mention'));
 
 function save() {
-	const events: Misskey.entities.UserWebhook['on'] = [];
+	const events: Misskey.entities.IWebhooksShowResponse['on'] = [];
 	if (event_follow.value) events.push('follow');
 	if (event_followed.value) events.push('followed');
 	if (event_note.value) events.push('note');
@@ -138,7 +138,7 @@ async function del(): Promise<void> {
 	router.push('/settings/webhook');
 }
 
-async function test(type: Misskey.entities.UserWebhook['on'][number]): Promise<void> {
+async function test(type: Misskey.entities.IWebhooksShowResponse['on'][number]): Promise<void> {
 	await os.apiWithDialog('i/webhooks/test', {
 		webhookId: props.webhookId,
 		type,

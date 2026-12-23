@@ -26,21 +26,21 @@ SPDX-License-Identifier: AGPL-3.0-only
 		<div v-if="tab === 'featured'">
 			<MkPagination v-slot="{items}" :pagination="featuredPagination">
 				<div :class="$style.root">
-					<MkChannelPreview v-for="channel in items" :key="channel.id" :channel="channel"/>
+					<MkChannelPreview v-for="channel in items" :key="channel.id" :channel="channel as Misskey.entities.Channel"/>
 				</div>
 			</MkPagination>
 		</div>
 		<div v-else-if="tab === 'favorites'">
 			<MkPagination v-slot="{items}" :pagination="favoritesPagination">
 				<div :class="$style.root">
-					<MkChannelPreview v-for="channel in items" :key="channel.id" :channel="channel"/>
+					<MkChannelPreview v-for="channel in items" :key="channel.id" :channel="channel as Misskey.entities.Channel"/>
 				</div>
 			</MkPagination>
 		</div>
 		<div v-else-if="tab === 'following'">
 			<MkPagination v-slot="{items}" :pagination="followingPagination">
 				<div :class="$style.root">
-					<MkChannelPreview v-for="channel in items" :key="channel.id" :channel="channel"/>
+					<MkChannelPreview v-for="channel in items" :key="channel.id" :channel="channel as Misskey.entities.Channel"/>
 				</div>
 			</MkPagination>
 		</div>
@@ -48,7 +48,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 			<MkButton class="new" @click="create()"><i class="ti ti-plus"></i></MkButton>
 			<MkPagination v-slot="{items}" :pagination="ownedPagination">
 				<div :class="$style.root">
-					<MkChannelPreview v-for="channel in items" :key="channel.id" :channel="channel"/>
+					<MkChannelPreview v-for="channel in items" :key="channel.id" :channel="channel as Misskey.entities.Channel"/>
 				</div>
 			</MkPagination>
 		</div>
@@ -58,6 +58,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 <script lang="ts" setup>
 import { computed, onMounted, ref } from 'vue';
+import * as Misskey from 'misskey-js';
 import MkChannelPreview from '@/components/MkChannelPreview.vue';
 import MkChannelList from '@/components/MkChannelList.vue';
 import MkPagination from '@/components/MkPagination.vue';

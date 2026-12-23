@@ -6,7 +6,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 <template>
 <PageWithHeader>
 	<div class="_spacer" style="--MI_SPACER-w: 1200px;">
-		<MkAchievements :user="$i"/>
+		<MkAchievements v-if="$i" :user="$i" :withLocked="true" :withDescription="true"/>
 	</div>
 </PageWithHeader>
 </template>

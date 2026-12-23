@@ -7,7 +7,7 @@ import * as Misskey from 'misskey-js';
 
 type EnumItem = string | {
 	label: string;
-	value: string;
+	value: string | null;
 };
 
 type Hidden = boolean | ((v: any) => boolean);

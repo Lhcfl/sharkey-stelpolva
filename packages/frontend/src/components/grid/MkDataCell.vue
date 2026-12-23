@@ -48,8 +48,8 @@ SPDX-License-Identifier: AGPL-3.0-only
 				</div>
 				<div v-else-if="cellType === 'image'">
 					<img
-						:src="cell.value"
-						:alt="cell.value"
+						:src="typeof cell.value === 'string' ? cell.value : undefined"
+						:alt="typeof cell.value === 'string' ? cell.value : ''"
 						:class="$style.viewImage"
 						@load="emitContentSizeChanged"
 					/>

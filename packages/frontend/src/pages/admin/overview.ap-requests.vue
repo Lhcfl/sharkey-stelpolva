@@ -22,7 +22,6 @@ SPDX-License-Identifier: AGPL-3.0-only
 <script lang="ts" setup>
 import { onMounted, useTemplateRef, ref } from 'vue';
 import { Chart } from 'chart.js';
-import gradient from 'chartjs-plugin-gradient';
 import isChromatic from 'chromatic';
 import { misskeyApi } from '@/utility/misskey-api.js';
 import { useChartTooltip } from '@/use/use-chart-tooltip.js';
@@ -75,7 +74,7 @@ onMounted(async () => {
 	const succMax = Math.max(...raw.deliverSucceeded);
 	const failMax = Math.max(...raw.deliverFailed);
 
-	new Chart(chartEl.value, {
+	new Chart(chartEl.value!, {
 		type: 'line',
 		data: {
 			datasets: [{
@@ -122,13 +121,13 @@ onMounted(async () => {
 					stacked: true,
 					offset: false,
 					time: {
-						stepSize: 1,
 						unit: 'day',
 					},
 					grid: {
 						display: true,
 					},
 					ticks: {
+						stepSize: 1,
 						display: true,
 						maxRotation: 0,
 						autoSkipPadding: 16,
@@ -144,7 +143,7 @@ onMounted(async () => {
 					ticks: {
 						display: true,
 						//mirror: true,
-						callback: (value, index, values) => value < 0 ? -value : value,
+						callback: (value) => { const num = Number(value); return num < 0 ? -num : num; },
 					},
 				},
 			},
@@ -173,13 +172,12 @@ onMounted(async () => {
 						label: context => `${context.dataset.label}: ${Math.abs(context.parsed.y)}`,
 					},
 				},
-				gradient,
 			},
 		},
 		plugins: [chartVLine(vLineColor)],
 	});
 
-	new Chart(chartEl2.value, {
+	new Chart(chartEl2.value!, {
 		type: 'bar',
 		data: {
 			datasets: [{
@@ -213,7 +211,6 @@ onMounted(async () => {
 					type: 'time',
 					offset: false,
 					time: {
-						stepSize: 1,
 						unit: 'day',
 						displayFormats: {
 							day: 'M/d',
@@ -224,6 +221,7 @@ onMounted(async () => {
 						display: false,
 					},
 					ticks: {
+						stepSize: 1,
 						display: false,
 						maxRotation: 0,
 						autoSkipPadding: 16,
@@ -260,7 +258,6 @@ onMounted(async () => {
 					},
 					external: externalTooltipHandler2,
 				},
-				gradient,
 			},
 		},
 		plugins: [chartVLine(vLineColor)],

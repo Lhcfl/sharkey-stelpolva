@@ -91,9 +91,11 @@ class FavIconDot {
 			} catch {
 				// the href was probably not an object URL
 			}
+			const faviconEl = this.faviconEL;
 			this.canvas.toBlob((blob) => {
+				if (blob == null) return;
 				const url = URL.createObjectURL(blob);
-				this.faviconEL.href = url;
+				faviconEl.href = url;
 			});
 		}
 	}

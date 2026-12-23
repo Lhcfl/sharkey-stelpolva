@@ -58,15 +58,16 @@ const router = props.router ?? inject(DI.router);
 if (router == null) {
 	throw new Error('no router provided');
 }
+const activeRouter: Router = router;
 
 const currentDepth = inject(DI.routerCurrentDepth, 0);
 provide(DI.routerCurrentDepth, currentDepth + 1);
 
 const tabs = shallowRef([{
-	fullPath: router.getCurrentFullPath(),
-	routePath: router.current.route.path,
-	component: 'component' in router.current.route ? router.current.route.component : MkLoadingPage,
-	props: router.current.props,
+	fullPath: activeRouter.getCurrentFullPath(),
+	routePath: activeRouter.current.route.path,
+	component: 'component' in activeRouter.current.route ? activeRouter.current.route.component : MkLoadingPage,
+	props: activeRouter.current.props,
 }]);
 
 function mount() {
@@ -77,18 +78,18 @@ function mount() {
 function back() {
 	const prev = tabs.value[tabs.value.length - 2];
 	tabs.value = [...tabs.value.slice(0, tabs.value.length - 1)];
-	router.replace(prev.fullPath);
+	activeRouter.replace(prev.fullPath);
 }
 
-router.useListener('change', ({ resolved }) => {
+activeRouter.useListener('change', ({ resolved }) => {
 	const currentTab = tabs.value[tabs.value.length - 1];
 	const routePath = resolved.route.path;
 	if (resolved == null || 'redirect' in resolved.route) return;
 	if (resolved.route.path === currentTab.routePath && deepEqual(resolved.props, currentTab.props)) return;
-	const fullPath = router.getCurrentFullPath();
+	const fullPath = activeRouter.getCurrentFullPath();
 
 	if (tabs.value.some(tab => tab.routePath === routePath && deepEqual(resolved.props, tab.props))) {
-		const newTabs = [];
+		const newTabs: typeof tabs.value = [];
 		for (const tab of tabs.value) {
 			newTabs.push(tab);
 
@@ -116,7 +117,7 @@ router.useListener('change', ({ resolved }) => {
 	}];
 });
 
-router.useListener('replace', ({ fullPath }) => {
+activeRouter.useListener('replace', ({ fullPath }) => {
 	const currentTab = tabs.value[tabs.value.length - 1];
 	currentTab.fullPath = fullPath;
 	tabs.value = [...tabs.value.slice(0, tabs.value.length - 1), currentTab];

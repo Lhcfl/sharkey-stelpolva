@@ -7,7 +7,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 <PageWithHeader>
 	<div class="_spacer" style="--MI_SPACER-w: 500px;">
 		<div class="_gaps">
-			<MkAd v-for="ad in instance.ads" :key="ad.id" :specify="ad"/>
+			<MkAd v-for="ad in instance.ads" :key="ad.id" :preferForms="['square', 'horizontal', 'horizontal-big']" :specify="ad"/>
 		</div>
 	</div>
 </PageWithHeader>

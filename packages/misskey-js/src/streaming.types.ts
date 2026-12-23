@@ -70,6 +70,7 @@ export type Channels = {
 	homeTimeline: {
 		params: {
 			withRenotes?: boolean;
+			withReplies?: boolean;
 			withFiles?: boolean;
 			withBots?: boolean;
 		};
@@ -116,6 +117,7 @@ export type Channels = {
 	bubbleTimeline: {
 		params: {
 			withRenotes?: boolean;
+			withReplies?: boolean;
 			withFiles?: boolean;
 			withBots?: boolean;
 		};
@@ -165,6 +167,8 @@ export type Channels = {
 	channel: {
 		params: {
 			channelId: string;
+			withFiles?: boolean;
+			withRenotes?: boolean;
 		};
 		events: {
 			note: (payload: Note) => void;
@@ -216,6 +220,14 @@ export type Channels = {
 				reporterId: string;
 				comment: string;
 			}
+		};
+		receives: null;
+	};
+	reversi: {
+		params: null;
+		events: {
+			matched: (payload: { game: ReversiGameDetailed; }) => void;
+			invited: (payload: { user: UserDetailed; }) => void;
 		};
 		receives: null;
 	};

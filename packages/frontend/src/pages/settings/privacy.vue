@@ -159,7 +159,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 								<MkInput
 									v-if="makeNotesFollowersOnlyBefore_type === 'absolute'"
-									:modelValue="formatDateTimeString(new Date(makeNotesFollowersOnlyBefore * 1000), 'yyyy-MM-dd')"
+									:modelValue="makeNotesFollowersOnlyBefore != null ? formatDateTimeString(new Date(makeNotesFollowersOnlyBefore * 1000), 'yyyy-MM-dd') : ''"
 									type="date"
 									:manualSave="true"
 									@update:modelValue="makeNotesFollowersOnlyBefore = Math.floor(new Date($event).getTime() / 1000)"
@@ -196,7 +196,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 								<MkInput
 									v-if="makeNotesHiddenBefore_type === 'absolute'"
-									:modelValue="formatDateTimeString(new Date(makeNotesHiddenBefore * 1000), 'yyyy-MM-dd')"
+									:modelValue="makeNotesHiddenBefore != null ? formatDateTimeString(new Date(makeNotesHiddenBefore * 1000), 'yyyy-MM-dd') : ''"
 									type="date"
 									:manualSave="true"
 									@update:modelValue="makeNotesHiddenBefore = Math.floor(new Date($event).getTime() / 1000)"

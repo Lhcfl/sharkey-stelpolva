@@ -439,7 +439,7 @@ useTooltip(renoteButton, async (showing) => {
 		showing,
 		users,
 		count: appearNote.value.renoteCount,
-		targetElement: renoteButton.value,
+		targetElement: renoteButton.value!,
 	}, {
 		closed: () => dispose(),
 	});
@@ -460,7 +460,7 @@ useTooltip(quoteButton, async (showing) => {
 		showing,
 		users,
 		count: appearNote.value.renoteCount,
-		targetElement: quoteButton.value,
+		targetElement: quoteButton.value!,
 	}, {
 		closed: () => dispose(),
 	});
@@ -553,7 +553,7 @@ function quote() {
 	if (appearNote.value.channel) {
 		os.post({
 			renote: appearNote.value,
-			channel: appearNote.value.channel,
+			channel: appearNote.value.channel ?? undefined,
 		}).then((cancelled) => {
 			if (cancelled) return;
 			misskeyApi('notes/renotes', {
@@ -609,7 +609,7 @@ function reply(): void {
 	showMovedDialog();
 	os.post({
 		reply: appearNote.value,
-		channel: appearNote.value.channel,
+		channel: appearNote.value.channel ?? undefined,
 	}).then(() => {
 		focus();
 	});

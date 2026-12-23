@@ -66,7 +66,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 						</MkFukidashi>
 					</div>
 					<div v-if="user.roles.length > 0" class="roles">
-						<span v-for="role in user.roles" :key="role.id" v-tooltip="role.description" class="role" :style="{ '--color': role.color }">
+						<span v-for="role in user.roles" :key="role.id" v-tooltip="role.description" class="role" :style="{ '--color': role.color ?? undefined }">
 							<MkA v-adaptive-bg :to="`/roles/${role.id}`">
 								<img v-if="role.iconUrl" style="height: 1.3em; vertical-align: -22%;" :src="role.iconUrl"/>
 								{{ role.name }}
@@ -290,7 +290,7 @@ const bannerEl = ref<null | HTMLElement>(null);
 const memoTextareaEl = ref<null | HTMLElement>(null);
 const memoDraft = ref(props.user.memo);
 const isEditingMemo = ref(false);
-const moderationNote = ref(props.user.moderationNote);
+const moderationNote = ref<string | null>(props.user.moderationNote ?? null);
 const editModerationNote = ref(false);
 const noteview = ref<string | null>(props.user.pinnedNotes.length ? 'pinned' : null);
 
@@ -328,7 +328,7 @@ const background = computed(() => {
 });
 
 watch(moderationNote, async () => {
-	await misskeyApi('admin/update-user-note', { userId: props.user.id, text: moderationNote.value });
+	await misskeyApi('admin/update-user-note', { userId: props.user.id, text: moderationNote.value ?? '' });
 });
 
 const pagination = {
@@ -365,7 +365,7 @@ const style = computed(() => {
 });
 
 const age = computed(() => {
-	return calcAge(props.user.birthday);
+	return props.user.birthday != null ? calcAge(props.user.birthday) : 0;
 });
 
 function menu(ev: MouseEvent) {

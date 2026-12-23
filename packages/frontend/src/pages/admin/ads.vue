@@ -14,7 +14,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 		</MkSelect>
 		<div>
 			<div v-for="ad in ads" class="_panel _gaps_m" :class="$style.ad">
-				<MkAd v-if="ad.url" :key="ad.id" :specify="ad"/>
+				<MkAd v-if="ad.url" :key="ad.id ?? ''" :preferForms="['square', 'horizontal', 'horizontal-big']" :specify="adPreview(ad)"/>
 				<MkInput v-model="ad.url" type="url">
 					<template #label>URL</template>
 				</MkInput>
@@ -96,7 +96,20 @@ import { misskeyApi } from '@/utility/misskey-api.js';
 import { i18n } from '@/i18n.js';
 import { definePage } from '@/page.js';
 
-const ads = ref<Misskey.entities.Ad[]>([]);
+type AdDraft = {
+	id: string | null;
+	expiresAt: string | null;
+	startsAt: string | null;
+	place: string;
+	priority: string;
+	ratio: number;
+	url: string;
+	imageUrl: string | null;
+	memo: string;
+	dayOfWeek: number;
+};
+
+const ads = ref<AdDraft[]>([]);
 
 // ISO形式はTZがUTCになってしまうので、TZ分ずらして時間を初期化
 const localTime = new Date();
@@ -138,6 +151,17 @@ function toggleDayOfWeek(ad, index) {
 	ad.dayOfWeek ^= 1 << index;
 }
 
+function adPreview(ad: AdDraft) {
+	return {
+		id: ad.id ?? '',
+		url: ad.url,
+		place: ad.place,
+		ratio: ad.ratio,
+		imageUrl: ad.imageUrl ?? '',
+		dayOfWeek: ad.dayOfWeek,
+	};
+}
+
 function add() {
 	ads.value.unshift({
 		id: null,
@@ -169,13 +193,21 @@ function remove(ad) {
 	});
 }
 
-function save(ad) {
+function save(ad: AdDraft) {
+	const payload = {
+		url: ad.url,
+		memo: ad.memo,
+		place: ad.place,
+		priority: ad.priority,
+		ratio: ad.ratio,
+		expiresAt: new Date(ad.expiresAt ?? 0).getTime(),
+		startsAt: new Date(ad.startsAt ?? 0).getTime(),
+		imageUrl: ad.imageUrl ?? '',
+		dayOfWeek: ad.dayOfWeek,
+	};
+
 	if (ad.id == null) {
-		misskeyApi('admin/ad/create', {
-			...ad,
-			expiresAt: new Date(ad.expiresAt).getTime(),
-			startsAt: new Date(ad.startsAt).getTime(),
-		}).then(() => {
+		misskeyApi('admin/ad/create', payload).then(() => {
 			os.alert({
 				type: 'success',
 				text: i18n.ts.saved,
@@ -189,9 +221,8 @@ function save(ad) {
 		});
 	} else {
 		misskeyApi('admin/ad/update', {
-			...ad,
-			expiresAt: new Date(ad.expiresAt).getTime(),
-			startsAt: new Date(ad.startsAt).getTime(),
+			...payload,
+			id: ad.id,
 		}).then(() => {
 			os.alert({
 				type: 'success',
@@ -207,7 +238,7 @@ function save(ad) {
 }
 
 function more() {
-	misskeyApi('admin/ad/list', { untilId: ads.value.reduce((acc, ad) => ad.id != null ? ad : acc).id, publishing: publishing }).then(adsResponse => {
+	misskeyApi('admin/ad/list', { untilId: ads.value.reduce((acc, ad) => ad.id != null ? ad : acc).id ?? undefined, publishing: publishing }).then(adsResponse => {
 		if (adsResponse == null) return;
 		ads.value = ads.value.concat(adsResponse.map(r => {
 			const exdate = new Date(r.expiresAt);

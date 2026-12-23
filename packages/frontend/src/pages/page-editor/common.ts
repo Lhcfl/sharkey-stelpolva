@@ -5,7 +5,7 @@
 
 import { i18n } from '@/i18n.js';
 
-export function getPageBlockList() {
+export function getPageBlockList(): { value: 'section' | 'text' | 'image' | 'note'; text: string }[] {
 	return [
 		{ value: 'section', text: i18n.ts._pages.blocks.section },
 		{ value: 'text', text: i18n.ts._pages.blocks.text },

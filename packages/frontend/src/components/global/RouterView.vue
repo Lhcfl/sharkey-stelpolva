@@ -35,6 +35,7 @@ const router = props.router ?? inject(DI.router);
 if (router == null) {
 	throw new Error('no router provided');
 }
+const activeRouter: Router = router;
 
 const viewId = randomId();
 provide(DI.viewId, viewId);
@@ -42,21 +43,22 @@ provide(DI.viewId, viewId);
 const currentDepth = inject(DI.routerCurrentDepth, 0);
 provide(DI.routerCurrentDepth, currentDepth + 1);
 
-const current = router.current!;
+const current = activeRouter.current!;
 const currentPageComponent = shallowRef('component' in current.route ? current.route.component : MkLoadingPage);
 const currentPageProps = ref(current.props);
 let currentRoutePath = current.route.path;
-const key = ref(router.getCurrentFullPath());
+const key = ref(activeRouter.getCurrentFullPath());
 
-router.useListener('change', ({ resolved }) => {
+activeRouter.useListener('change', ({ resolved }) => {
 	if (resolved == null || 'redirect' in resolved.route) return;
-	if (resolved.route.path === currentRoutePath && deepEqual(resolved.props, currentPageProps.value)) return;
+	const route = resolved.route;
+	if (route.path === currentRoutePath && deepEqual(resolved.props, currentPageProps.value)) return;
 
 	function _() {
-		currentPageComponent.value = resolved.route.component;
+		currentPageComponent.value = route.component;
 		currentPageProps.value = resolved.props;
-		key.value = router.getCurrentFullPath();
-		currentRoutePath = resolved.route.path;
+		key.value = activeRouter.getCurrentFullPath();
+		currentRoutePath = route.path;
 	}
 
 	_();

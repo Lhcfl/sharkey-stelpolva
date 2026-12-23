@@ -1091,11 +1091,12 @@ const fontSize = prefer.model('fontSize');
 const customFontSize = prefer.model('customFontSize');
 const useSystemFont = prefer.model('useSystemFont');
 const cornerRadius = prefer.model('cornerRadius');
-const trustedDomains = prefer.model(
-	'trustedDomains',
-	(domainsList) => domainsList.join('\n'),
-	(domainsString) => domainsString.split('\n').map( d => d.trim() ).filter( x => x.length > 0),
-);
+const trustedDomains = computed({
+	get: () => prefer.s.trustedDomains.join('\n'),
+	set: (domainsString: string) => {
+		prefer.commit('trustedDomains', domainsString.split('\n').map(d => d.trim()).filter(x => x.length > 0));
+	},
+});
 
 // Inverted to map between "hide ads" and "force show ads"
 const hideAds = prefer.model('forceShowAds', x => !x, x => !x);
@@ -1222,7 +1223,6 @@ function testNotification(): void {
 	const notification: Misskey.entities.Notification = {
 		id: Math.random().toString(),
 		createdAt: new Date().toUTCString(),
-		isRead: false,
 		type: 'test',
 	};
 

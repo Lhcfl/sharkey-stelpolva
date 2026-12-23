@@ -39,6 +39,7 @@ onMounted(() => {
 async function add() {
 	prefer.commit('statusbars', [...statusbars.value, {
 		id: uuid(),
+		name: '',
 		type: null,
 		black: false,
 		size: 'medium',

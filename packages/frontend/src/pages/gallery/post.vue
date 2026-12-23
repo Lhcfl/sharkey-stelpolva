@@ -16,7 +16,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 					</div>
 					<div class="body">
 						<div class="title">{{ post.title }}</div>
-						<div class="description"><Mfm :text="post.description" :isBlock="true"/></div>
+						<div class="description"><Mfm :text="post.description ?? ''" :isBlock="true"/></div>
 						<div class="info">
 							<i class="ti ti-clock"></i> <MkTime :time="post.createdAt" mode="detail"/>
 						</div>
@@ -39,7 +39,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 								<MkUserName :user="post.user" style="display: block;"/>
 								<MkAcct :user="post.user"/>
 							</div>
-							<MkFollowButton v-if="!$i || $i.id != post.user.id" v-model:user="post.user" :inline="true" :transparent="false" :full="true" large class="koudoku"/>
+							<MkFollowButton v-if="!$i || $i.id != post.user.id" :user="post.user as Misskey.entities.UserDetailed" @update:user="post.user = $event" :inline="true" :transparent="false" :full="true" large class="koudoku"/>
 						</div>
 					</div>
 					<MkAd :preferForms="['horizontal', 'horizontal-big']"/>
@@ -48,7 +48,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 						<template #header>{{ i18n.ts.recentPosts }}</template>
 						<MkPagination v-slot="{items}" :pagination="otherPostsPagination">
 							<div class="sdrarzaf">
-								<MkGalleryPostPreview v-for="post in items" :key="post.id" :post="post" class="post"/>
+								<MkGalleryPostPreview v-for="post in items" :key="post.id" :post="post as Misskey.entities.GalleryPost" class="post"/>
 							</div>
 						</MkPagination>
 					</MkContainer>
@@ -93,7 +93,7 @@ const otherPostsPagination = {
 	endpoint: 'users/gallery/posts' as const,
 	limit: 6,
 	params: computed(() => ({
-		userId: post.value.user.id,
+		userId: post.value?.user.id ?? '',
 	})),
 };
 
@@ -109,18 +109,21 @@ function fetchPost() {
 }
 
 function copyLink() {
+	if (!post.value) return;
 	copyToClipboard(`${url}/gallery/${post.value.id}`);
 }
 
 function share() {
+	if (!post.value) return;
 	navigator.share({
 		title: post.value.title,
-		text: post.value.description,
+		text: post.value.description ?? undefined,
 		url: `${url}/gallery/${post.value.id}`,
 	});
 }
 
 function shareWithNote() {
+	if (!post.value) return;
 	os.post({
 		initialText: `${post.value.title} ${url}/gallery/${post.value.id}`,
 	});
@@ -130,6 +133,7 @@ function like() {
 	os.apiWithDialog('gallery/posts/like', {
 		postId: props.postId,
 	}).then(() => {
+		if (!post.value) return;
 		post.value.isLiked = true;
 		post.value.likedCount++;
 	});
@@ -144,12 +148,14 @@ async function unlike() {
 	os.apiWithDialog('gallery/posts/unlike', {
 		postId: props.postId,
 	}).then(() => {
+		if (!post.value) return;
 		post.value.isLiked = false;
 		post.value.likedCount--;
 	});
 }
 
 function edit() {
+	if (!post.value) return;
 	router.push(`/gallery/${post.value.id}/edit`);
 }
 

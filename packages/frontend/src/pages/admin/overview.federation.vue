@@ -24,8 +24,8 @@ SPDX-License-Identifier: AGPL-3.0-only
 				<div class="icon"><i class="ti ti-world-download"></i></div>
 				<div class="body">
 					<div class="value">
-						{{ number(federationSubActive) }}
-						<MkNumberDiff v-tooltip="i18n.ts.dayOverDayChanges" class="diff" :value="federationSubActiveDiff"></MkNumberDiff>
+						{{ number(federationSubActive ?? 0) }}
+						<MkNumberDiff v-tooltip="i18n.ts.dayOverDayChanges" class="diff" :value="federationSubActiveDiff ?? 0"></MkNumberDiff>
 					</div>
 					<div class="label">Sub</div>
 				</div>
@@ -34,8 +34,8 @@ SPDX-License-Identifier: AGPL-3.0-only
 				<div class="icon"><i class="ti ti-world-upload"></i></div>
 				<div class="body">
 					<div class="value">
-						{{ number(federationPubActive) }}
-						<MkNumberDiff v-tooltip="i18n.ts.dayOverDayChanges" class="diff" :value="federationPubActiveDiff"></MkNumberDiff>
+						{{ number(federationPubActive ?? 0) }}
+						<MkNumberDiff v-tooltip="i18n.ts.dayOverDayChanges" class="diff" :value="federationPubActiveDiff ?? 0"></MkNumberDiff>
 					</div>
 					<div class="label">Pub</div>
 				</div>

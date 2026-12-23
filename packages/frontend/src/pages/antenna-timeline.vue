@@ -49,7 +49,7 @@ function queueUpdated(q) {
 }
 
 function top() {
-	scrollInContainer(rootEl.value, { top: 0 });
+	scrollInContainer(rootEl.value!, { top: 0 });
 }
 
 async function timetravel() {
@@ -64,10 +64,6 @@ async function timetravel() {
 
 function settings() {
 	router.push(`/my/antennas/${props.antennaId}`);
-}
-
-function focus() {
-	tlEl.value.focus();
 }
 
 watch(() => props.antennaId, async () => {

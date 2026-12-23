@@ -86,10 +86,15 @@ import { misskeyApi } from '@/utility/misskey-api.js';
 import { i18n } from '@/i18n.js';
 import { definePage } from '@/page.js';
 import { iAmAdmin, iAmModerator } from '@/i.js';
+import type { Tab } from '@/components/global/MkPageHeader.tabs.vue';
 
 const tab = ref('overview');
 const file = ref<Misskey.entities.DriveFile | null>(null);
-const info = ref<Misskey.entities.AdminDriveShowFileResponse | null>(null);
+type AdminDriveShowFileInfo = Misskey.entities.AdminDriveShowFileResponse & {
+	requestIp?: string | null;
+	requestHeaders?: Record<string, string> | null;
+};
+const info = ref<AdminDriveShowFileInfo | null>(null);
 const isSensitive = ref<boolean>(false);
 const XNotes = defineAsyncComponent(() => import('./drive.file.notes.vue'));
 
@@ -98,22 +103,25 @@ const props = defineProps<{
 }>();
 
 async function fetch() {
-	file.value = await misskeyApi('drive/files/show', { fileId: props.fileId });
+	const _file = await misskeyApi('drive/files/show', { fileId: props.fileId });
+	file.value = _file;
 	info.value = await misskeyApi('admin/drive/show-file', { fileId: props.fileId });
-	isSensitive.value = file.value.isSensitive;
+	isSensitive.value = _file.isSensitive;
 }
 
 fetch();
 
 async function del() {
+	const _file = file.value;
+	if (_file == null) return;
 	const { canceled } = await os.confirm({
 		type: 'warning',
-		text: i18n.tsx.removeAreYouSure({ x: file.value.name }),
+		text: i18n.tsx.removeAreYouSure({ x: _file.name }),
 	});
 	if (canceled) return;
 
 	os.apiWithDialog('drive/files/delete', {
-		fileId: file.value.id,
+		fileId: _file.id,
 	});
 }
 
@@ -138,23 +146,24 @@ const headerActions = computed(() => [{
 	text: i18n.ts.openInNewTab,
 	icon: 'ti ti-external-link',
 	handler: () => {
+		if (file.value == null) return;
 		window.open(file.value.url, '_blank', 'noopener');
 	},
 }]);
 
-const headerTabs = computed(() => [{
+const headerTabs = computed<Tab[]>(() => [{
 	key: 'overview',
 	title: i18n.ts.overview,
 	icon: 'ti ti-info-circle',
-}, iAmModerator ? {
+}, ...(iAmModerator ? [{
 	key: 'notes',
 	title: i18n.ts._fileViewer.attachedNotes,
 	icon: 'ti ti-pencil',
-} : null, iAmModerator ? {
+}, {
 	key: 'ip',
 	title: 'IP',
 	icon: 'ti ti-password',
-} : null, {
+}] : []), {
 	key: 'raw',
 	title: 'Raw data',
 	icon: 'ti ti-code',

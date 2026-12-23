@@ -44,8 +44,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 				<SearchMarker :keywords="['default', 'upload', 'folder']">
 					<FormLink to="" @click="chooseUploadFolder()">
 						<SearchLabel>{{ i18n.ts.uploadFolder }}</SearchLabel>
-						<template #suffix>{{ uploadFolder ? uploadFolder.name : '-' }}</template>
-						<template #suffixIcon><i class="ti ti-folder"></i></template>
+						<template #suffix><i class="ti ti-folder"></i> {{ uploadFolder ? uploadFolder.name : '-' }}</template>
 					</FormLink>
 				</SearchMarker>
 

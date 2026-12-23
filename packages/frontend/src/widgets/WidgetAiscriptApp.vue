@@ -88,7 +88,7 @@ async function run() {
 	}
 	try {
 		await aiscript.exec(ast);
-	} catch (err) {
+	} catch (err: any) {
 		os.alert({
 			type: 'error',
 			title: 'AiScript Error',

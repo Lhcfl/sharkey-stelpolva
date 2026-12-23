@@ -26,9 +26,9 @@ import type SkNoteSimple from '@/components/SkNoteSimple.vue';
 import { prefer } from '@/preferences';
 
 const XNoteSimple = defineAsyncComponent(() =>
-	prefer.s.noteDesign === 'misskey'
+	(prefer.s.noteDesign === 'misskey'
 		? import('@/components/MkNoteSimple.vue')
-		: import('@/components/SkNoteSimple.vue'));
+		: import('@/components/SkNoteSimple.vue')) as Promise<typeof import('@/components/MkNoteSimple.vue')>);
 
 const rootEl = useTemplateRef<ComponentExposed<typeof MkNoteSimple | typeof SkNoteSimple>>('rootEl');
 

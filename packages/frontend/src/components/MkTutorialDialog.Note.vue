@@ -49,7 +49,7 @@ const emit = defineEmits<{
 	(ev: 'reacted'): void;
 }>();
 
-const exampleNote = reactive<Misskey.entities.Note>({
+const exampleNote = reactive({
 	id: '0000000000',
 	createdAt: '2019-04-14T17:30:49.181Z',
 	userId: '0000000001',
@@ -81,7 +81,7 @@ const exampleNote = reactive<Misskey.entities.Note>({
 	files: [],
 	replyId: null,
 	renoteId: null,
-});
+} as unknown as Misskey.entities.Note);
 const onceReacted = ref<boolean>(false);
 
 function addReaction(emoji) {

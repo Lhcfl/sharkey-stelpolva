@@ -486,6 +486,7 @@ function togglePoll() {
 }
 
 function addTag(tag: string) {
+	if (textareaEl.value == null) return;
 	insertTextAtCursor(textareaEl.value, ` #${tag} `);
 }
 
@@ -592,7 +593,7 @@ async function toggleLocalOnly() {
 		if (confirm.result === 'no') return;
 
 		if (confirm.result === 'neverShow') {
-			prefer.commit('neverShowLocalOnlyInfo', 'true');
+			prefer.commit('neverShowLocalOnlyInfo', true);
 			miLocalStorage.setItem('neverShowLocalOnlyInfo', 'true');
 		}
 	}
@@ -629,7 +630,7 @@ function showOtherSettings() {
 		reactionAcceptanceIcon = 'ti ti-heart-plus';
 	}
 
-	const menuItems = [{
+	const menuItems: MenuItem[] = [{
 		type: 'component',
 		component: XTextCounter,
 		props: {
@@ -654,7 +655,7 @@ function showOtherSettings() {
 			if (canceled) return;
 			clear();
 		},
-	}] satisfies MenuItem[];
+	}];
 
 	if ($i.policies.scheduleNoteMax > 0) {
 		menuItems.push({ type: 'divider' }, {
@@ -756,7 +757,7 @@ async function onPaste(ev: ClipboardEvent) {
 			text: i18n.ts.quoteQuestion,
 		}).then(({ canceled }) => {
 			if (canceled) {
-				insertTextAtCursor(textareaEl.value, paste);
+				if (textareaEl.value != null) insertTextAtCursor(textareaEl.value, paste);
 				return;
 			}
 
@@ -782,7 +783,7 @@ async function onPaste(ev: ClipboardEvent) {
 			],
 		}).then(({ result }) => {
 			if (result !== 'yes') {
-				insertTextAtCursor(textareaEl.value, paste);
+				if (textareaEl.value != null) insertTextAtCursor(textareaEl.value, paste);
 				return;
 			}
 
@@ -1194,7 +1195,7 @@ function showActions(ev: MouseEvent) {
 	})), ev.currentTarget ?? ev.target);
 }
 
-const postAccount = ref<Misskey.entities.UserDetailed | null>(null);
+const postAccount = ref<Misskey.entities.User | null>(null);
 
 function openAccountMenu(ev: MouseEvent) {
 	if (props.mock) return;

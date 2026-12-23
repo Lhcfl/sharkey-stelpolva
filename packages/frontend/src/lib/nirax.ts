@@ -58,7 +58,7 @@ export type RouterEvents = {
 		beforeFullPath: string;
 		fullPath: string;
 		route: RouteDef | null;
-		props: Map<string, string> | null;
+		props: Map<string, string | boolean> | null;
 	}) => void;
 	same: () => void;
 };
@@ -283,7 +283,7 @@ export class Nirax<DEF extends RouteDef[]> extends EventEmitter<RouterEvents> {
 		}
 
 		if (res.route.loginRequired && !this.isLoggedIn) {
-			res.route.component = this.notFoundPageComponent;
+			if ('component' in res.route) res.route.component = this.notFoundPageComponent;
 			res.props.set('showLoginPopup', true);
 		}
 
@@ -340,11 +340,11 @@ export class Nirax<DEF extends RouteDef[]> extends EventEmitter<RouterEvents> {
 		});
 	}
 
-	public useListener<E extends keyof RouterEvents, L = RouterEvents[E]>(event: E, listener: L) {
-		this.addListener(event, listener);
+	public useListener<E extends keyof RouterEvents>(event: E, listener: RouterEvents[E]) {
+		this.addListener(event, listener as any);
 
 		onBeforeUnmount(() => {
-			this.removeListener(event, listener);
+			this.removeListener(event, listener as any);
 		});
 	}
 }

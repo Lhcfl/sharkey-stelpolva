@@ -46,6 +46,7 @@ export const Default = {
 			imageUrl: null,
 			display: 'dialog',
 			needConfirmationToRead: false,
+			confetti: false,
 			silence: false,
 			forYou: true,
 		},

@@ -27,8 +27,8 @@ export async function load() {
 			scope: ['clickerGame'],
 			key: 'saveData',
 		});
-	} catch (err) {
-		if (err.code === 'NO_SUCH_KEY') {
+	} catch (err: any) {
+		if (err?.code === 'NO_SUCH_KEY') {
 			saveData.value = {
 				gameVersion: 2,
 				cookies: 0,
@@ -44,14 +44,17 @@ export async function load() {
 		throw err;
 	}
 
+	const current = saveData.value;
+	if (current == null) return;
+
 	// migration
-	if (saveData.value.gameVersion === 1) {
+	if (current.gameVersion === 1) {
 		saveData.value = {
 			gameVersion: 2,
-			cookies: saveData.value.cookies,
-			totalCookies: saveData.value.cookies,
-			totalHandmadeCookies: saveData.value.cookies,
-			clicked: saveData.value.clicked,
+			cookies: current.cookies,
+			totalCookies: current.cookies,
+			totalHandmadeCookies: current.cookies,
+			clicked: current.clicked,
 			achievements: [],
 			facilities: [],
 		};

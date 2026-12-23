@@ -99,6 +99,6 @@ function nav(ev: MouseEvent) {
 		return openWindow();
 	}
 
-	router.push(props.to, ev.ctrlKey ? 'forcePage' : null);
+	router.push(props.to, ev.ctrlKey ? 'forcePage' : undefined);
 }
 </script>

@@ -48,6 +48,7 @@ export type Tab = {
 	| {
 		iconOnly: true;
 		icon: string;
+		title?: string;
 	}
 );
 </script>

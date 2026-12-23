@@ -16,7 +16,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 			</MkTextarea>
 
 			<div class="_gaps_s">
-				<div v-for="file in files" :key="file.id" class="wqugxsfx" :style="{ backgroundImage: file ? `url(${ file.thumbnailUrl })` : null }">
+				<div v-for="file in files" :key="file.id" class="wqugxsfx" :style="{ backgroundImage: file ? `url(${ file.thumbnailUrl })` : undefined }">
 					<div class="name">{{ file.name }}</div>
 					<button v-tooltip="i18n.ts.remove" class="remove _button" @click="remove(file)"><i class="ti ti-x"></i></button>
 				</div>
@@ -57,7 +57,7 @@ const props = defineProps<{
 	postId?: string;
 }>();
 
-const init = ref<(() => Promise<any>) | null>(null);
+const init = ref<() => Promise<any>>(() => Promise.resolve());
 const files = ref<Misskey.entities.DriveFile[]>([]);
 const description = ref<string | null>(null);
 const title = ref<string | null>(null);
@@ -84,7 +84,7 @@ async function save() {
 		});
 		router.push(`/gallery/${props.postId}`);
 	} else {
-		const created = await os.apiWithDialog('gallery/posts/create', {
+		const created = await os.apiWithDialog<Misskey.entities.GalleryPost>('gallery/posts/create', {
 			title: title.value,
 			description: description.value,
 			fileIds: files.value.map(file => file.id),

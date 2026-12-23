@@ -201,7 +201,7 @@ const tab = ref('info');
 const editData = ref(JSON5.stringify(props.job.data, null, '\t'));
 const canEdit = true;
 const timeline = computed(() => {
-	const events = [{
+	const events: { id: string; timestamp: any; data: Record<string, unknown>; }[] = [{
 		id: 'created',
 		timestamp: props.job.timestamp,
 		data: {

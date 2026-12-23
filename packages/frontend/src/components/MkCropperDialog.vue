@@ -67,8 +67,8 @@ const ok = async () => {
 		const croppedSection = await cropper?.getCropperSelection();
 
 		// 拡大率を計算し、(ほぼ)元の大きさに戻す
-		const zoomedRate = croppedImage.getBoundingClientRect().width / croppedImage.clientWidth;
-		const widthToRender = croppedSection.getBoundingClientRect().width / zoomedRate;
+		const zoomedRate = croppedImage!.getBoundingClientRect().width / croppedImage!.clientWidth;
+		const widthToRender = croppedSection!.getBoundingClientRect().width / zoomedRate;
 
 		const croppedCanvas = await croppedSection?.$toCanvas({ width: widthToRender });
 		croppedCanvas?.toBlob(blob => {

@@ -90,10 +90,10 @@ async function init() {
 	enableEmail.value = meta.enableEmail;
 	email.value = meta.email;
 	smtpSecure.value = meta.smtpSecure;
-	smtpHost.value = meta.smtpHost;
-	smtpPort.value = meta.smtpPort;
-	smtpUser.value = meta.smtpUser;
-	smtpPass.value = meta.smtpPass;
+	smtpHost.value = meta.smtpHost ?? '';
+	smtpPort.value = meta.smtpPort ?? 0;
+	smtpUser.value = meta.smtpUser ?? '';
+	smtpPass.value = meta.smtpPass ?? '';
 }
 
 async function testEmail() {

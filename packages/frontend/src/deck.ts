@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  */
 
-import { notificationTypes } from 'misskey-js';
+import { notificationTypes } from '@@/js/const.js';
 import { ref, computed } from 'vue';
 import type { Ref } from 'vue';
 import { v4 as uuid } from 'uuid';

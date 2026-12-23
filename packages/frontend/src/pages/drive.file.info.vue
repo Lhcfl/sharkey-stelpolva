@@ -138,10 +138,11 @@ function crop() {
 
 function move() {
 	if (!file.value) return;
+	const target = file.value;
 
 	os.selectDriveFolder(false).then(folder => {
 		misskeyApi('drive/files/update', {
-			fileId: file.value.id,
+			fileId: target.id,
 			folderId: folder[0] ? folder[0].id : null,
 		}).then(async () => {
 			await fetch();
@@ -168,15 +169,16 @@ function toggleSensitive() {
 
 function rename() {
 	if (!file.value) return;
+	const target = file.value;
 
 	os.inputText({
 		title: i18n.ts.renameFile,
 		placeholder: i18n.ts.inputNewFileName,
-		default: file.value.name,
+		default: target.name,
 	}).then(({ canceled, result: name }) => {
 		if (canceled) return;
 		os.apiWithDialog('drive/files/update', {
-			fileId: file.value.id,
+			fileId: target.id,
 			name: name,
 		}).then(async () => {
 			await fetch();
@@ -186,14 +188,15 @@ function rename() {
 
 function describe() {
 	if (!file.value) return;
+	const target = file.value;
 
 	const { dispose } = os.popup(defineAsyncComponent(() => import('@/components/MkFileCaptionEditWindow.vue')), {
-		default: file.value.comment ?? '',
-		file: file.value,
+		default: target.comment ?? '',
+		file: target,
 	}, {
 		done: caption => {
 			os.apiWithDialog('drive/files/update', {
-				fileId: file.value.id,
+				fileId: target.id,
 				comment: caption.length === 0 ? null : caption,
 			}).then(async () => {
 				await fetch();

@@ -11,7 +11,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 				<template #header><i class="ti ti-clock"></i>{{ i18n.ts.recentPosts }}</template>
 				<MkPagination v-slot="{items}" :pagination="recentPostsPagination" :disableAutoLoad="true">
 					<div :class="$style.items">
-						<MkGalleryPostPreview v-for="post in items" :key="post.id" :post="post" class="post"/>
+						<MkGalleryPostPreview v-for="post in items" :key="post.id" :post="post as Misskey.entities.GalleryPost" class="post"/>
 					</div>
 				</MkPagination>
 			</MkFoldableSection>
@@ -19,7 +19,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 				<template #header><i class="ti ti-comet"></i>{{ i18n.ts.popularPosts }}</template>
 				<MkPagination v-slot="{items}" :pagination="popularPostsPagination" :disableAutoLoad="true">
 					<div :class="$style.items">
-						<MkGalleryPostPreview v-for="post in items" :key="post.id" :post="post" class="post"/>
+						<MkGalleryPostPreview v-for="post in items" :key="post.id" :post="post as Misskey.entities.GalleryPost" class="post"/>
 					</div>
 				</MkPagination>
 			</MkFoldableSection>
@@ -35,7 +35,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 			<MkA to="/gallery/new" class="_link" style="margin: 16px;"><i class="ti ti-plus"></i> {{ i18n.ts.postToGallery }}</MkA>
 			<MkPagination v-slot="{items}" :pagination="myPostsPagination">
 				<div :class="$style.items">
-					<MkGalleryPostPreview v-for="post in items" :key="post.id" :post="post" class="post"/>
+					<MkGalleryPostPreview v-for="post in items" :key="post.id" :post="post as Misskey.entities.GalleryPost" class="post"/>
 				</div>
 			</MkPagination>
 		</div>
@@ -45,6 +45,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 <script lang="ts" setup>
 import { watch, ref, computed } from 'vue';
+import * as Misskey from 'misskey-js';
 import MkFoldableSection from '@/components/MkFoldableSection.vue';
 import MkPagination from '@/components/MkPagination.vue';
 import MkGalleryPostPreview from '@/components/MkGalleryPostPreview.vue';
@@ -68,6 +69,7 @@ const recentPostsPagination = {
 };
 const popularPostsPagination = {
 	endpoint: 'gallery/featured' as const,
+	limit: 10,
 	noPaging: true,
 };
 const myPostsPagination = {

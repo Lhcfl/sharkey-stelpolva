@@ -26,7 +26,9 @@ defineEmits<{
 const image = ref<Misskey.entities.DriveFile | null>(null);
 
 onMounted(() => {
-	image.value = props.page.attachedFiles.find(x => x.id === props.block.fileId) ?? null;
+	if (props.block.type !== 'image') return;
+	const block = props.block;
+	image.value = props.page.attachedFiles.find(x => x.id === block.fileId) ?? null;
 });
 </script>
 

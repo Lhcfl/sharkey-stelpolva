@@ -110,7 +110,7 @@ function init() {
 }
 
 function uninit() {
-	window.removeEventListener('mousemove', mouseCallback, { passive: true });
+	window.removeEventListener('mousemove', mouseCallback);
 }
 
 function onAnimationFrame(timestamp) {

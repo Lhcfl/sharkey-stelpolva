@@ -68,6 +68,7 @@ function send() {
 
 function onEndpointChange() {
 	misskeyApi('endpoint', { endpoint: endpoint.value }, withCredential.value ? undefined : null).then(resp => {
+		if (resp == null) return;
 		const endpointBody = {};
 		for (const p of resp.params) {
 			endpointBody[p.name] =

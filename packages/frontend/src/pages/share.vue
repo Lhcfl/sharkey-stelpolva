@@ -96,21 +96,26 @@ async function init() {
 	if (visibility.value === 'specified') {
 		const visibleUserIds = urlParams.get('visibleUserIds');
 		const visibleAccts = urlParams.get('visibleAccts');
-		await Promise.all(
-			[
-				...(visibleUserIds ? visibleUserIds.split(',').map(userId => ({ userId })) : []),
-				...(visibleAccts ? visibleAccts.split(',').map(Misskey.acct.parse) : []),
-			]
-			// TypeScriptの指示通りに変換する
-				.map(q => 'username' in q ? { username: q.username, host: q.host === null ? undefined : q.host } : q)
-				.map(q => misskeyApi('users/show', q)
+		await Promise.all([
+			...(visibleUserIds ? visibleUserIds.split(',').map(userId =>
+				misskeyApi('users/show', { userId })
+					.then(user => {
+						visibleUsers.value.push(user);
+					}, () => {
+						console.error(`Invalid user query: ${JSON.stringify({ userId })}`);
+					}),
+			) : []),
+			...(visibleAccts ? visibleAccts.split(',').map(acct => {
+				const parsed = Misskey.acct.parse(acct);
+				const q = { username: parsed.username, host: parsed.host ?? undefined };
+				return misskeyApi('users/show', q)
 					.then(user => {
 						visibleUsers.value.push(user);
 					}, () => {
 						console.error(`Invalid user query: ${JSON.stringify(q)}`);
-					}),
-				),
-		);
+					});
+			}) : []),
+		]);
 	}
 
 	try {

@@ -8,7 +8,7 @@ import type * as Misskey from 'misskey-js';
 export interface PostFormProps {
 	reply?: Misskey.entities.Note;
 	renote?: Misskey.entities.Note;
-	channel?: Misskey.entities.Channel; // TODO
+	channel?: NonNullable<Misskey.entities.Note['channel']>;
 	mention?: Misskey.entities.User;
 	specified?: Misskey.entities.UserDetailed;
 	initialText?: string;
@@ -22,4 +22,5 @@ export interface PostFormProps {
 		isSchedule?: boolean,
 	};
 	instant?: boolean;
+	editId?: Misskey.entities.Note['id'];
 }

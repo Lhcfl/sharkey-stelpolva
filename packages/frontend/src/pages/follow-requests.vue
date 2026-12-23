@@ -91,7 +91,7 @@ const headerTabs = computed(() => [
 	},
 ]);
 
-const tab = ref($i?.isLocked || !$i.hasPendingSentFollowRequest ? 'list' : 'sent');
+const tab = ref($i == null || $i.isLocked || !$i.hasPendingSentFollowRequest ? 'list' : 'sent');
 
 definePage(() => ({
 	title: i18n.ts.followRequests,

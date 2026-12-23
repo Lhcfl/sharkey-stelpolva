@@ -17,6 +17,7 @@ import { prefer } from '@/preferences.js';
 import { warningExternalWebsite } from '@/utility/warning-external-website.js';
 import { useRouter } from './router';
 import { deepClone } from '@/utility/clone.js';
+import type { Form } from '@/utility/form.js';
 
 export type Plugin = {
 	installId: string;
@@ -107,7 +108,7 @@ export async function authorizePlugin(plugin: Plugin) {
 			title: i18n.ts.tokenRequested,
 			information: i18n.ts.pluginTokenRequestedDescription,
 			initialName: plugin.name,
-			initialPermissions: plugin.permissions,
+			initialPermissions: plugin.permissions as unknown as (typeof Misskey.permissions)[number][],
 			withSharedAccess: false,
 		}, {
 			done: async result => {
@@ -242,7 +243,7 @@ async function launchPlugin(id: Plugin['installId']): Promise<void> {
 	pluginLogs.value.set(plugin.installId, []);
 
 	function systemLog(message: string, isError = false): void {
-		pluginLogs.value.get(plugin.installId)?.push({
+		pluginLogs.value.get(plugin!.installId)?.push({
 			at: Date.now(),
 			isSystem: true,
 			message,
@@ -317,7 +318,7 @@ export async function configPlugin(plugin: Plugin) {
 		config[key].default = plugin.configData[key];
 	}
 
-	const { canceled, result } = await os.form(plugin.name, config);
+	const { canceled, result } = await os.form(plugin.name, config as unknown as Form);
 	if (canceled) return;
 
 	prefer.commit('plugins', prefer.s.plugins.map(x => x.installId === plugin.installId ? { ...x, configData: result } : x));

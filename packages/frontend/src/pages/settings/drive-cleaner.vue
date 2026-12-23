@@ -13,7 +13,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 		<MkPagination v-slot="{items}" ref="paginationComponent" :pagination="pagination">
 			<div class="_gaps">
 				<div
-					v-for="file in items" :key="file.id"
+					v-for="file in (items as Misskey.entities.DriveFilesResponse)" :key="file.id"
 					class="_button"
 					@click="$event => onClick($event, file)"
 					@contextmenu.stop="$event => onContextMenu($event, file)"

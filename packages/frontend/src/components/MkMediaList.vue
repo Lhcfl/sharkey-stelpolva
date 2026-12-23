@@ -129,7 +129,7 @@ onMounted(() => {
 				}
 				return item;
 			}),
-		gallery: gallery.value,
+		gallery: gallery.value ?? undefined,
 		mainClass: 'pswp',
 		children: '.image',
 		thumbSelector: '.image',

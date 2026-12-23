@@ -405,7 +405,7 @@ export async function mainBoot() {
 
 		main.on('unreadAntenna', () => {
 			updateCurrentAccountPartial({ hasUnreadAntenna: true });
-			sound.playMisskeySfx('antenna');
+			sound.playMisskeySfx('notification');
 		});
 
 		main.on('newChatMessage', () => {

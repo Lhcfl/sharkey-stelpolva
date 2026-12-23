@@ -273,7 +273,6 @@ export function userLite(id = 'someuserid', username = 'miskist', host: entities
 		description: null,
 		isAdmin: false,
 		isModerator: false,
-		isSystem: false,
 		noindex: false,
 		enableRss: false,
 		mandatoryCW: null,
@@ -347,7 +346,7 @@ export function userDetailed(id = 'someuserid', username = 'miskist', host: enti
 		listenbrainz: null,
 		canChat: true,
 		chatScope: 'none',
-	};
+	} as unknown as entities.UserDetailed;
 }
 
 export default userDetailed;

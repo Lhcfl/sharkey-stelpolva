@@ -83,6 +83,12 @@ function afterLeave(el: Element) {
 	el.style.height = '';
 }
 
+function toggleContent(force?: boolean) {
+	showBody.value = force ?? !showBody.value;
+}
+
+defineExpose({ toggleContent });
+
 onMounted(() => {
 	parentBg.value = getBgColor(rootEl.value?.parentElement);
 });

@@ -114,20 +114,21 @@ watch(() => bannerId.value, async () => {
 async function fetchChannel() {
 	if (props.channelId == null) return;
 
-	channel.value = await misskeyApi('channels/show', {
+	const _channel = await misskeyApi('channels/show', {
 		channelId: props.channelId,
 	});
+	channel.value = _channel;
 
-	name.value = channel.value.name;
-	description.value = channel.value.description;
-	bannerId.value = channel.value.bannerId;
-	bannerUrl.value = channel.value.bannerUrl;
-	isSensitive.value = channel.value.isSensitive;
-	pinnedNotes.value = channel.value.pinnedNoteIds.map(id => ({
+	name.value = _channel.name;
+	description.value = _channel.description;
+	bannerId.value = (_channel as Misskey.entities.Channel & { bannerId?: string | null }).bannerId ?? null;
+	bannerUrl.value = _channel.bannerUrl;
+	isSensitive.value = _channel.isSensitive;
+	pinnedNotes.value = _channel.pinnedNoteIds.map(id => ({
 		id,
 	}));
-	color.value = channel.value.color;
-	allowRenoteToExternal.value = channel.value.allowRenoteToExternal;
+	color.value = _channel.color;
+	allowRenoteToExternal.value = _channel.allowRenoteToExternal;
 }
 
 fetchChannel();
@@ -136,9 +137,11 @@ async function addPinnedNote() {
 	const { canceled, result: value } = await os.inputText({
 		title: i18n.ts.noteIdOrUrl,
 	});
-	if (canceled) return;
+	if (canceled || value == null) return;
+	const noteId = value.includes('/') ? value.split('/').pop() : value;
+	if (noteId == null) return;
 	const note = await os.apiWithDialog('notes/show', {
-		noteId: value.includes('/') ? value.split('/').pop() : value,
+		noteId,
 	});
 	pinnedNotes.value = [{
 		id: note.id,
@@ -151,7 +154,7 @@ function removePinnedNote(index: number) {
 
 function save() {
 	const params = {
-		name: name.value,
+		name: name.value ?? '',
 		description: description.value,
 		bannerId: bannerId.value,
 		pinnedNoteIds: pinnedNotes.value.map(x => x.id),
@@ -161,8 +164,10 @@ function save() {
 	};
 
 	if (props.channelId) {
-		params.channelId = props.channelId;
-		os.apiWithDialog('channels/update', params);
+		os.apiWithDialog('channels/update', {
+			channelId: props.channelId,
+			...params,
+		});
 	} else {
 		os.apiWithDialog('channels/create', params).then(created => {
 			router.push(`/channels/${created.id}`);
@@ -173,7 +178,7 @@ function save() {
 async function archive() {
 	const { canceled } = await os.confirm({
 		type: 'warning',
-		title: i18n.tsx.channelArchiveConfirmTitle({ name: name.value }),
+		title: i18n.tsx.channelArchiveConfirmTitle({ name: name.value ?? '' }),
 		text: i18n.ts.channelArchiveConfirmDescription,
 	});
 

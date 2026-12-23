@@ -43,7 +43,7 @@ import MkPostForm from '@/components/MkPostForm.vue';
 import MkFormSection from '@/components/form/section.vue';
 import MkInfo from '@/components/MkInfo.vue';
 
-const exampleCWNote = reactive<Misskey.entities.Note>({
+const exampleCWNote = reactive({
 	id: '0000000000',
 	createdAt: '2019-04-14T17:30:49.181Z',
 	userId: '0000000001',
@@ -75,7 +75,7 @@ const exampleCWNote = reactive<Misskey.entities.Note>({
 	files: [],
 	replyId: null,
 	renoteId: null,
-});
+} as unknown as Misskey.entities.Note);
 </script>
 
 <style lang="scss" module>

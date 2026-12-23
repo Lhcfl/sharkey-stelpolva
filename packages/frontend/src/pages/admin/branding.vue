@@ -165,7 +165,7 @@ async function init() {
 	infoImageUrl.value = meta.infoImageUrl;
 	notFoundImageUrl.value = meta.notFoundImageUrl;
 	repositoryUrl.value = meta.repositoryUrl;
-	feedbackUrl.value = meta.feedbackUrl;
+	feedbackUrl.value = (meta as typeof meta & { feedbackUrl: string | null }).feedbackUrl;
 	manifestJsonOverride.value = meta.manifestJsonOverride === '' ? '{}' : JSON.stringify(JSON.parse(meta.manifestJsonOverride), null, '\t');
 }
 
@@ -192,7 +192,9 @@ function save() {
 }
 
 function chooseNewLike(ev: MouseEvent) {
-	os.pickEmoji(ev.currentTarget ?? ev.target, {
+	const target = ev.currentTarget ?? ev.target;
+	if (!(target instanceof HTMLElement)) return;
+	os.pickEmoji(target, {
 		showPinned: false,
 	}).then(emoji => {
 		os.apiWithDialog('admin/update-meta', {

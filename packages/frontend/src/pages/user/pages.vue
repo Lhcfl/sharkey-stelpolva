@@ -6,7 +6,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 <template>
 <div class="_spacer" style="--MI_SPACER-w: 700px;">
 	<MkPagination v-slot="{items}" ref="list" :pagination="pagination">
-		<MkPagePreview v-for="page in items" :key="page.id" :page="page" class="_margin"/>
+		<MkPagePreview v-for="page in items" :key="page.id" :page="page as Misskey.entities.UsersPagesResponse[number]" class="_margin"/>
 	</MkPagination>
 </div>
 </template>

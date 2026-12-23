@@ -42,7 +42,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 					<template #label>{{ i18n.ts.stpvBulkNotes.confirm }}</template>
 					<div class="_gaps_s">
 						<p><mfm :text="i18n.tsx.stpvBulkNotes.dangerTip({ text: requiredConfirmText })"/></p>
-						<MkInput v-model="confirmText" type="text" :disabled="!validRange || noteCount === 0 || submitting" :placeholder="requiredConfirmText" autocapitalize="off" spellcheck="false">
+						<MkInput v-model="confirmText" type="text" :disabled="!validRange || noteCount === 0 || submitting" :placeholder="requiredConfirmText" autocapitalize="off" :spellcheck="false">
 							<template #label>{{ i18n.ts.stpvBulkNotes.confirmInput }}</template>
 						</MkInput>
 						<MkButton type="submit" :danger="mode === 'delete'" :primary="mode === 'makePrivate'" large full :disabled="!canSubmit" :wait="submitting">

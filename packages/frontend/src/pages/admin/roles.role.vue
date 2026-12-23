@@ -78,14 +78,14 @@ const usersPagination = {
 	endpoint: 'admin/roles/users' as const,
 	limit: 20,
 	params: computed(() => ({
-		roleId: props.id,
+		roleId: props.id ?? '',
 	})),
 };
 
-const expandedItems = ref([]);
+const expandedItems = ref<string[]>([]);
 
 const role = reactive(await misskeyApi('admin/roles/show', {
-	roleId: props.id,
+	roleId: props.id ?? '',
 }));
 
 function edit() {

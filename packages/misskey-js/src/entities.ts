@@ -280,6 +280,15 @@ export type ModerationLog = {
 } | {
 	type: 'removeRelay';
 	info: ModerationLogPayloads['removeRelay'];
+} | {
+	type: 'makePrivateNote';
+	info: ModerationLogPayloads['makePrivateNote'];
+} | {
+	type: 'updateProxyAccountDescription';
+	info: ModerationLogPayloads['updateProxyAccountDescription'];
+} | {
+	type: 'setRoot';
+	info: ModerationLogPayloads['setRoot'];
 });
 
 export type ServerStats = {
@@ -367,6 +376,8 @@ export type SigninFlowRequest = {
 	'g-recaptcha-response'?: string | null;
 	'turnstile-response'?: string | null;
 	'm-captcha-response'?: string | null;
+	'frc-captcha-solution'?: string | null;
+	'testcaptcha-response'?: string | null;
 };
 
 export type SigninFlowResponse = {

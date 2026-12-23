@@ -34,11 +34,11 @@ SPDX-License-Identifier: AGPL-3.0-only
 					<div v-for="c in components" :key="c.value.id" :class="{ [$style.uiInspectorUnShown]: !showns.has(c.value.id) }">
 						<div :class="$style.uiInspectorType">{{ c.value.type }}</div>
 						<div :class="$style.uiInspectorId">{{ c.value.id }}</div>
-						<button :class="$style.uiInspectorPropsToggle" @click="() => uiInspectorOpenedComponents.set(c, !uiInspectorOpenedComponents.get(c))">
-							<i v-if="uiInspectorOpenedComponents.get(c)" class="ti ti-chevron-up icon"></i>
+						<button :class="$style.uiInspectorPropsToggle" @click="() => uiInspectorOpenedComponents.set(c.value.id, !uiInspectorOpenedComponents.get(c.value.id))">
+							<i v-if="uiInspectorOpenedComponents.get(c.value.id)" class="ti ti-chevron-up icon"></i>
 							<i v-else class="ti ti-chevron-down icon"></i>
 						</button>
-						<div v-if="uiInspectorOpenedComponents.get(c)">
+						<div v-if="uiInspectorOpenedComponents.get(c.value.id)">
 							<MkTextarea :modelValue="stringifyUiProps(c.value)" code readonly></MkTextarea>
 						</div>
 					</div>
@@ -187,10 +187,12 @@ const headerTabs = computed(() => []);
 
 const showns = computed(() => {
 	const result = new Set<string>();
+	if (root.value == null) return result;
 	(function addChildrenToResult(c: AsUiComponent) {
 		result.add(c.id);
-		if (c.children) {
-			const childComponents = components.value.filter(v => c.children.includes(v.value.id));
+		const children = 'children' in c ? c.children : null;
+		if (children) {
+			const childComponents = components.value.filter(v => children.includes(v.value.id));
 			for (const child of childComponents) {
 				addChildrenToResult(child.value);
 			}

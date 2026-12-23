@@ -67,7 +67,7 @@ function close() {
 }
 
 function neverShow() {
-	prefer.commit('neverShowDonationInfo', 'true');
+	prefer.commit('neverShowDonationInfo', true);
 	miLocalStorage.setItem('neverShowDonationInfo', 'true');
 	close();
 }

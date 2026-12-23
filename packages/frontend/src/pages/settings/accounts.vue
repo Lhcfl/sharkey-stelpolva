@@ -11,7 +11,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 			<!--<MkButton @click="refreshAllAccounts"><i class="ti ti-refresh"></i></MkButton>-->
 		</div>
 
-		<MkUserCardMini v-for="x in accounts" :key="x[0] + x[1].id" :user="x[1]" :class="$style.user" @click.prevent="menu(x[0], x[1], $event)"/>
+		<MkUserCardMini v-for="x in accounts" :key="x[0] + x[1].id" :user="x[1] as unknown as Misskey.entities.User" :class="$style.user" @click.prevent="menu(x[0], x[1] as unknown as Misskey.entities.UserDetailed, $event)"/>
 	</div>
 </SearchMarker>
 </template>

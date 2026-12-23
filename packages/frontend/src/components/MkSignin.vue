@@ -67,7 +67,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 import { nextTick, onBeforeUnmount, ref, shallowRef, useTemplateRef } from 'vue';
 import * as Misskey from 'misskey-js';
 import { supported as webAuthnSupported, parseRequestOptionsFromJSON } from '@github/webauthn-json/browser-ponyfill';
-import type { AuthenticationPublicKeyCredential } from '@github/webauthn-json/browser-ponyfill';
+import type { AuthenticationPublicKeyCredential, CredentialRequestOptionsJSON } from '@github/webauthn-json/browser-ponyfill';
 import type { OpenOnRemoteOptions } from '@/utility/please-login.js';
 import type { PwResponse } from '@/components/MkSignin.password.vue';
 import { misskeyApi } from '@/utility/misskey-api.js';
@@ -118,7 +118,7 @@ function onPasskeyLogin(): void {
 			.then((res) => {
 				passkeyContext.value = res.context ?? '';
 				credentialRequest.value = parseRequestOptionsFromJSON({
-					publicKey: res.option,
+					publicKey: res.option as unknown as CredentialRequestOptionsJSON['publicKey'],
 				});
 
 				page.value = 'passkey';
@@ -130,10 +130,11 @@ function onPasskeyLogin(): void {
 
 function onPasskeyDone(credential: AuthenticationPublicKeyCredential): void {
 	waiting.value = true;
+	const credentialJSON = credential.toJSON() as unknown as NonNullable<Misskey.entities.SigninFlowRequest['credential']>;
 
 	if (doingPasskeyFromInputPage.value) {
 		misskeyApi('signin-with-passkey', {
-			credential: credential.toJSON(),
+			credential: credentialJSON,
 			context: passkeyContext.value,
 		}).then((res) => {
 			if (res.signinResponse == null) {
@@ -147,7 +148,7 @@ function onPasskeyDone(credential: AuthenticationPublicKeyCredential): void {
 		tryLogin({
 			username: userInfo.value.username,
 			password: password.value,
-			credential: credential.toJSON(),
+			credential: credentialJSON,
 		});
 	}
 }
@@ -252,7 +253,7 @@ async function tryLogin(req: Partial<Misskey.entities.SigninFlowRequest>): Promi
 				case 'passkey': {
 					if (webAuthnSupported()) {
 						credentialRequest.value = parseRequestOptionsFromJSON({
-							publicKey: res.authRequest,
+							publicKey: res.authRequest as unknown as CredentialRequestOptionsJSON['publicKey'],
 						});
 						page.value = 'passkey';
 					} else {

@@ -20,6 +20,7 @@ import XColumn from './column.vue';
 import { addColumnWidget, removeColumnWidget, setColumnWidgets, updateColumnWidget } from '@/deck.js';
 import type { Column } from '@/deck.js';
 import XWidgets from '@/components/MkWidgets.vue';
+import type { Widget } from '@/components/MkWidgets.vue';
 import { i18n } from '@/i18n.js';
 
 const props = defineProps<{
@@ -37,7 +38,8 @@ function removeWidget(widget) {
 	removeColumnWidget(props.column.id, widget);
 }
 
-function updateWidget({ id, data }) {
+function updateWidget({ id, data }: Partial<Widget>) {
+	if (id == null) return;
 	updateColumnWidget(props.column.id, id, data);
 }
 

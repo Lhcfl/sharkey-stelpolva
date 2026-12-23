@@ -58,7 +58,7 @@ const items = computed<({
 	next: Date | null;
 	nextText: string;
 })[]>(() => {
-		const results = [];
+		const results: any[] = [];
 		for (let i = 0; i < events.value.length; i++) {
 			const item = events.value[i];
 

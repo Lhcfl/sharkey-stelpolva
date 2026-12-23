@@ -10,7 +10,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 	<template #func="{ buttonStyleClass }"><button class="_button" :class="buttonStyleClass" @click="configureNotification()"><i class="ti ti-settings"></i></button></template>
 
 	<div>
-		<XNotifications :excludeTypes="widgetProps.excludeTypes"/>
+		<XNotifications :excludeTypes="widgetProps.excludeTypes as typeof notificationTypes[number][]"/>
 	</div>
 </MkContainer>
 </template>
@@ -23,6 +23,7 @@ import type { GetFormResultType } from '@/utility/form.js';
 import MkContainer from '@/components/MkContainer.vue';
 import XNotifications from '@/components/MkNotifications.vue';
 import * as os from '@/os.js';
+import { notificationTypes } from '@@/js/const.js';
 import { i18n } from '@/i18n.js';
 
 const name = 'notifications';
@@ -56,7 +57,7 @@ const { widgetProps, configure, save } = useWidgetPropsManager(name,
 
 const configureNotification = () => {
 	const { dispose } = os.popup(defineAsyncComponent(() => import('@/components/MkNotificationSelectWindow.vue')), {
-		excludeTypes: widgetProps.excludeTypes,
+		excludeTypes: widgetProps.excludeTypes as typeof notificationTypes[number][],
 	}, {
 		done: async (res) => {
 			const { excludeTypes } = res;

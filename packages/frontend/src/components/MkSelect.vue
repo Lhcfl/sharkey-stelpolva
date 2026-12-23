@@ -129,7 +129,7 @@ onMounted(() => {
 
 watch([modelValue, () => props.items], () => {
 	if (props.items) {
-		let found: ItemOption | null = null;
+		let found: ItemOption<T> | null = null;
 		for (const item of props.items) {
 			if (item.type === 'group') {
 				for (const option of item.items) {

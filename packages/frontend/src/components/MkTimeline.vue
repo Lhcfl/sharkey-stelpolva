@@ -82,7 +82,8 @@ type TimelineQueryType = {
 	visibility?: string,
 	listId?: string,
 	channelId?: string,
-	roleId?: string
+	roleId?: string,
+	untilDate?: number,
 };
 
 const pagingComponent = useTemplateRef('pagingComponent');
@@ -95,7 +96,7 @@ function prepend(note: Misskey.entities.Note) {
 	tlNotesCount++;
 
 	if (instance.notesPerOneAd > 0 && tlNotesCount % instance.notesPerOneAd === 0) {
-		note._shouldInsertAd_ = true;
+		(note as Misskey.entities.Note & { _shouldInsertAd_?: boolean })._shouldInsertAd_ = true;
 	}
 
 	pagingComponent.value.prepend(note);
@@ -107,8 +108,8 @@ function prepend(note: Misskey.entities.Note) {
 	}
 }
 
-let connection: Misskey.ChannelConnection | null = null;
-let connection2: Misskey.ChannelConnection | null = null;
+let connection: Misskey.IChannelConnection<any> | null = null;
+let connection2: Misskey.IChannelConnection<any> | null = null;
 const paginationQuery = ref<Paging | null>(null);
 const noGap = !prefer.s.showGapBetweenNotesInTimeline;
 

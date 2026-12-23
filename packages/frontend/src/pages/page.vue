@@ -73,7 +73,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 							<MkUserName :user="page.user" :class="$style.name"/>
 							<MkAcct :user="page.user" :class="$style.acct"/>
 						</MkA>
-						<MkFollowButton v-if="!$i || $i.id != page.user.id" :user="page.user!" :inline="true" :transparent="false" :full="true" :class="$style.follow"/>
+						<MkFollowButton v-if="!$i || $i.id != page.user.id" :user="page.user as Misskey.entities.UserDetailed" :inline="true" :transparent="false" :full="true" :class="$style.follow"/>
 					</div>
 					<div :class="$style.pageDate">
 						<div><i class="ti ti-clock"></i> {{ i18n.ts.createdAt }}: <MkTime :time="page.createdAt" mode="detail"/></div>
@@ -85,7 +85,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 					<template #icon><i class="ti ti-clock"></i></template>
 					<template #header>{{ i18n.ts.recentPosts }}</template>
 					<MkPagination v-slot="{items}" :pagination="otherPostsPagination" :class="$style.relatedPagesRoot" class="_gaps">
-						<MkPagePreview v-for="page in items" :key="page.id" :page="page" :class="$style.relatedPagesItem"/>
+						<MkPagePreview v-for="page in items" :key="page.id" :page="page as Misskey.entities.Page" :class="$style.relatedPagesItem"/>
 					</MkPagination>
 				</MkContainer>
 			</div>
@@ -136,7 +136,7 @@ const otherPostsPagination = {
 	endpoint: 'users/pages' as const,
 	limit: 6,
 	params: computed(() => ({
-		userId: page.value.user.id,
+		userId: page.value?.user.id ?? '',
 	})),
 };
 const path = computed(() => props.username + '/' + props.pageName);
@@ -154,7 +154,7 @@ function fetchPage() {
 		if (pageViewInterruptors.length > 0) {
 			let result = deepClone(_page);
 			for (const interruptor of pageViewInterruptors) {
-				result = await interruptor.handler(result);
+				result = await interruptor.handler(result) as Misskey.entities.Page;
 			}
 			page.value = result;
 		}
@@ -264,10 +264,11 @@ function showMenu(ev: MouseEvent) {
 	const menuItems: MenuItem[] = [];
 
 	if ($i && $i.id === page.value.userId) {
+		const pageId = page.value.id;
 		menuItems.push({
 			icon: 'ti ti-pencil',
 			text: i18n.ts.edit,
-			action: () => router.push(`/pages/edit/${page.value.id}`),
+			action: () => router.push(`/pages/edit/${pageId}`),
 		});
 
 		if ($i.pinnedPageId === page.value.id) {

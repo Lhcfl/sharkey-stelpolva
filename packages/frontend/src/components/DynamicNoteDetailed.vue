@@ -26,9 +26,9 @@ import { useMuteOverrides } from '@/utility/check-word-mute';
 import { deepAssign } from '@/utility/merge';
 
 const XNoteDetailed = defineAsyncComponent(() =>
-	prefer.s.noteDesign === 'misskey'
+	(prefer.s.noteDesign === 'misskey'
 		? import('@/components/MkNoteDetailed.vue')
-		: import('@/components/SkNoteDetailed.vue'));
+		: import('@/components/SkNoteDetailed.vue')) as Promise<typeof import('@/components/MkNoteDetailed.vue')>);
 
 const rootEl = useTemplateRef<ComponentExposed<typeof MkNoteDetailed | typeof SkNoteDetailed>>('rootEl');
 const muteOverrides = useMuteOverrides();

@@ -72,10 +72,11 @@ watch(() => props.clipId, async () => {
 		return;
 	}
 
-	clip.value = await misskeyApi('clips/show', {
+	const _clip = await misskeyApi('clips/show', {
 		clipId: props.clipId,
 	});
-	favorited.value = clip.value.isFavorited;
+	clip.value = _clip;
+	favorited.value = _clip.isFavorited ?? false;
 }, {
 	immediate: true,
 });
@@ -107,11 +108,13 @@ const headerActions = computed(() => clip.value && isOwned.value ? [{
 	icon: 'ti ti-pencil',
 	text: i18n.ts.edit,
 	handler: async (): Promise<void> => {
-		const { canceled, result } = await os.form(clip.value.name, {
+		const _clip = clip.value;
+		if (_clip == null) return;
+		const { canceled, result } = await os.form(_clip.name, {
 			name: {
 				type: 'string',
 				label: i18n.ts.name,
-				default: clip.value.name,
+				default: _clip.name,
 			},
 			description: {
 				type: 'string',
@@ -119,18 +122,18 @@ const headerActions = computed(() => clip.value && isOwned.value ? [{
 				multiline: true,
 				treatAsMfm: true,
 				label: i18n.ts.description,
-				default: clip.value.description,
+				default: _clip.description,
 			},
 			isPublic: {
 				type: 'boolean',
 				label: i18n.ts.public,
-				default: clip.value.isPublic,
+				default: _clip.isPublic,
 			},
 		});
 		if (canceled) return;
 
 		os.apiWithDialog('clips/update', {
-			clipId: clip.value.id,
+			clipId: _clip.id,
 			...result,
 		});
 
@@ -177,14 +180,16 @@ const headerActions = computed(() => clip.value && isOwned.value ? [{
 	text: i18n.ts.delete,
 	danger: true,
 	handler: async (): Promise<void> => {
+		const _clip = clip.value;
+		if (_clip == null) return;
 		const { canceled } = await os.confirm({
 			type: 'warning',
-			text: i18n.tsx.deleteAreYouSure({ x: clip.value.name }),
+			text: i18n.tsx.deleteAreYouSure({ x: _clip.name }),
 		});
 		if (canceled) return;
 
 		await os.apiWithDialog('clips/delete', {
-			clipId: clip.value.id,
+			clipId: _clip.id,
 		});
 
 		clipsCache.delete();

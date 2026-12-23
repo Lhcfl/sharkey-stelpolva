@@ -48,7 +48,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 			-->
 
 			<MkPagination v-slot="{items}" ref="reports" :pagination="pagination" :displayLimit="50">
-				<SkDateSeparatedList v-slot="{ item: report }" :items="items">
+				<SkDateSeparatedList v-slot="{ item: report }" :items="items as Misskey.entities.AdminAbuseUserReportsResponse">
 					<XAbuseReport :report="report" :metaHint="metaHint" @resolved="resolved"/>
 				</SkDateSeparatedList>
 			</MkPagination>

@@ -950,6 +950,7 @@ function matchQuery(keywords: string[]): boolean {
 }
 
 async function updateTestResults() {
+	if (conditionTestUser.value == null) return;
 	conditionResults.value = await misskeyApi('admin/roles/annotate-condition', { userId: conditionTestUser.value.id, condFormula: role.value.condFormula });
 }
 

@@ -39,10 +39,8 @@ function fetch() {
 		return;
 	}
 
-	let promise: Promise<unknown>;
-
 	if (uri.startsWith('https://')) {
-		promise = misskeyApi('ap/show', {
+		const promise = misskeyApi('ap/show', {
 			uri,
 		});
 		promise.then(res => {
@@ -57,17 +55,17 @@ function fetch() {
 				});
 			}
 		});
+		os.promiseDialog(promise, null, null, i18n.ts.fetchingAsApObject);
 	} else {
 		if (uri.startsWith('acct:')) {
 			uri = uri.slice(5);
 		}
-		promise = misskeyApi('users/show', Misskey.acct.parse(uri));
+		const promise = misskeyApi('users/show', Misskey.acct.parse(uri));
 		promise.then(user => {
 			mainRouter.replace(user.host ? `/@${user.username}@${user.host}` : `/@${user.username}`);
 		});
+		os.promiseDialog(promise, null, null, i18n.ts.fetchingAsApObject);
 	}
-
-	os.promiseDialog(promise, null, null, i18n.ts.fetchingAsApObject);
 }
 
 function close(): void {

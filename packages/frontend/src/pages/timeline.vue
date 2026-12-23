@@ -15,7 +15,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 			ref="tlComponent"
 			:key="src + withRenotes + withBots + withReplies + onlyFiles + withSensitive"
 			:class="$style.tl"
-			:src="src.split(':')[0]"
+			:src="src.split(':')[0] as BasicTimelineType | 'list'"
 			:list="src.split(':')[1]"
 			:withRenotes="withRenotes"
 			:withReplies="withReplies"
@@ -241,7 +241,6 @@ function saveTlFilter(key: keyof typeof store.s.tl.filter, newValue: boolean) {
 	}
 }
 
-/*
 async function timetravel(): Promise<void> {
 	const { canceled, result: date } = await os.inputDate({
 		title: i18n.ts.timeTravel as string,
@@ -251,11 +250,6 @@ async function timetravel(): Promise<void> {
 
 	tlComponent.value?.timetravel(date);
 }
-
-function focus(): void {
-	tlComponent.value.focus();
-}
- */
 
 function closeTutorial(): void {
 	if (!isBasicTimeline(src.value)) return;

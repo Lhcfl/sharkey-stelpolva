@@ -31,7 +31,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 					<template #label>{{ i18n.ts.bubbleTimeline }}</template>
 
 					<div class="_gaps">
-						<div v-if="!$i.policies.btlAvailable">
+						<div v-if="!$i?.policies.btlAvailable">
 							<i class="ti ti-alert-triangle"></i> {{ i18n.ts.bubbleTimelineMustBeEnabled }}
 						</div>
 
@@ -44,7 +44,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 				</MkFolder>
 
 				<MkFolder>
-					<template #prefix><i class="ti ti-link"></i></template>
+					<template #icon><i class="ti ti-link"></i></template>
 					<template #label>{{ i18n.ts.trustedLinkUrlPatterns }}</template>
 
 					<div class="_gaps">
@@ -163,7 +163,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 					</div>
 				</MkFolder>
 
-				<MkFolder v-if="$i.isRoot">
+				<MkFolder v-if="$i?.isRoot">
 					<template #icon><i class="ph-lightning ph-bold ph-lg"></i></template>
 					<template #label>{{ i18n.ts.setRootUser }}</template>
 					<template #header><div :class="$style.folderHeader" v-html="i18n.ts.setRootUserWarning"></div></template>
@@ -361,6 +361,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 	}
 
 	function save_setRoot() {
+		if (newRootUser.value == null) return;
 		os.apiWithDialog('admin/set-root', {
 			userId: newRootUser.value.id,
 		}).then(() => {

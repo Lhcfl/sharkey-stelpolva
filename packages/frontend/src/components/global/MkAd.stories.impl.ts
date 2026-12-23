@@ -68,7 +68,6 @@ const common = {
 		await expect(imgAgain).toBeInTheDocument();
 	},
 	args: {
-		prefer: [],
 		specify: {
 			id: 'someadid',
 			ratio: 1,

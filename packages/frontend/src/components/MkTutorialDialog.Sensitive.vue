@@ -46,7 +46,7 @@ function doSucceeded(fileId: string, to: boolean) {
 	}
 }
 
-const exampleNote = reactive<Misskey.entities.Note>({
+const exampleNote = reactive({
 	id: '0000000000',
 	createdAt: '2019-04-14T17:30:49.181Z',
 	userId: '0000000001',
@@ -85,7 +85,7 @@ const exampleNote = reactive<Misskey.entities.Note>({
 	}],
 	replyId: null,
 	renoteId: null,
-});
+} as unknown as Misskey.entities.Note);
 
 </script>
 

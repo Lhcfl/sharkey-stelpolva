@@ -15,12 +15,12 @@ SPDX-License-Identifier: AGPL-3.0-only
 		<div v-if="widgetProps.label === 'tz' || widgetProps.label === 'timeAndTz'" class="_monospace" :class="[$style.label, $style.a]">{{ tzAbbrev }}</div>
 		<MkAnalogClock
 			:class="$style.clock"
-			:thickness="widgetProps.thickness"
+			:thickness="widgetProps.thickness as number"
 			:offset="tzOffset"
-			:graduations="widgetProps.graduations"
+			:graduations="widgetProps.graduations as 'dots' | 'none' | 'numbers'"
 			:fadeGraduations="widgetProps.fadeGraduations"
 			:twentyfour="widgetProps.twentyFour"
-			:sAnimation="widgetProps.sAnimation"
+			:sAnimation="widgetProps.sAnimation as 'easeOut' | 'elastic' | 'none'"
 		/>
 		<MkDigitalClock v-if="widgetProps.label === 'time' || widgetProps.label === 'timeAndTz'" :class="[$style.label, $style.c]" class="_monospace" :showS="false" :offset="tzOffset"/>
 		<div v-if="widgetProps.label === 'tz' || widgetProps.label === 'timeAndTz'" class="_monospace" :class="[$style.label, $style.d]">{{ tzOffsetLabel }}</div>

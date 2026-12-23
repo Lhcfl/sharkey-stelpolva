@@ -74,13 +74,16 @@ function fetchValue() {
 		domain: props.domain === '@' ? null : props.domain,
 	}).then(res => {
 		value.value = res;
-		valueForEditor.value = JSON5.stringify(res.value, null, '\t');
+		valueForEditor.value = JSON5.stringify((res as { value: unknown }).value, null, '\t');
 	});
 }
 
 async function save() {
+	const raw = valueForEditor.value;
+	if (raw == null) return;
+	let parsed: unknown;
 	try {
-		JSON5.parse(valueForEditor.value);
+		parsed = JSON5.parse(raw);
 	} catch (err) {
 		os.alert({
 			type: 'error',
@@ -96,7 +99,7 @@ async function save() {
 		os.apiWithDialog('i/registry/set', {
 			scope: scope.value,
 			key: key.value,
-			value: JSON5.parse(valueForEditor.value),
+			value: parsed,
 			domain: props.domain === '@' ? null : props.domain,
 		});
 	});

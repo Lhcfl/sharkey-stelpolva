@@ -70,7 +70,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 					'setRoot',
 				].includes(log.type)
 			}"
-		>{{ i18n.ts._moderationLogTypes[log.type] ?? log.type }}</b>
+		>{{ (i18n.ts._moderationLogTypes as Record<string, string>)[log.type] ?? log.type }}</b>
 		<span v-if="log.type === 'updateUserNote'">: @{{ log.info.userUsername }}{{ log.info.userHost ? '@' + log.info.userHost : '' }}</span>
 		<span v-else-if="log.type === 'suspend'">: @{{ log.info.userUsername }}{{ log.info.userHost ? '@' + log.info.userHost : '' }}</span>
 		<span v-else-if="log.type === 'approve'">: @{{ log.info.userUsername }}{{ log.info.userHost ? '@' + log.info.userHost : '' }}</span>

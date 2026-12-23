@@ -24,7 +24,7 @@ import { misskeyApi } from '@/utility/misskey-api.js';
 import MkUserCardMini from '@/components/MkUserCardMini.vue';
 import { prefer } from '@/preferences.js';
 
-const newUsers = ref<Misskey.entities.UserDetailed[] | null>(null);
+const newUsers = ref<Misskey.entities.AdminShowUsersResponse | null>(null);
 const fetching = ref(true);
 
 const fetch = async () => {

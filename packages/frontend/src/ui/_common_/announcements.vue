@@ -6,7 +6,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 <template>
 <div :class="$style.root">
 	<MkA
-		v-for="announcement in $i.unreadAnnouncements.filter(x => x.display === 'banner')"
+		v-for="announcement in ($i?.unreadAnnouncements ?? []).filter(x => x.display === 'banner')"
 		:key="announcement.id"
 		:class="$style.item"
 		:to="`/announcements/${announcement.id}`"

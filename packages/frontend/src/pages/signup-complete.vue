@@ -44,7 +44,7 @@ function submit() {
 	misskeyApi('signup-pending', {
 		code: props.code,
 	}).then(res => {
-		if (res.pendingApproval) {
+		if ('pendingApproval' in res) {
 			return os.alert({
 				type: 'success',
 				title: i18n.ts._signup.almostThere,

@@ -105,7 +105,7 @@ async function addRole() {
 		.map(r => ({ text: r.name, value: r }));
 
 	const { canceled, result: role } = await os.select({ items });
-	if (canceled) {
+	if (canceled || role == null) {
 		return;
 	}
 

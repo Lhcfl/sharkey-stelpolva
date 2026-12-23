@@ -45,7 +45,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 	<MkPagination v-slot="{items}" ref="instances" :key="host + state" :pagination="pagination" :displayLimit="50">
 		<div :class="$style.items">
 			<MkA v-for="instance in items" :key="instance.id" v-tooltip.mfm="`Status: ${getStatus(instance)}`" :class="$style.item" :to="`/instance-info/${instance.host}`">
-				<MkInstanceCardMini :instance="instance"/>
+				<MkInstanceCardMini :instance="instance as unknown as Misskey.entities.FederationInstance"/>
 			</MkA>
 		</div>
 	</MkPagination>
@@ -54,6 +54,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
+import type * as Misskey from 'misskey-js';
 import MkInput from '@/components/MkInput.vue';
 import MkSelect from '@/components/MkSelect.vue';
 import MkPagination from '@/components/MkPagination.vue';
@@ -69,7 +70,6 @@ const sort = ref('+pubSub');
 const pagination = {
 	endpoint: 'federation/instances' as const,
 	limit: 10,
-	displayLimit: 50,
 	offsetMode: true,
 	params: computed(() => ({
 		sort: sort.value,

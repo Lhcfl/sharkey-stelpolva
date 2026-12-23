@@ -173,7 +173,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 			<div v-else-if="tab === 'users'" class="_gaps_m">
 				<MkPagination v-slot="{items}" :pagination="usersPagination" style="display: grid; grid-template-columns: repeat(auto-fill,minmax(270px,1fr)); grid-gap: 12px;">
 					<MkA v-for="user in items" :key="user.id" v-tooltip.mfm="i18n.tsx.lastPosted({ at: dateString(user.updatedAt) })" class="user" :to="`/admin/user/${user.id}`">
-						<MkUserCardMini :user="user"/>
+						<MkUserCardMini :user="user as Misskey.entities.User"/>
 					</MkA>
 				</MkPagination>
 			</div>
@@ -291,9 +291,9 @@ const baseDomains = computed(() => {
 
 	return domains;
 });
-const isBaseBlocked = computed(() => meta.value && baseDomains.value.some(d => meta.value?.blockedHosts.includes(d)));
-const isBaseSilenced = computed(() => meta.value && baseDomains.value.some(d => meta.value?.silencedHosts.includes(d)));
-const isBaseMediaSilenced = computed(() => meta.value && baseDomains.value.some(d => meta.value?.mediaSilencedHosts.includes(d)));
+const isBaseBlocked = computed(() => meta.value != null && baseDomains.value.some(d => meta.value?.blockedHosts.includes(d)));
+const isBaseSilenced = computed(() => meta.value != null && baseDomains.value.some(d => meta.value?.silencedHosts.includes(d)));
+const isBaseMediaSilenced = computed(() => meta.value != null && baseDomains.value.some(d => meta.value?.mediaSilencedHosts.includes(d)));
 
 const isSoftMuted = computed({
 	get: () => store.r.stpvClientMutedDomains.value.includes(props.host),

@@ -157,7 +157,7 @@ function like() {
 		flashId: flash.value.id,
 	}).then(() => {
 		flash.value!.isLiked = true;
-		flash.value!.likedCount++;
+		flash.value!.likedCount = (flash.value!.likedCount ?? 0) + 1;
 	});
 }
 
@@ -174,7 +174,7 @@ async function unlike() {
 		flashId: flash.value.id,
 	}).then(() => {
 		flash.value!.isLiked = false;
-		flash.value!.likedCount--;
+		flash.value!.likedCount = Math.max(0, (flash.value!.likedCount ?? 0) - 1);
 	});
 }
 
@@ -229,7 +229,7 @@ async function run() {
 	}
 	try {
 		await aiscript.value.exec(ast);
-	} catch (err) {
+	} catch (err: any) {
 		os.alert({
 			type: 'error',
 			title: 'AiScript Error',

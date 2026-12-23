@@ -494,7 +494,7 @@ function renote(visibility: Visibility, localOnly: boolean = false) {
 				appearNote.value.isRenoted = true;
 			}).finally(() => { renoting = false; });
 		}
-	} else if (!appearNote.value.channel || appearNote.value.channel.allowRenoteToExternal) {
+	} else {
 		const el = renoteButton.value as HTMLElement | null | undefined;
 		if (el) {
 			const rect = el.getBoundingClientRect();
@@ -528,7 +528,7 @@ function quote() {
 	if (appearNote.value.channel) {
 		os.post({
 			renote: appearNote.value,
-			channel: appearNote.value.channel,
+			channel: appearNote.value.channel ?? undefined,
 		}).then((cancelled) => {
 			if (cancelled) return;
 			misskeyApi('notes/renotes', {
@@ -586,7 +586,7 @@ function reply(): void {
 	}
 	os.post({
 		reply: appearNote.value,
-		channel: appearNote.value.channel,
+		channel: appearNote.value.channel ?? undefined,
 	}).then(() => {
 		focus();
 	});

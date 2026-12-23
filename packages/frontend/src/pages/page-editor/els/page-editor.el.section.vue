@@ -71,10 +71,18 @@ async function add() {
 		title: i18n.ts._pages.chooseBlock,
 		items: getPageBlockList(),
 	});
-	if (canceled) return;
+	if (canceled || type == null) return;
 
 	const id = uuid();
-	children.value.push({ id, type });
+	let block: Misskey.entities.PageBlock;
+	switch (type) {
+		case 'section': block = { id, type: 'section', title: '', children: [] }; break;
+		case 'text': block = { id, type: 'text', text: '' }; break;
+		case 'image': block = { id, type: 'image', fileId: null }; break;
+		case 'note': block = { id, type: 'note', detailed: false, note: null }; break;
+		default: return;
+	}
+	children.value.push(block);
 }
 
 onMounted(() => {

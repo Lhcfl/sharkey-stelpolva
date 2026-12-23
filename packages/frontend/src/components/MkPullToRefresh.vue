@@ -56,10 +56,11 @@ const emit = defineEmits<{
 }>();
 
 function getScreenY(event: TouchEvent | MouseEvent | PointerEvent): number {
-	if (event.touches && event.touches[0] && event.touches[0].screenY != null) {
-		return event.touches[0].screenY;
+	const touch = (event as TouchEvent).touches?.[0];
+	if (touch?.screenY != null) {
+		return touch.screenY;
 	} else {
-		return event.screenY;
+		return (event as MouseEvent | PointerEvent).screenY;
 	}
 }
 

@@ -9,7 +9,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 		<div v-if="tab === 'featured'">
 			<MkPagination v-slot="{items}" :pagination="featuredPagesPagination">
 				<div class="_gaps">
-					<MkPagePreview v-for="page in items" :key="page.id" :page="page"/>
+					<MkPagePreview v-for="page in items" :key="page.id" :page="page as Misskey.entities.Page"/>
 				</div>
 			</MkPagination>
 		</div>
@@ -18,7 +18,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 			<MkButton class="new" @click="create()"><i class="ti ti-plus"></i></MkButton>
 			<MkPagination v-slot="{items}" :pagination="myPagesPagination">
 				<div class="_gaps">
-					<MkPagePreview v-for="page in items" :key="page.id" :page="page"/>
+					<MkPagePreview v-for="page in items" :key="page.id" :page="page as Misskey.entities.Page"/>
 				</div>
 			</MkPagination>
 		</div>
@@ -36,6 +36,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue';
+import type * as Misskey from 'misskey-js';
 import MkPagePreview from '@/components/MkPagePreview.vue';
 import MkPagination from '@/components/MkPagination.vue';
 import MkButton from '@/components/MkButton.vue';
@@ -49,6 +50,7 @@ const tab = ref('featured');
 
 const featuredPagesPagination = {
 	endpoint: 'pages/featured' as const,
+	limit: 10,
 	noPaging: true,
 };
 const myPagesPagination = {

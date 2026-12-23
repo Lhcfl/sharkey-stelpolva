@@ -64,7 +64,9 @@ export const Empty = {
 				instance.tosUrl = context.args.tosUrl;
 				onBeforeUnmount(() => {
 					// FIXME: 呼び出されない
+					// @ts-expect-error serverRules is for test
 					instance.serverRules = [];
+					// @ts-expect-error tosUrl is for test
 					instance.tosUrl = null;
 				});
 			},

@@ -236,7 +236,7 @@ export function getNoteMenu(props: {
 				noteId: appearNote.id,
 			});
 
-			os.post({ initialNote: appearNote, renote: appearNote.renote ?? undefined, reply: appearNote.reply ?? undefined, channel: appearNote.channel });
+			os.post({ initialNote: appearNote, renote: appearNote.renote ?? undefined, reply: appearNote.reply ?? undefined, channel: appearNote.channel ?? undefined });
 
 			if ($i && Date.now() - new Date(appearNote.createdAt).getTime() < 1000 * 60 && appearNote.userId === $i.id) {
 				claimAchievement('noteDeletedWithin1min');
@@ -262,7 +262,7 @@ export function getNoteMenu(props: {
 			initialNote: appearNote,
 			renote: appearNote.renote ?? undefined,
 			reply: appearNote.reply ?? undefined,
-			channel: appearNote.channel,
+			channel: appearNote.channel ?? undefined,
 			editId: appearNote.id,
 			initialFiles: appearNote.files,
 		});
@@ -367,7 +367,7 @@ export function getNoteMenu(props: {
 				icon: 'ti ti-link',
 				text: i18n.ts.copyRemoteLink,
 				action: () => {
-					copyToClipboard(appearNote.url ?? appearNote.uri);
+					copyToClipboard(appearNote.url ?? appearNote.uri ?? null);
 				},
 			}, {
 				icon: 'ti ti-external-link',
@@ -580,7 +580,7 @@ export function getNoteMenu(props: {
 				icon: 'ti ti-link',
 				text: i18n.ts.copyRemoteLink,
 				action: () => {
-					copyToClipboard(appearNote.url ?? appearNote.uri);
+					copyToClipboard(appearNote.url ?? appearNote.uri ?? null);
 				},
 			}, {
 				icon: 'ti ti-external-link',
@@ -690,7 +690,7 @@ export function getRenoteMenu(props: {
 				if (!props.mock) {
 					os.post({
 						renote: appearNote,
-						channel: appearNote.channel,
+						channel: appearNote.channel ?? undefined,
 					});
 				}
 			},

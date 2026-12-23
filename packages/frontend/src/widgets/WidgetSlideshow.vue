@@ -60,6 +60,8 @@ const slideB = useTemplateRef('slideB');
 const change = () => {
 	if (images.value.length === 0) return;
 
+	if (slideB.value == null) return;
+
 	const index = Math.floor(Math.random() * images.value.length);
 	const img = `url(${ images.value[index].url })`;
 
@@ -68,7 +70,7 @@ const change = () => {
 	slideB.value.classList.add('anime');
 	window.setTimeout(() => {
 		// 既にこのウィジェットがunmountされていたら要素がない
-		if (slideA.value == null) return;
+		if (slideA.value == null || slideB.value == null) return;
 
 		slideA.value.style.backgroundImage = img;
 
@@ -86,8 +88,8 @@ const fetch = () => {
 	}).then(res => {
 		images.value = res;
 		fetching.value = false;
-		slideA.value.style.backgroundImage = '';
-		slideB.value.style.backgroundImage = '';
+		if (slideA.value != null) slideA.value.style.backgroundImage = '';
+		if (slideB.value != null) slideB.value.style.backgroundImage = '';
 		change();
 	});
 };

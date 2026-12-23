@@ -10,9 +10,9 @@ import { popup } from '@/os.js';
 import { prefer } from '@/preferences.js';
 
 class ReactionPicker {
-	private src: Ref<HTMLElement | null> = ref(null);
+	private src: Ref<HTMLElement | undefined> = ref(undefined);
 	private manualShowing = ref(false);
-	private targetNote: Ref<Misskey.entities.Note | null> = ref(null);
+	private targetNote: Ref<Misskey.entities.Note | undefined> = ref(undefined);
 	private onChosen?: (reaction: string) => void;
 	private onClosed?: () => void;
 	private isInited = false;
@@ -45,7 +45,7 @@ class ReactionPicker {
 				this.manualShowing.value = false;
 			},
 			closed: () => {
-				this.src.value = null;
+				this.src.value = undefined;
 				if (this.onClosed) this.onClosed();
 			},
 		});
@@ -54,8 +54,8 @@ class ReactionPicker {
 	}
 
 	public show(src: HTMLElement | null, targetNote: Misskey.entities.Note | null, onChosen?: ReactionPicker['onChosen'], onClosed?: ReactionPicker['onClosed']) {
-		this.src.value = src;
-		this.targetNote.value = targetNote;
+		this.src.value = src ?? undefined;
+		this.targetNote.value = targetNote ?? undefined;
 		this.manualShowing.value = true;
 		this.onChosen = onChosen;
 		this.onClosed = onClosed;

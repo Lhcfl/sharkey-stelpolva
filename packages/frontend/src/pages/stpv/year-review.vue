@@ -214,7 +214,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 					<div :class="$style.people">
 						<div v-for="p in data.people" :key="p.user.id" :class="[$style.card, $style.person]">
 							<img v-if="p.user.avatarUrl" :class="[$style.personAvatar, '_yr-person']" :src="p.user.avatarUrl" alt="">
-							<div v-else :class="[$style.personAvatar, $style.personAvatarFallback, '_yr-person']">{{ p.user.name.slice(0, 1).toUpperCase() }}</div>
+							<div v-else :class="[$style.personAvatar, $style.personAvatarFallback, '_yr-person']">{{ (p.user.name ?? p.user.username).slice(0, 1).toUpperCase() }}</div>
 							<div :class="[$style.personName, '_yr-person']">{{ p.user.name }}</div>
 							<div :class="[$style.personAcct, '_yr-person']">@{{ p.user.username }}{{ p.user.host ? `@${p.user.host}` : '' }}</div>
 							<div :class="$style.personRel">{{ p.isNew ? i18n.tsx.stpvYearReview.peopleNew({ count: p.replies }) : i18n.tsx.stpvYearReview.peopleMutual({ count: p.replies }) }}</div>
@@ -305,8 +305,8 @@ const targetYear = computed(() => {
 });
 
 function apply(res: YearReviewResponse) {
-	if (res.state === 'done') data.value = res.data;
-	if (res.state === 'pending') queued.value = res.queued;
+	if (res.state === 'done' && res.data != null) data.value = res.data;
+	if (res.state === 'pending') queued.value = res.queued ?? 0;
 	state.value = res.state;
 	loading.value = false;
 }

@@ -24,11 +24,11 @@ SPDX-License-Identifier: AGPL-3.0-only
 		<template v-if="c.label" #label>{{ c.label }}</template>
 		<template v-if="c.caption" #caption>{{ c.caption }}</template>
 	</MkTextarea>
-	<MkInput v-else-if="c.type === 'textInput'" :small="size === 'small'" :modelValue="c.default ?? null" @update:modelValue="c.onInput">
+	<MkInput v-else-if="c.type === 'textInput'" :small="size === 'small'" :modelValue="c.default ?? null" @update:modelValue="v => onTextInput(c, v)">
 		<template v-if="c.label" #label>{{ c.label }}</template>
 		<template v-if="c.caption" #caption>{{ c.caption }}</template>
 	</MkInput>
-	<MkInput v-else-if="c.type === 'numberInput'" :small="size === 'small'" :modelValue="c.default ?? null" type="number" @update:modelValue="c.onInput">
+	<MkInput v-else-if="c.type === 'numberInput'" :small="size === 'small'" :modelValue="c.default ?? null" type="number" @update:modelValue="v => onNumberInput(c, v)">
 		<template v-if="c.label" #label>{{ c.label }}</template>
 		<template v-if="c.caption" #caption>{{ c.caption }}</template>
 	</MkInput>
@@ -137,6 +137,14 @@ function onSelectUpdate(v) {
 	if ('onChange' in c && c.onChange) {
 		c.onChange(v as never);
 	}
+}
+
+function onTextInput(component: AsUiComponent, v: string | number) {
+	if (component.type === 'textInput') component.onInput?.(String(v));
+}
+
+function onNumberInput(component: AsUiComponent, v: string | number) {
+	if (component.type === 'numberInput') component.onInput?.(Number(v));
 }
 
 function openPostForm() {

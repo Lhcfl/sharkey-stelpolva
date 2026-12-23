@@ -20,6 +20,8 @@ import { miLocalStorage } from '@/local-storage';
 /** サウンド設定 */
 export type SoundStore = {
 	type: Exclude<SoundType, '_driveFile_'>;
+	fileId?: string;
+	fileUrl?: string;
 	volume: number;
 } | {
 	type: '_driveFile_';
@@ -150,7 +152,7 @@ export const PREF_DEF = {
 		default: [] as {
 			name: string;
 			id: string;
-			type: string;
+			type: string | null;
 			size: 'verySmall' | 'small' | 'medium' | 'large' | 'veryLarge';
 			black: boolean;
 			props: Record<string, any>;

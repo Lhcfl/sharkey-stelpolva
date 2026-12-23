@@ -303,6 +303,7 @@ function fisher_yates<T>(array: T[]): T[] {
 }
 
 function iconLoaded() {
+	if (containerEl.value == null) return;
 	const emojis = store.s.reactions;
 	const containerWidth = containerEl.value.offsetWidth;
 	for (let i = 0; i < 32; i++) {
@@ -321,6 +322,7 @@ function iconLoaded() {
 
 function gravity() {
 	if (!easterEggReady) return;
+	if (containerEl.value == null) return;
 	easterEggReady = false;
 	easterEggEngine.value = physics(containerEl.value);
 }

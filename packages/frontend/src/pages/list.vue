@@ -19,7 +19,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 				</div>
 			</div>
 		</div>
-		<MkButton v-if="list.isLiked" v-tooltip="i18n.ts.unlike" inline :class="$style.button" asLike primary @click="unlike()"><i class="ti ti-heart-off"></i><span v-if="list.likedCount > 0" class="count">{{ list.likedCount }}</span></MkButton>
+		<MkButton v-if="list.isLiked" v-tooltip="i18n.ts.unlike" inline :class="$style.button" asLike primary @click="unlike()"><i class="ti ti-heart-off"></i><span v-if="(list.likedCount ?? 0) > 0" class="count">{{ list.likedCount }}</span></MkButton>
 		<MkButton v-if="!list.isLiked" v-tooltip="i18n.ts.like" inline :class="$style.button" asLike @click="like()"><i class="ti ti-heart"></i><span v-if="1 > 0" class="count">{{ list.likedCount }}</span></MkButton>
 		<MkButton inline @click="create()"><i class="ti ti-download" :class="$style.import"></i>{{ i18n.ts.import }}</MkButton>
 	</div>
@@ -69,7 +69,7 @@ function like() {
 		listId: listInstance.id,
 	}).then(() => {
 		listInstance.isLiked = true;
-		listInstance.likedCount++;
+		listInstance.likedCount = (listInstance.likedCount ?? 0) + 1;
 	});
 }
 
@@ -81,7 +81,7 @@ function unlike() {
 		listId: listInstance.id,
 	}).then(() => {
 		listInstance.isLiked = false;
-		listInstance.likedCount--;
+		listInstance.likedCount = Math.max(0, (listInstance.likedCount ?? 0) - 1);
 	});
 }
 

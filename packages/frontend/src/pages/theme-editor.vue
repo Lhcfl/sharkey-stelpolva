@@ -38,7 +38,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 				<template #label>{{ i18n.ts.textColor }}</template>
 				<div class="cwepdizn-colors">
 					<div class="row">
-						<button v-for="color in fgColors" :key="color" class="color char _button" :class="{ active: (theme.props.fg === color.forLight) || (theme.props.fg === color.forDark) }" @click="setFgColor(color)">
+						<button v-for="color in fgColors" :key="color.color" class="color char _button" :class="{ active: (theme.props.fg === color.forLight) || (theme.props.fg === color.forDark) }" @click="setFgColor(color)">
 							<div class="preview" :style="{ color: color.forPreview ? color.forPreview : theme.base === 'light' ? '#5f5f5f' : '#dadada' }">A</div>
 						</button>
 					</div>
@@ -123,7 +123,12 @@ const fgColors = [
 	{ color: 'pink', forLight: '#84667d', forDark: '#e4d1e0', forPreview: '#b12390' },
 ];
 
-const theme = ref<Partial<Theme>>({
+type EditorTheme = Partial<Theme> & {
+	base: 'light' | 'dark';
+	props: Record<string, string>;
+};
+
+const theme = ref<EditorTheme>({
 	base: 'light',
 	props: lightTheme.props,
 });
@@ -159,17 +164,31 @@ function setFgColor(color) {
 	theme.value.props.fg = theme.value.base === 'light' ? color.forLight : color.forDark;
 }
 
+function toTheme(draft: EditorTheme): Theme {
+	return {
+		...draft,
+		id: draft.id ?? '',
+		name: draft.name ?? '',
+		author: draft.author ?? '',
+		base: draft.base,
+		props: draft.props,
+	};
+}
+
 function apply() {
 	themeCode.value = JSON5.stringify(theme.value, null, '\t');
-	applyTheme(theme.value, false);
+	applyTheme(toTheme(theme.value), false);
 	changed.value = true;
 }
 
 function applyThemeCode() {
-	let parsed;
+	const code = themeCode.value;
+	if (code == null) return;
+
+	let parsed: EditorTheme;
 
 	try {
-		parsed = JSON5.parse(themeCode.value);
+		parsed = JSON5.parse(code);
 	} catch (err) {
 		os.alert({
 			type: 'error',
@@ -182,6 +201,8 @@ function applyThemeCode() {
 }
 
 async function saveAs() {
+	if ($i == null) return;
+
 	const { canceled, result: name } = await os.inputText({
 		title: i18n.ts.name,
 		minLength: 1,
@@ -192,17 +213,18 @@ async function saveAs() {
 	theme.value.name = name;
 	theme.value.author = `@${$i.username}@${toUnicode(host)}`;
 	if (description.value) theme.value.desc = description.value;
-	await addTheme(theme.value);
-	applyTheme(theme.value);
+	const savedTheme = toTheme(theme.value);
+	await addTheme(savedTheme);
+	applyTheme(savedTheme);
 	if (store.s.darkMode) {
-		prefer.commit('darkTheme', theme.value);
+		prefer.commit('darkTheme', savedTheme);
 	} else {
-		prefer.commit('lightTheme', theme.value);
+		prefer.commit('lightTheme', savedTheme);
 	}
 	changed.value = false;
 	os.alert({
 		type: 'success',
-		text: i18n.tsx._theme.installed({ name: theme.value.name }),
+		text: i18n.tsx._theme.installed({ name: savedTheme.name }),
 	});
 }
 

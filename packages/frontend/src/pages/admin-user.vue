@@ -65,7 +65,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 						</MkKeyValue>
 						<MkKeyValue v-if="user.host != null" oneline>
 							<template #key>{{ i18n.ts.lastFetchedOutboxAt }}</template>
-							<template #value><span class="_monospace"><MkTime :time="info.lastFetchedOutboxAt" mode="detail"/></span></template>
+							<template #value><span class="_monospace"><MkTime :time="info.lastFetchedOutboxAt ?? null" mode="detail"/></span></template>
 						</MkKeyValue>
 						<MkKeyValue v-if="user.isDeleted" oneline>
 							<template #key>{{ i18n.ts.deletedAt }}</template>
@@ -256,8 +256,8 @@ SPDX-License-Identifier: AGPL-3.0-only
 					</div>
 					<div v-if="expandedRoles.includes(role.id)" :class="$style.roleItemSub">
 						<template v-if="info.roleAssigns.some(a => a.roleId === role.id)">
-							<div>{{ i18n.ts.roleAssigned }}: <MkTime :time="info.roleAssigns.find(a => a.roleId === role.id).createdAt" mode="detail"/></div>
-							<div v-if="info.roleAssigns.find(a => a.roleId === role.id).expiresAt">{{ i18n.ts.rolePeriod }}: {{ new Date(info.roleAssigns.find(a => a.roleId === role.id).expiresAt).toLocaleString() }}</div>
+							<div>{{ i18n.ts.roleAssigned }}: <MkTime :time="roleAssignmentOf(role.id)?.createdAt ?? null" mode="detail"/></div>
+							<div v-if="roleAssignmentOf(role.id)?.expiresAt">{{ i18n.ts.rolePeriod }}: {{ new Date(roleAssignmentOf(role.id)?.expiresAt ?? '').toLocaleString() }}</div>
 							<div v-else>{{ i18n.ts.rolePeriod }}: {{ i18n.ts.indefinitely }}</div>
 						</template>
 						<template v-else>
@@ -412,7 +412,8 @@ const tab = ref(props.initialTab);
 const chartSrc = ref<ChartSrc>('per-user-notes');
 const user = ref<null | Misskey.entities.UserDetailed>();
 const init = ref<ReturnType<typeof createFetcher>>();
-const info = ref<Misskey.entities.AdminShowUserResponse | null>(null);
+type AdminShowUserInfo = Misskey.entities.AdminShowUserResponse & { lastFetchedOutboxAt?: string | null };
+const info = ref<AdminShowUserInfo | null>(null);
 const ips = ref<Misskey.entities.AdminGetUserIpsResponse | null>(null);
 const ap = ref<Misskey.entities.ApGetResponse | null>(null);
 const moderator = ref(false);
@@ -558,6 +559,10 @@ const announcementsPagination = {
 };
 const expandedRoles = ref<string[]>([]);
 
+function roleAssignmentOf(roleId: string) {
+	return info.value?.roleAssigns.find(a => a.roleId === roleId) ?? null;
+}
+
 const loggedInDates = computed(() => {
 	if (!info.value) return [];
 	return Array.from(new Set(info.value.loggedInDates)).sort().map(date => new Date(date));
@@ -585,6 +590,7 @@ function createFetcher(withHint = true) {
 		info.value = _info;
 		ips.value = _ips;
 		ap.value = _ap;
+		if (_user == null || _info == null) return;
 		moderator.value = _info.isModerator;
 		silenced.value = _info.isSilenced;
 		approved.value = _info.approved;

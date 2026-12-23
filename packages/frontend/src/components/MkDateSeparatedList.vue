@@ -101,7 +101,7 @@ export default defineComponent({
 						key: item.id + ':ad',
 						class: $style['ad-wrapper'],
 					}, [h(MkAd, {
-						prefer: ['horizontal', 'horizontal-big'],
+						preferForms: ['horizontal', 'horizontal-big'],
 					})]), el];
 				} else {
 					return el;

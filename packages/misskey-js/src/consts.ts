@@ -592,4 +592,24 @@ export type ModerationLogPayloads = {
 		roomId: string;
 		room: ChatRoom;
 	};
+	makePrivateNote: {
+		noteId: string;
+		noteUserId: string;
+		noteUserUsername: string;
+		noteUserHost: string | null;
+	};
+	updateProxyAccountDescription: {
+		before: string | null;
+		after: string | null;
+	};
+	setRoot: {
+		before: {
+			userId: string;
+			userUsername: string;
+		};
+		after: {
+			userId: string;
+			userUsername: string;
+		};
+	};
 };

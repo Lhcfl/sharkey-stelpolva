@@ -33,7 +33,7 @@ const props = defineProps<{
 }>();
 
 const game = shallowRef<Misskey.entities.ReversiGameDetailed | null>(null);
-const connection = shallowRef<Misskey.ChannelConnection | null>(null);
+const connection = shallowRef<Misskey.IChannelConnection<Misskey.Channels['reversiGame']> | null>(null);
 const shareWhenStart = ref(false);
 
 watch(() => props.gameId, () => {
@@ -65,14 +65,15 @@ async function fetchGame() {
 		connection.value.dispose();
 	}
 	if (!game.value.isEnded) {
-		connection.value = useStream().useChannel('reversiGame', {
+		const conn = useStream().useChannel('reversiGame', {
 			gameId: game.value.id,
 		});
-		connection.value.on('started', x => {
+		connection.value = conn;
+		conn.on('started', x => {
 			start(x.game);
 		});
-		connection.value.on('canceled', x => {
-			connection.value?.dispose();
+		conn.on('canceled', x => {
+			conn.dispose();
 
 			if (x.userId !== $i.id) {
 				os.alert({

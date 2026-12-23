@@ -8,7 +8,7 @@ SPDX-License-Identifier: AGPL-3.0-only
 		<div :class="$style.root">
 			<MkPagination v-slot="{items}" :pagination="pagination">
 				<div :class="$style.stream">
-					<MkNoteMediaGrid v-for="note in items" :note="note" square/>
+					<MkNoteMediaGrid v-for="note in items" :note="note as Misskey.entities.Note" square/>
 				</div>
 			</MkPagination>
 		</div>

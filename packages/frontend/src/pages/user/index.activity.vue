@@ -24,6 +24,7 @@ import { ref } from 'vue';
 import * as Misskey from 'misskey-js';
 import MkContainer from '@/components/MkContainer.vue';
 import MkChart from '@/components/MkChart.vue';
+import type { ChartSrc } from '@/components/MkChart.vue';
 import * as os from '@/os.js';
 import { i18n } from '@/i18n.js';
 
@@ -36,7 +37,7 @@ const props = withDefaults(defineProps<{
 	collapsed: false,
 });
 
-const chartSrc = ref('per-user-notes');
+const chartSrc = ref<ChartSrc>('per-user-notes');
 
 function showMenu(ev: MouseEvent) {
 	os.popupMenu([{
