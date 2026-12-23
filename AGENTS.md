@@ -59,6 +59,13 @@ pnpm build-assets # 单独跑 build-assets
 2. **只改前端、只重建前端、不重启后端 = 页面还是老代码。** 后端在启动时把 vite 的清单读进
    内存了，chunk 文件名虽然带内容哈希，但入口用的还是旧清单。**任何前端改动都要重启 `pnpm start`。**
 
+### Dockerfile 的层数
+
+`Dockerfile` 使用 `# syntax = docker/dockerfile:1.20`，依赖 `COPY --parents` 把运行时文件合并成
+少数几个 `COPY` 层。新增运行时要拷贝的文件时，加进对应的 `COPY --parents` 列表里，不要再写单独的
+`COPY --from=build`（每一条都会在最终镜像里多一层）。`/runtime` 只是 build stage 里用来给前端
+assets 换个目标路径的中转目录。CI 的 `cache-to` 仍是 `type=gha,mode=max`。
+
 ---
 
 ## 3. 数据库与实体

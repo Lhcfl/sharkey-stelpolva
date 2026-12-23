@@ -1,4 +1,4 @@
-# syntax = docker/dockerfile:1.4
+# syntax = docker/dockerfile:1.20
 
 ARG NODE_VERSION=24-alpine3.22
 
@@ -14,21 +14,27 @@ RUN corepack enable
 
 WORKDIR /sharkey
 
-# Copy dependency manifests first so source changes don't invalidate pnpm install
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
-COPY locales/package.json ./locales/package.json
-COPY packages/backend/package.json ./packages/backend/package.json
-COPY packages/frontend/package.json ./packages/frontend/package.json
-COPY packages/frontend-embed/package.json ./packages/frontend-embed/package.json
-COPY packages/frontend-shared/package.json ./packages/frontend-shared/package.json
-COPY packages/megalodon/package.json ./packages/megalodon/package.json
-COPY packages/misskey-bubble-game/package.json ./packages/misskey-bubble-game/package.json
-COPY packages/misskey-js/package.json ./packages/misskey-js/package.json
-COPY packages/misskey-js/generator/package.json ./packages/misskey-js/generator/package.json
-COPY packages/misskey-reversi/package.json ./packages/misskey-reversi/package.json
-COPY packages/shared/package.json ./packages/shared/package.json
-COPY packages/stub/package.json ./packages/stub/package.json
-COPY packages/sw/package.json ./packages/sw/package.json
+# Copy dependency manifests first so source changes don't invalidate pnpm install.
+# --parents keeps all manifests in one layer instead of one layer per file.
+COPY --parents \
+	package.json \
+	pnpm-lock.yaml \
+	pnpm-workspace.yaml \
+	.npmrc \
+	locales/package.json \
+	packages/backend/package.json \
+	packages/frontend/package.json \
+	packages/frontend-embed/package.json \
+	packages/frontend-shared/package.json \
+	packages/megalodon/package.json \
+	packages/misskey-bubble-game/package.json \
+	packages/misskey-js/package.json \
+	packages/misskey-js/generator/package.json \
+	packages/misskey-reversi/package.json \
+	packages/shared/package.json \
+	packages/stub/package.json \
+	packages/sw/package.json \
+	/sharkey/
 
 RUN pnpm config set fetch-retries 5
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store,sharing=locked \
@@ -40,8 +46,9 @@ RUN git submodule update --init --recursive
 RUN pnpm build
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store,sharing=locked \
 	node scripts/trim-deps.js \
-	&& mv packages/frontend/assets sharkey-assets \
-	&& mv packages/frontend-embed/assets sharkey-embed-assets \
+	&& mkdir -p /runtime/packages/frontend /runtime/packages/frontend-embed \
+	&& mv packages/frontend/assets /runtime/packages/frontend/assets \
+	&& mv packages/frontend-embed/assets /runtime/packages/frontend-embed/assets \
 	&& pnpm prune \
 	&& rm -r node_modules packages/frontend packages/frontend-shared packages/frontend-embed packages/sw locales \
 	&& rm -r packages/shared packages/misskey-js/generator
@@ -66,70 +73,46 @@ RUN apk add ffmpeg tini jemalloc pixman pango cairo libpng librsvg font-noto fon
 USER sharkey
 WORKDIR /sharkey
 
-# (root)
-COPY --chown=sharkey:sharkey --from=build /sharkey/package.json ./package.json
-COPY --chown=sharkey:sharkey --from=build /sharkey/node_modules ./node_modules
-COPY --chown=sharkey:sharkey --from=build /sharkey/pnpm-workspace.yaml ./pnpm-workspace.yaml
-COPY --chown=sharkey:sharkey --from=build /sharkey/built ./built
-COPY --chown=sharkey:sharkey --from=build /sharkey/fluent-emojis ./fluent-emojis
-COPY --chown=sharkey:sharkey --from=build /sharkey/tossface-emojis/dist ./tossface-emojis/dist
-COPY --chown=sharkey:sharkey --from=build /sharkey/sharkey-assets ./packages/frontend/assets
-COPY --chown=sharkey:sharkey --from=build /sharkey/sharkey-embed-assets ./packages/frontend-embed/assets
+# Runtime dependencies first: this layer is reused as long as the lockfile is unchanged.
+COPY --chown=sharkey:sharkey --parents --from=build \
+	/sharkey/./node_modules \
+	/sharkey/./packages/backend/node_modules \
+	/sharkey/./packages/megalodon/node_modules \
+	/sharkey/./packages/misskey-bubble-game/node_modules \
+	/sharkey/./packages/misskey-js/node_modules \
+	/sharkey/./packages/misskey-reversi/node_modules \
+	/sharkey/
 
-# locales
-# (not needed, bundled into frontend)
-
-# backend
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/backend/package.json ./packages/backend/package.json
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/backend/node_modules ./packages/backend/node_modules
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/backend/built ./packages/backend/built
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/backend/scripts/check_connect.js ./packages/backend/scripts/check_connect.js
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/backend/ormconfig.js ./packages/backend/ormconfig.js
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/backend/migration ./packages/backend/migration
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/backend/assets ./packages/backend/assets
-
-# frontend
-# (not needed, build artifacts are copied into root)
-
-# frontend-embed
-# (not needed, build artifacts are copied into root)
-
-# frontend-shared
-# (not needed, bundled into frontend)
-#COPY --chown=sharkey:sharkey --from=build /sharkey/packages/frontend-shared/package.json ./packages/frontend-shared/package.json
-#COPY --chown=sharkey:sharkey --from=build /sharkey/packages/frontend-shared/node_modules ./packages/frontend-shared/node_modules
-#COPY --chown=sharkey:sharkey --from=build /sharkey/packages/frontend-shared/built ./packages/frontend-shared/built
-#COPY --chown=sharkey:sharkey --from=build /sharkey/packages/frontend-shared/themes ./packages/frontend-shared/themes
-
-# megalodon
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/megalodon/package.json ./packages/megalodon/package.json
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/megalodon/node_modules ./packages/megalodon/node_modules
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/megalodon/built ./packages/megalodon/built
-
-# misskey-bubble-game
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/misskey-bubble-game/package.json ./packages/misskey-bubble-game/package.json
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/misskey-bubble-game/node_modules ./packages/misskey-bubble-game/node_modules
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/misskey-bubble-game/built ./packages/misskey-bubble-game/built
-
-# misskey-js
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/misskey-js/package.json ./packages/misskey-js/package.json
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/misskey-js/node_modules ./packages/misskey-js/node_modules
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/misskey-js/built ./packages/misskey-js/built
-
-# misskey-reversi
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/misskey-reversi/package.json ./packages/misskey-reversi/package.json
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/misskey-reversi/node_modules ./packages/misskey-reversi/node_modules
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/misskey-reversi/built ./packages/misskey-reversi/built
-
-# shared
-# (not needed, no build artifacts)
-
-# stub
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/stub/package.json ./packages/stub/package.json
-COPY --chown=sharkey:sharkey --from=build /sharkey/packages/stub/index.js ./packages/stub/index.js
-
-# sw
-# (not needed, build artifacts are copied into root)
+# Application files in a single layer; --parents keeps the workspace layout
+# without creating one layer per COPY like the old per-package copies did.
+# Sources: root manifests, build output, frontend assets (staged under /runtime),
+# backend, and the workspace packages needed at runtime. locales, frontend,
+# frontend-embed, frontend-shared, shared, and sw are bundled into the build output.
+COPY --chown=sharkey:sharkey --parents --from=build \
+	/sharkey/./package.json \
+	/sharkey/./pnpm-workspace.yaml \
+	/sharkey/./built \
+	/sharkey/./fluent-emojis \
+	/sharkey/./tossface-emojis/dist \
+	/runtime/./packages/frontend/assets \
+	/runtime/./packages/frontend-embed/assets \
+	/sharkey/./packages/backend/package.json \
+	/sharkey/./packages/backend/built \
+	/sharkey/./packages/backend/scripts/check_connect.js \
+	/sharkey/./packages/backend/ormconfig.js \
+	/sharkey/./packages/backend/migration \
+	/sharkey/./packages/backend/assets \
+	/sharkey/./packages/megalodon/package.json \
+	/sharkey/./packages/megalodon/built \
+	/sharkey/./packages/misskey-bubble-game/package.json \
+	/sharkey/./packages/misskey-bubble-game/built \
+	/sharkey/./packages/misskey-js/package.json \
+	/sharkey/./packages/misskey-js/built \
+	/sharkey/./packages/misskey-reversi/package.json \
+	/sharkey/./packages/misskey-reversi/built \
+	/sharkey/./packages/stub/package.json \
+	/sharkey/./packages/stub/index.js \
+	/sharkey/
 
 # re-install pnpm into the final image
 RUN corepack install
