@@ -1,7 +1,7 @@
 services:
   web:
-#   image: registry.activitypub.software/transfem-org/sharkey:latest
-    build: .
+    image: ghcr.io/lhcfl/sharkey-stelpolva:latest
+#    build: .
     restart: always
     links:
       - db
