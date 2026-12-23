@@ -121,7 +121,7 @@ export class YearReviewService {
 		const startId = this.idService.gen(startMs);
 		const endId = this.idService.gen(endMs);
 
-		const p = [userId, startId, endId] as const;
+		const p = [userId, startId, endId];
 
 		const [totalsRow] = await this.db.query(`
 			SELECT
